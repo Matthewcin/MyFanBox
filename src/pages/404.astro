@@ -1,0 +1,1285 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Track No Encontrado | MYFANBOX"
+  description="Esta página no está en el setlist. Volvé al inicio de MYFANBOX."
+>
+  <main class="error-page" id="error-stage">
+    <div class="decay-darkness" id="decay-darkness" aria-hidden="true"></div>
+    <div class="glitch-scanlines" id="glitch-scanlines" aria-hidden="true"></div>
+
+    <svg
+      class="screen-cracks-layer"
+      id="screen-cracks"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="shard-glint-a" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26" />
+          <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.18" />
+        </linearGradient>
+        <linearGradient id="shard-glint-b" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FDE047" stop-opacity="0.18" />
+          <stop offset="52%" stop-color="#F472B6" stop-opacity="0.07" />
+          <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="shard-prism-reflection" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F472B6" stop-opacity="0.18" />
+          <stop offset="35%" stop-color="#FDE047" stop-opacity="0.16" />
+          <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05" />
+        </linearGradient>
+      </defs>
+
+      <g class="glass-shards-group">
+        <polygon class="glass-shard" data-threshold="0.18" points="430,430 385,370 445,365" fill="url(#shard-prism-reflection)" />
+        <polygon class="glass-shard" data-threshold="0.24" points="430,430 495,360 518,426" fill="url(#shard-glint-b)" />
+        <polygon class="glass-shard" data-threshold="0.30" points="430,430 510,490 435,505" fill="url(#shard-glint-a)" />
+        <polygon class="glass-shard" data-threshold="0.36" points="430,430 365,495 340,420" fill="url(#shard-prism-reflection)" />
+        <polygon class="glass-shard" data-threshold="0.46" points="385,370 415,295 495,360 445,365" fill="url(#shard-glint-b)" />
+        <polygon class="glass-shard" data-threshold="0.54" points="495,360 570,315 645,405 535,425" fill="url(#shard-prism-reflection)" />
+        <polygon class="glass-shard" data-threshold="0.62" points="510,490 590,560 490,595 435,505" fill="url(#shard-glint-b)" />
+        <polygon class="glass-shard" data-threshold="0.70" points="365,495 395,585 290,545 340,420" fill="url(#shard-glint-a)" />
+        <polygon class="glass-shard" data-threshold="0.78" points="320,330 385,370 340,420 235,435" fill="url(#shard-glint-b)" />
+        <polygon class="glass-shard" data-threshold="0.85" points="570,315 650,230 760,310 645,405" fill="url(#shard-glint-a)" />
+      </g>
+
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="crack-line" data-threshold="0.06" d="M 431 432 L 386 372 L 321 332 L 246 252 L 161 192 L 66 112 L -9 57" stroke="rgba(10,12,18,0.72)" stroke-width="3.2" />
+        <path class="crack-line" data-threshold="0.06" d="M 429 429 L 384 369 L 319 329 L 244 249 L 159 189 L 64 109 L -11 54" stroke="rgba(125,211,252,0.62)" stroke-width="1.4" />
+        <path class="crack-line" data-threshold="0.06" d="M 430 430 L 385 370 L 320 330 L 245 250 L 160 190 L 65 110 L -10 55" stroke="rgba(255,255,255,0.95)" stroke-width="1.4" />
+
+        <path class="crack-line" data-threshold="0.11" d="M 431 432 L 496 362 L 571 317 L 651 232 L 741 167 L 846 77 L 931 -13" stroke="rgba(10,12,18,0.72)" stroke-width="3.1" />
+        <path class="crack-line" data-threshold="0.11" d="M 429 429 L 494 359 L 569 314 L 649 229 L 739 164 L 844 74 L 929 -16" stroke="rgba(253,224,71,0.52)" stroke-width="1.35" />
+        <path class="crack-line" data-threshold="0.11" d="M 430 430 L 495 360 L 570 315 L 650 230 L 740 165 L 845 75 L 930 -15" stroke="rgba(255,255,255,0.92)" stroke-width="1.4" />
+
+        <path class="crack-line" data-threshold="0.16" d="M 431 432 L 366 497 L 291 547 L 216 637 L 131 717 L 41 822 L -24 912" stroke="rgba(10,12,18,0.72)" stroke-width="3.2" />
+        <path class="crack-line" data-threshold="0.16" d="M 430 430 L 365 495 L 290 545 L 215 635 L 130 715 L 40 820 L -25 910" stroke="rgba(255,255,255,0.92)" stroke-width="1.4" />
+
+        <path class="crack-line" data-threshold="0.21" d="M 431 432 L 511 492 L 591 562 L 686 632 L 796 727 L 911 817 L 1021 922" stroke="rgba(10,12,18,0.68)" stroke-width="3" />
+        <path class="crack-line" data-threshold="0.21" d="M 429 429 L 509 489 L 589 559 L 684 629 L 794 724 L 909 814 L 1019 919" stroke="rgba(244,114,182,0.52)" stroke-width="1.35" />
+        <path class="crack-line" data-threshold="0.21" d="M 430 430 L 510 490 L 590 560 L 685 630 L 795 725 L 910 815 L 1020 920" stroke="rgba(255,255,255,0.9)" stroke-width="1.35" />
+
+        <path class="crack-line" data-threshold="0.26" d="M 431 432 L 341 422 L 236 437 L 136 417 L 36 442 L -19 432" stroke="rgba(10,12,18,0.62)" stroke-width="2.7" />
+        <path class="crack-line" data-threshold="0.26" d="M 430 430 L 340 420 L 235 435 L 135 415 L 35 440 L -20 430" stroke="rgba(255,255,255,0.88)" stroke-width="1.25" />
+
+        <path class="crack-line" data-threshold="0.31" d="M 431 432 L 536 427 L 646 407 L 776 422 L 921 392 L 1086 417 L 1261 387 L 1461 407" stroke="rgba(10,12,18,0.62)" stroke-width="2.7" />
+        <path class="crack-line" data-threshold="0.31" d="M 430 430 L 535 425 L 645 405 L 775 420 L 920 390 L 1085 415 L 1260 385 L 1460 405" stroke="rgba(255,255,255,0.88)" stroke-width="1.25" />
+
+        <path class="crack-line" data-threshold="0.36" d="M 386 371 L 416 296 L 396 216 L 431 121 L 406 21 L 421 -19" stroke="rgba(10,12,18,0.52)" stroke-width="2.2" />
+        <path class="crack-line" data-threshold="0.36" d="M 385 370 L 415 295 L 395 215 L 430 120 L 405 20 L 420 -20" stroke="rgba(255,255,255,0.78)" stroke-width="1" />
+
+        <path class="crack-line" data-threshold="0.41" d="M 496 361 L 521 276 L 496 191 L 536 96 L 516 -9" stroke="rgba(10,12,18,0.52)" stroke-width="2.2" />
+        <path class="crack-line" data-threshold="0.41" d="M 495 360 L 520 275 L 495 190 L 535 95 L 515 -10" stroke="rgba(255,255,255,0.76)" stroke-width="1" />
+
+        <path class="crack-line" data-threshold="0.46" d="M 320 330 L 250 355 L 175 335 L 95 360 L 10 340" stroke="rgba(255,255,255,0.72)" stroke-width="1.05" />
+        <path class="crack-line" data-threshold="0.51" d="M 570 315 L 665 335 L 760 310 L 875 330 L 995 295 L 1140 315 L 1310 275 L 1455 290" stroke="rgba(255,255,255,0.72)" stroke-width="1.05" />
+        <path class="crack-line" data-threshold="0.56" d="M 365 495 L 395 585 L 375 680 L 410 785 L 390 910" stroke="rgba(255,255,255,0.74)" stroke-width="1.1" />
+        <path class="crack-line" data-threshold="0.61" d="M 510 490 L 490 595 L 525 695 L 505 805 L 535 915" stroke="rgba(255,255,255,0.72)" stroke-width="1.05" />
+
+        <path class="crack-line" data-threshold="0.66" d="M 386 371 L 446 366 L 496 361 L 519 427 L 511 491 L 436 506 L 366 496 L 341 421 Z" stroke="rgba(10,12,18,0.55)" stroke-width="2.4" />
+        <path class="crack-line" data-threshold="0.66" d="M 385 370 L 445 365 L 495 360 L 518 426 L 510 490 L 435 505 L 365 495 L 340 420 Z" stroke="rgba(255,255,255,0.86)" stroke-width="1.15" />
+
+        <path class="crack-line" data-threshold="0.72" d="M 320 330 L 415 295 L 495 360 L 570 315 L 645 405 L 590 560 L 490 595 L 395 585 L 290 545 L 235 435 Z" stroke="rgba(255,255,255,0.68)" stroke-width="1" />
+        <path class="crack-line" data-threshold="0.78" d="M 245 250 L 395 215 L 520 275 L 650 230 L 760 310 L 775 420 L 685 630 L 525 695 L 375 680 L 215 635 L 175 335 Z" stroke="rgba(255,255,255,0.56)" stroke-width="0.95" />
+
+        <path class="crack-line" data-threshold="0.83" d="M 845 75 L 965 125 L 1090 95 L 1225 145 L 1365 110 L 1460 135" stroke="rgba(255,255,255,0.62)" stroke-width="1" />
+        <path class="crack-line" data-threshold="0.88" d="M 795 725 L 925 695 L 1055 735 L 1195 685 L 1335 725 L 1460 695" stroke="rgba(255,255,255,0.62)" stroke-width="1" />
+        <path class="crack-line" data-threshold="0.93" d="M 1085 415 L 1165 495 L 1280 535 L 1395 615 L 1460 650" stroke="rgba(255,255,255,0.58)" stroke-width="0.95" />
+      </g>
+    </svg>
+
+    <nav class="error-nav" id="error-nav">
+      <a href="/" class="brand-logo interactive">MYFANBOX</a>
+      <div class="nav-right-group">
+        <button type="button" class="sound-toggle-btn interactive" id="sound-toggle-btn" aria-pressed="true">
+          <span class="sound-dot" id="sound-dot"></span>
+          <span id="sound-label">AUDIO ON</span>
+        </button>
+        <a href="/#catalogo" class="nav-cta interactive">VER DROPS</a>
+      </div>
+    </nav>
+
+    <div class="sticker-layer" id="error-stickers"></div>
+
+    <section class="error-container">
+      <div class="cd-error-stage">
+        <div class="cd-error-case interactive" id="cd-error-case" title="Toca o mantén presionado el CD para frenarlo">
+          <div class="holo-glare" id="cd-error-glare"></div>
+          <div class="case-fracture-reflection" id="case-fracture-reflection" aria-hidden="true"></div>
+          <div class="case-spine"></div>
+          <div class="cd-error-disc" id="cd-error-disc">
+            <div class="cd-ring-outer">
+              <div class="cd-ring-inner"></div>
+            </div>
+            <span class="cd-label-top">MYFANBOX // ERR-404</span>
+            <span class="cd-label-bottom">SIDE B • UNRELEASED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-content">
+        <span class="error-badge" id="error-badge">TRACK 404 • NO ESTÁ EN EL SETLIST</span>
+        <div class="title-refraction-wrap" id="title-refraction-wrap">
+          <h1 class="error-title" id="error-title">ESTE DISCO<br />NO EXISTE</h1>
+          <div class="error-title-shard error-title-shard-top" id="error-title-top" aria-hidden="true">ESTE DISCO<br />NO EXISTE</div>
+          <div class="error-title-shard error-title-shard-bottom" id="error-title-bottom" aria-hidden="true">ESTE DISCO<br />NO EXISTE</div>
+        </div>
+        <p class="error-desc" id="error-desc">
+          Parece que el enlace se rayó o esta página se quedó en el backstage. Tocá el CD para frenar la pista o volvé a la tienda para explorar los Mini CDs, hoodies y stickers disponibles.
+        </p>
+
+        <div class="error-actions" id="error-actions">
+          <a href="/" class="btn-primary interactive">Volver al Inicio →</a>
+          <a href="/#catalogo" class="btn-secondary interactive">Explorar Colección</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ERROR_STICKERS = [
+      { label: 'SKIP >>', color: '#FDE047', nx: 0.14, ny: 0.24, rot: -14 },
+      { label: 'NO SIGNAL', color: '#FB923C', nx: 0.85, ny: 0.22, rot: 16 },
+      { label: '404', color: '#FBCFE8', nx: 0.16, ny: 0.78, rot: 12 },
+      { label: 'SIDE B', color: '#A7F3D0', nx: 0.84, ny: 0.76, rot: -18 },
+      { label: 'SCRATCHED', color: '#C7D2FE', nx: 0.5, ny: 0.15, rot: 8 }
+    ];
+
+    const CORRUPTED_TITLES = [
+      'EST3 D1SC0\nN0 EX1ST3',
+      'ERR_404://\nS1D3_B.DAT',
+      'TR4CK_L0ST\n[C0RRUPT]',
+      'S1N_S3Ñ4L\n// 0x000404',
+      'ESTE DISCO\nNO EXISTE'
+    ];
+
+    function init404Page() {
+      const stage = document.getElementById('error-stage');
+      const layer = document.getElementById('error-stickers');
+      const cdCase = document.getElementById('cd-error-case');
+      const cdDisc = document.getElementById('cd-error-disc');
+      const glare = document.getElementById('cd-error-glare');
+      const caseReflection = document.getElementById('case-fracture-reflection');
+      const crosshair = document.getElementById('crosshair');
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      const soundDot = document.getElementById('sound-dot');
+      const soundLabel = document.getElementById('sound-label');
+      const darknessLayer = document.getElementById('decay-darkness');
+      const errorNav = document.getElementById('error-nav');
+      const errorBadge = document.getElementById('error-badge');
+      const titleWrap = document.getElementById('title-refraction-wrap');
+      const errorTitle = document.getElementById('error-title');
+      const errorTitleTop = document.getElementById('error-title-top');
+      const errorTitleBottom = document.getElementById('error-title-bottom');
+      const errorDesc = document.getElementById('error-desc');
+      const cracksLayer = document.getElementById('screen-cracks');
+      const crackPaths = Array.from(document.querySelectorAll<SVGPathElement>('#screen-cracks .crack-line'));
+      const shardPolys = Array.from(document.querySelectorAll<SVGPolygonElement>('#screen-cracks .glass-shard'));
+
+      if (!stage || !layer) return;
+
+      const cracksData = crackPaths.map((pathEl) => {
+        const length = pathEl.getTotalLength();
+        const threshold = parseFloat(pathEl.dataset.threshold || '0');
+        pathEl.style.strokeDasharray = `${length}`;
+        pathEl.style.strokeDashoffset = `${length}`;
+        pathEl.style.opacity = '0';
+        return { el: pathEl, length, threshold, started: false, done: false };
+      });
+
+      const shardsData = shardPolys.map((polyEl) => ({
+        el: polyEl,
+        threshold: parseFloat(polyEl.dataset.threshold || '0'),
+        shown: false
+      }));
+
+      const audioProbe = document.createElement('audio');
+      const canPlayOgg =
+        audioProbe.canPlayType('audio/ogg; codecs="vorbis"') !== '' ||
+        audioProbe.canPlayType('audio/ogg; codecs="opus"') !== '';
+      const customAudioSrc = canPlayOgg ? '/audio/track-404.ogg' : '/audio/track-404.mp3';
+
+      let targetDiscRate = 1;
+      let currentDiscRate = 1;
+      let isHoveringCd = false;
+      let isHoldingCd = false;
+      let slowTapTimer = 0;
+      let glitchAudioJolt = 0;
+      const discAnimation = cdDisc?.getAnimations()[0] || null;
+
+      let audioCtx: AudioContext | null = null;
+      let gainNode: GainNode | null = null;
+      let sourceNode: AudioBufferSourceNode | null = null;
+      let decodedBuffer: AudioBuffer | null = null;
+      let isFetchingBuffer = false;
+      let isSourceStarted = false;
+      let isMuted = false;
+
+      function setTitleMarkup(html: string) {
+        if (errorTitle) errorTitle.innerHTML = html;
+        if (errorTitleTop) errorTitleTop.innerHTML = html;
+        if (errorTitleBottom) errorTitleBottom.innerHTML = html;
+      }
+
+      function updateSoundButtonUI() {
+        if (!soundBtn || !soundDot || !soundLabel) return;
+        const isPlaying = Boolean(audioCtx && audioCtx.state === 'running' && isSourceStarted && !isMuted);
+        soundBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+        soundDot.classList.toggle('is-active', isPlaying);
+        soundLabel.textContent = isMuted ? 'AUDIO OFF' : isPlaying ? 'AUDIO ON' : 'ACTIVAR AUDIO';
+      }
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextCtor =
+            window.AudioContext ||
+            (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          if (!AudioContextCtor) return null;
+
+          audioCtx = new AudioContextCtor();
+          gainNode = audioCtx.createGain();
+          gainNode.gain.value = isMuted ? 0 : 0.65;
+          gainNode.connect(audioCtx.destination);
+        }
+        return audioCtx;
+      }
+
+      function startGaplessLoop() {
+        if (!audioCtx || !gainNode || !decodedBuffer || isSourceStarted || !document.body.contains(stage)) return;
+        if (audioCtx.state !== 'running') return;
+
+        sourceNode = audioCtx.createBufferSource();
+        sourceNode.buffer = decodedBuffer;
+        sourceNode.loop = true;
+        sourceNode.loopStart = 0;
+        sourceNode.loopEnd = decodedBuffer.duration;
+        sourceNode.playbackRate.value = Math.max(0.25, Math.min(2.0, currentDiscRate));
+        sourceNode.connect(gainNode);
+        sourceNode.start(0);
+        isSourceStarted = true;
+        updateSoundButtonUI();
+      }
+
+      async function loadAndPlayAudio() {
+        if (isMuted || !document.body.contains(stage)) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        if (ctx.state === 'suspended') {
+          try {
+            await ctx.resume();
+          } catch {
+            updateSoundButtonUI();
+          }
+        }
+
+        if (decodedBuffer) {
+          startGaplessLoop();
+          updateSoundButtonUI();
+          return;
+        }
+
+        if (isFetchingBuffer) return;
+        isFetchingBuffer = true;
+
+        try {
+          const response = await fetch(customAudioSrc);
+          const arrayBuffer = await response.arrayBuffer();
+          if (!document.body.contains(stage) || !audioCtx) return;
+          decodedBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+          startGaplessLoop();
+          updateSoundButtonUI();
+        } catch {
+          updateSoundButtonUI();
+        } finally {
+          isFetchingBuffer = false;
+        }
+      }
+
+      loadAndPlayAudio();
+
+      const unlockAudioOnFirstGesture = () => {
+        if (!isMuted) {
+          loadAndPlayAudio();
+        }
+        if (audioCtx && audioCtx.state === 'running' && isSourceStarted) {
+          window.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
+          window.removeEventListener('keydown', unlockAudioOnFirstGesture);
+        }
+      };
+
+      window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { passive: true });
+      window.addEventListener('keydown', unlockAudioOnFirstGesture, { passive: true });
+
+      soundBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isMuted = !isMuted;
+
+        if (isMuted) {
+          if (gainNode && audioCtx) {
+            gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+          }
+          updateSoundButtonUI();
+        } else {
+          loadAndPlayAudio().then(() => {
+            if (gainNode && audioCtx) {
+              gainNode.gain.setTargetAtTime(0.65, audioCtx.currentTime, 0.06);
+            }
+            updateSoundButtonUI();
+          });
+        }
+      });
+
+      function syncDiscTargetRate() {
+        if (isHoldingCd) {
+          targetDiscRate = 0.25;
+        } else if (slowTapTimer) {
+          targetDiscRate = 0.35;
+        } else if (isHoveringCd) {
+          targetDiscRate = 1.65;
+        } else {
+          targetDiscRate = 1;
+        }
+      }
+
+      if (cdCase) {
+        let tiltRaf = 0;
+
+        cdCase.addEventListener('pointerenter', () => {
+          isHoveringCd = true;
+          syncDiscTargetRate();
+        });
+
+        cdCase.addEventListener(
+          'pointermove',
+          (e) => {
+            if (tiltRaf) return;
+            const clientX = e.clientX;
+            const clientY = e.clientY;
+
+            tiltRaf = requestAnimationFrame(() => {
+              tiltRaf = 0;
+              const rect = cdCase.getBoundingClientRect();
+              const x = clientX - rect.left;
+              const y = clientY - rect.top;
+              const normX = x / rect.width - 0.5;
+              const normY = y / rect.height - 0.5;
+              const pressScale = isHoldingCd ? 0.97 : 1.03;
+
+              cdCase.style.transform = `perspective(900px) rotateX(${(normY * -18).toFixed(2)}deg) rotateY(${(normX * 18).toFixed(2)}deg) scale(${pressScale})`;
+
+              if (glare) {
+                glare.style.opacity = '1';
+                glare.style.background = `radial-gradient(circle at ${x.toFixed(0)}px ${y.toFixed(0)}px, rgba(255,255,255,0.55) 0%, transparent 65%)`;
+              }
+            });
+          },
+          { passive: true }
+        );
+
+        cdCase.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          if (!isMuted) loadAndPlayAudio();
+          isHoldingCd = true;
+          cdCase.classList.add('is-braking');
+          if (slowTapTimer) {
+            clearTimeout(slowTapTimer);
+            slowTapTimer = 0;
+          }
+          syncDiscTargetRate();
+        });
+
+        const releaseCdBrake = () => {
+          if (!isHoldingCd) return;
+          isHoldingCd = false;
+          cdCase.classList.remove('is-braking');
+          slowTapTimer = window.setTimeout(() => {
+            slowTapTimer = 0;
+            syncDiscTargetRate();
+          }, 850);
+          syncDiscTargetRate();
+        };
+
+        cdCase.addEventListener('pointerup', releaseCdBrake);
+        cdCase.addEventListener('pointercancel', releaseCdBrake);
+
+        cdCase.addEventListener('pointerleave', () => {
+          if (tiltRaf) {
+            cancelAnimationFrame(tiltRaf);
+            tiltRaf = 0;
+          }
+          isHoveringCd = false;
+          if (isHoldingCd) {
+            releaseCdBrake();
+          } else {
+            syncDiscTargetRate();
+          }
+          cdCase.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+          if (glare) glare.style.opacity = '0';
+        });
+      }
+
+      layer.innerHTML = '';
+
+      interface FloatingBadge {
+        el: HTMLDivElement;
+        anchorX: number;
+        anchorY: number;
+        x: number;
+        y: number;
+        vx: number;
+        vy: number;
+        baseRot: number;
+        rot: number;
+        vRot: number;
+        phase: number;
+        dragging: boolean;
+        corrupted: boolean;
+      }
+
+      const items: FloatingBadge[] = [];
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      const size = Math.max(62, Math.min(88, Math.min(w, h) * 0.1));
+
+      ERROR_STICKERS.forEach((data) => {
+        const el = document.createElement('div');
+        el.className = 'err-sticker interactive';
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.backgroundColor = data.color;
+        el.textContent = data.label;
+        layer.appendChild(el);
+
+        const anchorX = w * data.nx - size * 0.5;
+        const anchorY = h * data.ny - size * 0.5;
+
+        const item: FloatingBadge = {
+          el,
+          anchorX,
+          anchorY,
+          x: anchorX,
+          y: anchorY,
+          vx: 0,
+          vy: 0,
+          baseRot: data.rot,
+          rot: data.rot,
+          vRot: 0,
+          phase: Math.random() * Math.PI * 2,
+          dragging: false,
+          corrupted: false
+        };
+
+        el.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          if (item.corrupted) return;
+          item.dragging = true;
+          item.vx = 0;
+          item.vy = 0;
+          crosshair?.classList.add('is-grabbing');
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener('pointermove', (e) => {
+          if (!item.dragging) return;
+          item.x += e.movementX;
+          item.y += e.movementY;
+          item.vx = e.movementX * 0.45;
+          item.vy = e.movementY * 0.45;
+          item.vRot = e.movementX * 0.25;
+        });
+
+        el.addEventListener('pointerup', (e) => {
+          if (!item.dragging) return;
+          item.dragging = false;
+          crosshair?.classList.remove('is-grabbing');
+          el.releasePointerCapture(e.pointerId);
+        });
+
+        items.push(item);
+      });
+
+      function corruptAndVanishElement(el: HTMLElement | null) {
+        if (!el || el.classList.contains('is-corrupted-out')) return;
+        el.classList.add('is-corrupted-out');
+      }
+
+      const startTime = performance.now();
+      let nextGlitchAt = startTime + 2800;
+      let glitchTimeout = 0;
+      let cracksActivated = false;
+      let dimmedApplied = false;
+      let lastDarknessOpacity = -1;
+      let lastRefractionStep = -1;
+      const stickerDeathOrder = [4, 1, 3, 0, 2];
+
+      function triggerGlitchPulse(decayProgress: number) {
+        if (!document.body.contains(stage)) return;
+
+        stage.classList.add('is-glitching');
+        glitchAudioJolt = (Math.random() > 0.5 ? 1 : -1) * (0.14 + decayProgress * 0.16);
+
+        if (decayProgress > 0.18) {
+          const scrambled = CORRUPTED_TITLES[Math.floor(Math.random() * (CORRUPTED_TITLES.length - 1))];
+          setTitleMarkup(scrambled.replace('\n', '<br />'));
+        }
+
+        const pulseDuration = 160 + Math.random() * 140;
+        glitchTimeout = window.setTimeout(() => {
+          stage.classList.remove('is-glitching');
+          glitchAudioJolt = 0;
+
+          if (decayProgress >= 0.92) {
+            setTitleMarkup('S1N_S3Ñ4L<br />// 0x000404');
+          } else {
+            setTitleMarkup('ESTE DISCO<br />NO EXISTE');
+          }
+        }, pulseDuration);
+      }
+
+      function tick(now: number) {
+        if (!document.body.contains(stage)) {
+          if (glitchTimeout) clearTimeout(glitchTimeout);
+          if (sourceNode) {
+            try {
+              sourceNode.stop();
+              sourceNode.disconnect();
+            } catch {}
+          }
+          if (audioCtx) {
+            audioCtx.close().catch(() => {});
+          }
+          return;
+        }
+
+        const elapsedSec = (now - startTime) / 1000;
+        const decayProgress = Math.min(1, Math.max(0, (elapsedSec - 3) / 33));
+
+        if (darknessLayer) {
+          const nextOpacity = Number((decayProgress * 0.93).toFixed(3));
+          if (Math.abs(nextOpacity - lastDarknessOpacity) >= 0.004) {
+            lastDarknessOpacity = nextOpacity;
+            darknessLayer.style.opacity = `${nextOpacity}`;
+          }
+        }
+
+        if (decayProgress > 0.055 && cracksLayer && !cracksActivated) {
+          cracksActivated = true;
+          cracksLayer.classList.add('is-active');
+        }
+
+        if (cracksActivated) {
+          for (let i = 0; i < cracksData.length; i++) {
+            const crack = cracksData[i];
+            if (crack.done || decayProgress <= crack.threshold) continue;
+            if (!crack.started) {
+              crack.started = true;
+              crack.el.style.opacity = '1';
+            }
+            const localProgress = Math.min(1, (decayProgress - crack.threshold) / 0.14);
+            if (localProgress >= 1) {
+              crack.done = true;
+              crack.el.style.strokeDashoffset = '0';
+            } else {
+              crack.el.style.strokeDashoffset = (crack.length * (1 - localProgress)).toFixed(1);
+            }
+          }
+
+          for (let i = 0; i < shardsData.length; i++) {
+            const shard = shardsData[i];
+            if (!shard.shown && decayProgress >= shard.threshold) {
+              shard.shown = true;
+              shard.el.classList.add('is-visible');
+            }
+          }
+
+          const refractionStep = Math.round(decayProgress * 40);
+          if (refractionStep !== lastRefractionStep) {
+            lastRefractionStep = refractionStep;
+            const shift = (decayProgress * 5.5).toFixed(2);
+            const skew = (decayProgress * -2.2).toFixed(2);
+            if (titleWrap) {
+              titleWrap.style.setProperty('--refract-shift', `${shift}px`);
+              titleWrap.style.setProperty('--refract-skew', `${skew}deg`);
+              titleWrap.style.setProperty('--refract-opacity', `${Math.min(0.95, decayProgress * 1.2).toFixed(2)}`);
+            }
+            if (caseReflection) {
+              caseReflection.style.opacity = `${Math.min(0.85, decayProgress * 0.95).toFixed(2)}`;
+            }
+            if (cdDisc) {
+              const discWarp = 1 + decayProgress * 0.035;
+              cdDisc.style.setProperty('--disc-warp', `${discWarp.toFixed(3)}`);
+            }
+          }
+        }
+
+        if (decayProgress > 0.42 && !dimmedApplied) {
+          dimmedApplied = true;
+          stage.classList.add('is-dimmed');
+        }
+
+        stickerDeathOrder.forEach((stickerIdx, orderIdx) => {
+          const threshold = 0.08 + orderIdx * 0.11;
+          if (decayProgress >= threshold && items[stickerIdx] && !items[stickerIdx].corrupted) {
+            items[stickerIdx].corrupted = true;
+            items[stickerIdx].dragging = false;
+            corruptAndVanishElement(items[stickerIdx].el);
+          }
+        });
+
+        if (decayProgress >= 0.64) {
+          corruptAndVanishElement(errorBadge);
+        }
+
+        if (decayProgress >= 0.78) {
+          corruptAndVanishElement(errorDesc);
+        }
+
+        if (decayProgress >= 0.9) {
+          corruptAndVanishElement(errorNav);
+        }
+
+        if (now >= nextGlitchAt) {
+          triggerGlitchPulse(decayProgress);
+          const minInterval = Math.max(1500, 4200 - decayProgress * 2200);
+          const maxInterval = Math.max(2600, 6200 - decayProgress * 2800);
+          nextGlitchAt = now + minInterval + Math.random() * (maxInterval - minInterval);
+        }
+
+        const effectiveTargetRate = Math.max(0.18, targetDiscRate + glitchAudioJolt);
+
+        if (Math.abs(effectiveTargetRate - currentDiscRate) > 0.004) {
+          currentDiscRate += (effectiveTargetRate - currentDiscRate) * 0.09;
+          if (discAnimation) {
+            discAnimation.updatePlaybackRate(currentDiscRate);
+          }
+          if (sourceNode && audioCtx) {
+            const clampedAudioRate = Math.max(0.25, Math.min(2.0, currentDiscRate));
+            sourceNode.playbackRate.setTargetAtTime(clampedAudioRate, audioCtx.currentTime, 0.035);
+          }
+        }
+
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          if (it.corrupted) continue;
+
+          if (!it.dragging) {
+            it.phase += 0.02;
+            const tx = it.anchorX + Math.cos(it.phase) * 8;
+            const ty = it.anchorY + Math.sin(it.phase * 1.1) * 9;
+
+            it.vx += (tx - it.x) * 0.03;
+            it.vy += (ty - it.y) * 0.03;
+            it.vx *= 0.88;
+            it.vy *= 0.88;
+            it.x += it.vx;
+            it.y += it.vy;
+
+            const targetRot = it.baseRot + Math.sin(it.phase) * 4;
+            it.vRot += (targetRot - it.rot) * 0.04;
+            it.vRot *= 0.85;
+            it.rot += it.vRot;
+          }
+
+          it.el.style.transform = `translate3d(${it.x.toFixed(2)}px, ${it.y.toFixed(2)}px, 0) rotate(${it.rot.toFixed(2)}deg)`;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('astro:page-load', init404Page);
+  </script>
+
+  <style>
+    .error-page {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: clamp(34px, 3.2vw, 52px) clamp(34px, 3.2vw, 52px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      user-select: none;
+      contain: layout style paint;
+    }
+
+    .decay-darkness {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 38% 50%, #14141B 0%, #07070A 85%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      will-change: opacity;
+    }
+
+    .screen-cracks-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 26;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity;
+      transition: opacity 0.25s ease, transform 0.08s ease;
+    }
+
+    .screen-cracks-layer.is-active {
+      visibility: visible;
+      opacity: 0.88;
+    }
+
+    .screen-cracks-layer .crack-line {
+      opacity: 0;
+    }
+
+    .screen-cracks-layer .glass-shard {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .screen-cracks-layer .glass-shard.is-visible {
+      opacity: 0.78;
+    }
+
+    .error-page.is-dimmed .screen-cracks-layer.is-active {
+      opacity: 0.98;
+    }
+
+    .error-page.is-dimmed .screen-cracks-layer .glass-shard.is-visible {
+      opacity: 1;
+    }
+
+    .error-page.is-glitching .screen-cracks-layer.is-active {
+      opacity: 1;
+      transform: translate3d(4px, -2px, 0) scale(1.008);
+    }
+
+    .glitch-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(255, 255, 255, 0.04) 4px
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      will-change: opacity;
+      transition: opacity 0.08s ease;
+    }
+
+    .error-page.is-glitching .glitch-scanlines {
+      opacity: 1;
+    }
+
+    .error-page.is-glitching .cd-error-case {
+      transform: translate3d(-4px, 2px, 0) skewX(-3deg) !important;
+      box-shadow:
+        -6px 0 0 #FF2E63,
+        6px 0 0 #08D9D6,
+        0 10px 0 #18181B;
+    }
+
+    .error-page.is-glitching .title-refraction-wrap {
+      transform: translate3d(5px, -1px, 0) skewX(6deg);
+    }
+
+    .error-page.is-glitching .error-title {
+      text-shadow:
+        -4px 0 #FF2E63,
+        4px 0 #08D9D6;
+    }
+
+    .error-page.is-glitching .error-badge,
+    .error-page.is-glitching .error-desc,
+    .error-page.is-glitching .error-nav {
+      transform: translate3d(-3px, 1px, 0);
+    }
+
+    :global(.is-corrupted-out) {
+      animation: corruptDeath 0.65s steps(4, end) forwards !important;
+      pointer-events: none !important;
+    }
+
+    @keyframes corruptDeath {
+      0% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+      }
+      25% {
+        opacity: 0.9;
+        transform: translate3d(-10px, 0, 0);
+        clip-path: inset(12% 0 28% 0);
+      }
+      50% {
+        opacity: 0.65;
+        transform: translate3d(14px, 0, 0);
+        clip-path: inset(42% 0 10% 0);
+      }
+      75% {
+        opacity: 0.3;
+        transform: translate3d(-6px, 0, 0);
+        clip-path: inset(65% 0 18% 0);
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+        clip-path: inset(50% 0 50% 0);
+      }
+    }
+
+    .error-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: clamp(18px, 2.4vh, 30px) 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+    }
+
+    .brand-logo {
+      font-weight: 900;
+      font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.6s ease;
+    }
+
+    .error-page.is-dimmed .brand-logo {
+      color: #FAF8F2;
+    }
+
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sound-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1.5px solid var(--text-primary);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      background: rgba(250, 248, 242, 0.92);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      transform: translateY(-2px);
+      background: var(--accent-yellow);
+    }
+
+    .sound-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #A1A1AA;
+      border: 1px solid #18181B;
+      transition: background-color 0.2s ease;
+    }
+
+    .sound-dot.is-active {
+      background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    .nav-cta {
+      padding: 10px 22px;
+      border: 1.5px solid var(--text-primary);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: rgba(250, 248, 242, 0.92);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .sticker-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    :global(.err-sticker) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: 3px solid #18181B;
+      border-radius: 20px;
+      box-shadow:
+        0 0 0 4px #FFFFFF,
+        0 10px 20px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.72rem;
+      color: #18181B;
+      text-align: center;
+      padding: 6px;
+      pointer-events: auto;
+      touch-action: none;
+      will-change: transform;
+    }
+
+    .error-container {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 96px 6vw 64px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 64px);
+    }
+
+    .cd-error-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cd-error-case {
+      position: relative;
+      width: clamp(230px, 26vw, 310px);
+      aspect-ratio: 1.08 / 1;
+      border-radius: 18px;
+      border: 2.5px solid var(--text-primary);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(244, 244, 245, 0.78));
+      box-shadow:
+        0 12px 0 var(--text-primary),
+        0 28px 46px rgba(24, 24, 27, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.6s ease;
+    }
+
+    .error-page.is-dimmed .cd-error-case {
+      border-color: var(--accent-yellow);
+      box-shadow:
+        0 12px 0 var(--accent-yellow),
+        0 24px 60px rgba(251, 191, 36, 0.22);
+    }
+
+    .cd-error-case.is-braking {
+      box-shadow:
+        0 5px 0 var(--text-primary),
+        0 14px 24px rgba(24, 24, 27, 0.2);
+    }
+
+    .holo-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      transition: opacity 0.2s ease;
+    }
+
+    .case-fracture-reflection {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 5;
+      background:
+        linear-gradient(122deg, transparent 36%, rgba(255, 255, 255, 0.45) 37.5%, rgba(125, 211, 252, 0.22) 39%, transparent 40.5%),
+        linear-gradient(54deg, transparent 58%, rgba(255, 255, 255, 0.38) 59%, rgba(253, 224, 71, 0.2) 60.5%, transparent 62%);
+      transition: opacity 0.4s ease;
+    }
+
+    .case-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      background: #18181B;
+      border-right: 2px solid var(--text-primary);
+      z-index: 3;
+    }
+
+    .cd-error-disc {
+      --disc-warp: 1;
+      position: relative;
+      margin-left: 16px;
+      width: 74%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 2px solid var(--text-primary);
+      background: conic-gradient(
+        from 20deg,
+        #fde047,
+        #fb923c,
+        #f472b6,
+        #c084fc,
+        #38bdf8,
+        #34d399,
+        #fde047
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      animation: spinBrokenDisc 9s linear infinite;
+    }
+
+    @keyframes spinBrokenDisc {
+      0% {
+        transform: rotate(0deg) scaleX(var(--disc-warp));
+      }
+      45% {
+        transform: rotate(175deg) scaleX(1);
+      }
+      50% {
+        transform: rotate(168deg) scaleY(var(--disc-warp));
+      }
+      100% {
+        transform: rotate(360deg) scaleX(var(--disc-warp));
+      }
+    }
+
+    .cd-ring-outer {
+      width: 34%;
+      height: 34%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cd-ring-inner {
+      width: 48%;
+      height: 48%;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 2px solid var(--text-primary);
+    }
+
+    .cd-label-top,
+    .cd-label-bottom {
+      position: absolute;
+      font-size: 0.54rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #18181B;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #18181B;
+    }
+
+    .cd-label-top {
+      top: 14%;
+    }
+
+    .cd-label-bottom {
+      bottom: 14%;
+    }
+
+    .error-content {
+      max-width: 520px;
+    }
+
+    .error-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      background: var(--accent-yellow);
+      border: 1.5px solid var(--text-primary);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 3px 0 var(--text-primary);
+    }
+
+    .title-refraction-wrap {
+      --refract-shift: 0px;
+      --refract-skew: 0deg;
+      --refract-opacity: 0;
+      position: relative;
+      margin-bottom: 18px;
+      will-change: transform;
+    }
+
+    .error-title,
+    .error-title-shard {
+      font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      transition: color 0.7s ease;
+    }
+
+    .error-title-shard {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--refract-opacity);
+      will-change: transform, opacity;
+    }
+
+    .error-title-shard-top {
+      clip-path: polygon(0 0, 100% 0, 100% 42%, 0 54%);
+      transform: translate3d(calc(var(--refract-shift) * -1), -1px, 0) skewX(var(--refract-skew));
+      text-shadow: -2px 0 rgba(56, 189, 248, 0.75);
+    }
+
+    .error-title-shard-bottom {
+      clip-path: polygon(0 54%, 100% 42%, 100% 100%, 0 100%);
+      transform: translate3d(var(--refract-shift), 1px, 0) skewX(calc(var(--refract-skew) * -1));
+      text-shadow: 2px 0 rgba(244, 114, 182, 0.75);
+    }
+
+    .error-page.is-dimmed .error-title,
+    .error-page.is-dimmed .error-title-shard {
+      color: #FAF8F2;
+    }
+
+    .error-desc {
+      font-size: clamp(0.96rem, 1.15vw, 1.1rem);
+      line-height: 1.58;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      transition: color 0.7s ease;
+    }
+
+    .error-page.is-dimmed .error-desc {
+      color: #A1A1AA;
+    }
+
+    .error-actions {
+      position: relative;
+      z-index: 35;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      background-color: var(--accent-yellow);
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.94rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid var(--text-primary);
+      box-shadow: 0 4px 0 var(--text-primary);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.4s ease;
+    }
+
+    .error-page.is-dimmed .btn-primary {
+      border-color: #FAF8F2;
+      box-shadow: 0 4px 0 #FAF8F2;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-yellow-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 26px;
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.94rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid var(--text-primary);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--text-primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .error-page.is-dimmed .btn-secondary {
+      background-color: #18181B;
+      color: #FAF8F2;
+      border-color: #FAF8F2;
+    }
+
+    .error-page.is-dimmed .btn-secondary:hover {
+      background-color: #FAF8F2;
+      color: #18181B;
+    }
+
+    @media (max-width: 960px) {
+      .error-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .error-content {
+        margin: 0 auto;
+      }
+
+      .error-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</BaseLayout>

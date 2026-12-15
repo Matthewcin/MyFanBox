@@ -1,0 +1,1412 @@
+---
+interface ProductItem {
+  id: string;
+  category: 'mini-cds' | 'ropa' | 'stickers';
+  tag: string;
+  title: string;
+  price: string;
+  desc: string;
+  accent: string;
+  span: 'span-2' | 'span-1';
+  sizes?: string[];
+  images: { src: string; label: string; bg: string }[];
+}
+
+const PRODUCTS: ProductItem[] = [
+  {
+    id: 'mini-cd-nfc',
+    category: 'mini-cds',
+    tag: 'NFC + SPOTIFY',
+    title: 'Llavero Mini CD NFC',
+    price: '$30.000 COP',
+    desc: 'Acerca tu celular y abre al instante tu álbum o playlist favorita. Estuche acrílico transparente con arte personalizado.',
+    accent: '#FBBF24',
+    span: 'span-2',
+    images: [
+      { src: '', label: 'Frente Estuche', bg: 'linear-gradient(135deg, #FBBF24, #F59E0B)' },
+      { src: '', label: 'Disco Interior', bg: 'linear-gradient(135deg, #38BDF8, #818CF8)' },
+      { src: '', label: 'Escaneo NFC', bg: 'linear-gradient(135deg, #34D399, #059669)' }
+    ]
+  },
+  {
+    id: 'mini-cd-qr',
+    category: 'mini-cds',
+    tag: 'CÓDIGO QR',
+    title: 'Llavero Mini CD QR',
+    price: '$28.000 COP',
+    desc: 'Escaneo rápido desde cualquier cámara. Ideal para regalar tu canción favorita en formato coleccionable.',
+    accent: '#38BDF8',
+    span: 'span-1',
+    images: [
+      { src: '', label: 'Vista Principal', bg: 'linear-gradient(135deg, #38BDF8, #0284C7)' },
+      { src: '', label: 'Reverso QR', bg: 'linear-gradient(135deg, #A78BFA, #6D28D9)' }
+    ]
+  },
+  {
+    id: 'hoodie-tropicoqueta',
+    category: 'ropa',
+    tag: 'S — 2XL • PEDRERÍA OPCIONAL',
+    title: 'Hoodie Tropicoqueta',
+    price: '$140.000 COP',
+    desc: 'Algodón pesado premium con estampado DTF de alta densidad y opción de pedrería aplicada a mano.',
+    accent: '#F472B6',
+    span: 'span-1',
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    images: [
+      { src: '', label: 'Frente Hoodie', bg: 'linear-gradient(135deg, #F472B6, #DB2777)' },
+      { src: '', label: 'Espalda Tour', bg: 'linear-gradient(135deg, #FB7185, #E11D48)' },
+      { src: '', label: 'Detalle Pedrería', bg: 'linear-gradient(135deg, #FDE047, #F472B6)' },
+      { src: '', label: 'Fit Oversize', bg: 'linear-gradient(135deg, #C084FC, #7C3AED)' }
+    ]
+  },
+  {
+    id: 'latina-crop',
+    category: 'ropa',
+    tag: 'S — 2XL • TOUR EDITION',
+    title: 'Latina Crop Top',
+    price: '$80.000 COP',
+    desc: 'Corte ajustado suave al tacto con gráfico frontal resistente a lavadas y acabados de concierto.',
+    accent: '#FB923C',
+    span: 'span-1',
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    images: [
+      { src: '', label: 'Vista Frontal', bg: 'linear-gradient(135deg, #FB923C, #EA580C)' },
+      { src: '', label: 'Detalle Estampado', bg: 'linear-gradient(135deg, #FBBF24, #D97706)' }
+    ]
+  },
+  {
+    id: 'sparkly-oversized',
+    category: 'ropa',
+    tag: 'UNISEX • S — 2XL',
+    title: 'Camiseta Sparkly Oversized',
+    price: '$90.000 COP',
+    desc: 'Fit holgado unisex con brillo sutil sobre el arte y cuello acanalado grueso.',
+    accent: '#A78BFA',
+    span: 'span-1',
+    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    images: [
+      { src: '', label: 'Frente Unisex', bg: 'linear-gradient(135deg, #A78BFA, #7C3AED)' },
+      { src: '', label: 'Espalda Setlist', bg: 'linear-gradient(135deg, #38BDF8, #4F46E5)' },
+      { src: '', label: 'Textura Tela', bg: 'linear-gradient(135deg, #F472B6, #9333EA)' }
+    ]
+  },
+  {
+    id: 'sticker-pack',
+    category: 'stickers',
+    tag: 'DIE-CUT VINYL • 12 PCS',
+    title: 'Pack Stickers Fanbox',
+    price: '$18.000 COP',
+    desc: 'Set de 12 calcomanías laminadas resistentes al agua para laptops, termos y fundas.',
+    accent: '#34D399',
+    span: 'span-1',
+    images: [
+      { src: '', label: 'Pack Completo', bg: 'linear-gradient(135deg, #34D399, #059669)' },
+      { src: '', label: 'Acabado Holográfico', bg: 'linear-gradient(135deg, #FBBF24, #34D399)' }
+    ]
+  }
+];
+
+const SKELETON_SLOTS = ['span-2', 'span-1', 'span-1', 'span-1', 'span-1', 'span-1'];
+---
+
+<section class="catalog-section" id="catalogo">
+  <div class="catalog-inner">
+    <div class="catalog-top-row">
+      <div class="catalog-header">
+        <span class="catalog-tag">COLECCIÓN ACTUAL</span>
+        <h2 class="catalog-title">Hecho por una fan,<br />pensado para tu colección</h2>
+        <p class="catalog-desc">
+          Filtra por categoría y haz clic en cualquier artículo para ver sus fotos, detalles y tallas al instante.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar productos">
+        <button type="button" class="filter-pill is-active interactive" data-filter="all">Todos</button>
+        <button type="button" class="filter-pill interactive" data-filter="mini-cds">Mini CDs</button>
+        <button type="button" class="filter-pill interactive" data-filter="ropa">Ropa & Hoodies</button>
+        <button type="button" class="filter-pill interactive" data-filter="stickers">Stickers</button>
+      </div>
+    </div>
+
+    <div class="catalog-grid-stage" id="catalog-stage">
+      <div class="bento-grid skeleton-grid" id="catalog-skeletons" aria-hidden="true">
+        {SKELETON_SLOTS.map((spanClass) => (
+          <div class={`bento-card skeleton-card ${spanClass}`}>
+            <div class="card-top">
+              <span class="skel-block skel-pill"></span>
+              <span class="skel-block skel-price"></span>
+            </div>
+            <div class="cd-stage">
+              <div class="skel-block skel-media"></div>
+            </div>
+            <div class="card-bottom">
+              <div class="skel-block skel-title"></div>
+              <div class="skel-block skel-line"></div>
+              <div class="skel-block skel-line short"></div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="bento-grid" id="catalog-grid">
+        {PRODUCTS.map((item) => (
+          <article
+            class={`bento-card tilt-card interactive ${item.span}`}
+            style={`--card-accent: ${item.accent};`}
+            data-category={item.category}
+            data-product={JSON.stringify(item)}
+          >
+            <div class="holo-glare"></div>
+            <div class="card-top">
+              <span class="card-badge">{item.tag}</span>
+              <span class="card-price">{item.price}</span>
+            </div>
+
+            <div class="cd-stage" aria-hidden="true">
+              {item.category === 'mini-cds' ? (
+                <div class="cd-jewel-case">
+                  <div class="cd-disc">
+                    <div class="cd-ring"></div>
+                  </div>
+                </div>
+              ) : (
+                <div class="merch-preview-box skel-surface" style={`background: ${item.images[0].bg};`}>
+                  {item.images[0].src ? (
+                    <img
+                      src={item.images[0].src}
+                      alt={item.title}
+                      class="merch-preview-img is-loading"
+                      loading="lazy"
+                      onload="this.classList.remove('is-loading')"
+                    />
+                  ) : (
+                    <span class="merch-preview-label">{item.images[0].label}</span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div class="card-bottom">
+              <div class="card-title-row">
+                <h3>{item.title}</h3>
+                <span class="card-open-hint">Ver +{item.images.length} fotos →</span>
+              </div>
+              <p>{item.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="product-drawer-backdrop" id="product-backdrop" aria-hidden="true">
+    <div class="product-modal-morph" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close-btn interactive" id="modal-close-btn" aria-label="Cerrar producto">
+        ✕
+      </button>
+
+      <div class="modal-layout">
+        <div class="modal-gallery-col">
+          <div class="modal-main-stage skel-surface" id="modal-main-stage"></div>
+          <div class="modal-thumbs-row" id="modal-thumbs-row"></div>
+        </div>
+
+        <div class="modal-info-col">
+          <span class="modal-badge" id="modal-badge"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-price" id="modal-price"></p>
+          <p class="modal-desc" id="modal-desc"></p>
+
+          <div class="modal-sizes-wrap" id="modal-sizes-wrap">
+            <span class="modal-sizes-label">Selecciona tu talla:</span>
+            <div class="modal-sizes-list" id="modal-sizes-list"></div>
+          </div>
+
+          <div class="modal-cta-group">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="modal-wa-btn interactive" id="modal-wa-btn">
+              Pedir por WhatsApp →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface ProductImage {
+    src: string;
+    label: string;
+    bg: string;
+  }
+
+  interface ProductData {
+    id: string;
+    category: string;
+    tag: string;
+    title: string;
+    price: string;
+    desc: string;
+    accent: string;
+    sizes?: string[];
+    images: ProductImage[];
+  }
+
+  declare global {
+    interface Window {
+      setCatalogLoading?: (loading: boolean) => void;
+    }
+  }
+
+  function initCatalogInteractions() {
+    const stage = document.getElementById('catalog-stage');
+    const grid = document.getElementById('catalog-grid');
+    const skeletonGrid = document.getElementById('catalog-skeletons');
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#catalog-grid .bento-card'));
+
+    const backdrop = document.getElementById('product-backdrop');
+    const modal = document.getElementById('product-modal');
+    const closeBtn = document.getElementById('modal-close-btn');
+    const mainStage = document.getElementById('modal-main-stage');
+    const thumbsRow = document.getElementById('modal-thumbs-row');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalPrice = document.getElementById('modal-price');
+    const modalDesc = document.getElementById('modal-desc');
+    const sizesWrap = document.getElementById('modal-sizes-wrap');
+    const sizesList = document.getElementById('modal-sizes-list');
+    const waBtn = document.getElementById('modal-wa-btn') as HTMLAnchorElement | null;
+
+    if (!stage || !grid || !backdrop || !modal) return;
+
+    window.setCatalogLoading = (loading: boolean) => {
+      if (!skeletonGrid || !grid) return;
+      skeletonGrid.classList.toggle('is-visible', loading);
+      grid.classList.toggle('is-loading-hidden', loading);
+    };
+
+    const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
+    let activeSourceCard: HTMLElement | null = null;
+    let currentProduct: ProductData | null = null;
+    let selectedSize = '';
+    let isAnimating = false;
+    let isFiltering = false;
+    let lastClickPoint = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+
+    cards.forEach((card) => {
+      const glare = card.querySelector<HTMLElement>('.holo-glare');
+      let tiltRaf = 0;
+
+      if (supportsFinePointer) {
+        card.addEventListener('pointerenter', () => {
+          if (isFiltering) return;
+          card.style.willChange = 'transform';
+        });
+
+        card.addEventListener(
+          'pointermove',
+          (e) => {
+            if (backdrop.classList.contains('is-open') || isFiltering || tiltRaf) return;
+            const clientX = e.clientX;
+            const clientY = e.clientY;
+
+            tiltRaf = requestAnimationFrame(() => {
+              tiltRaf = 0;
+              const rect = card.getBoundingClientRect();
+              const x = clientX - rect.left;
+              const y = clientY - rect.top;
+              const normX = x / rect.width - 0.5;
+              const normY = y / rect.height - 0.5;
+
+              card.style.transform = `perspective(1100px) rotateX(${(normY * -6.5).toFixed(2)}deg) rotateY(${(normX * 6.5).toFixed(2)}deg) translateY(-4px)`;
+
+              if (glare) {
+                glare.style.opacity = '1';
+                glare.style.background = `radial-gradient(circle at ${x.toFixed(0)}px ${y.toFixed(0)}px, rgba(255,255,255,0.18) 0%, transparent 62%)`;
+              }
+            });
+          },
+          { passive: true }
+        );
+
+        card.addEventListener('pointerleave', () => {
+          if (tiltRaf) {
+            cancelAnimationFrame(tiltRaf);
+            tiltRaf = 0;
+          }
+          card.style.transform = '';
+          card.style.willChange = 'auto';
+          if (glare) glare.style.opacity = '0';
+        });
+      }
+
+      card.addEventListener('click', (e) => {
+        const raw = card.dataset.product;
+        if (!raw || isAnimating || isFiltering || backdrop.classList.contains('is-open')) return;
+        const rect = card.getBoundingClientRect();
+        lastClickPoint = {
+          x: e.clientX || rect.left + rect.width * 0.5,
+          y: e.clientY || rect.top + rect.height * 0.5
+        };
+        const product: ProductData = JSON.parse(raw);
+        openProductFromCard(card, product);
+      });
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter || 'all';
+        if (btn.classList.contains('is-active') || isFiltering) return;
+        isFiltering = true;
+
+        filterButtons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        const startHeight = stage.getBoundingClientRect().height;
+        stage.style.height = `${startHeight}px`;
+
+        const stayingCards: HTMLElement[] = [];
+        const leavingCards: HTMLElement[] = [];
+        const enteringCards: HTMLElement[] = [];
+
+        cards.forEach((card) => {
+          card.getAnimations().forEach((a) => a.cancel());
+          card.style.transform = '';
+          const wasVisible = !card.classList.contains('is-hidden');
+          const willBeVisible = filter === 'all' || card.dataset.category === filter;
+
+          if (wasVisible && willBeVisible) {
+            stayingCards.push(card);
+          } else if (wasVisible && !willBeVisible) {
+            leavingCards.push(card);
+          } else if (!wasVisible && willBeVisible) {
+            enteringCards.push(card);
+          }
+        });
+
+        const firstRects = new Map<HTMLElement, DOMRect>();
+        stayingCards.forEach((card) => {
+          firstRects.set(card, card.getBoundingClientRect());
+        });
+
+        const runLayoutShift = () => {
+          leavingCards.forEach((card) => {
+            card.classList.add('is-hidden');
+            card.style.pointerEvents = '';
+          });
+
+          enteringCards.forEach((card) => {
+            card.classList.remove('is-hidden');
+          });
+
+          const endHeight = grid.getBoundingClientRect().height;
+          const animations: Animation[] = [];
+
+          if (Math.abs(startHeight - endHeight) > 1) {
+            stage.style.willChange = 'height';
+            const heightAnim = stage.animate(
+              [
+                { height: `${startHeight}px` },
+                { height: `${endHeight}px` }
+              ],
+              {
+                duration: 740,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards'
+              }
+            );
+            heightAnim.onfinish = () => {
+              stage.style.height = '';
+              stage.style.willChange = 'auto';
+              heightAnim.cancel();
+            };
+            animations.push(heightAnim);
+          } else {
+            stage.style.height = '';
+          }
+
+          stayingCards.forEach((card) => {
+            const firstRect = firstRects.get(card);
+            const lastRect = card.getBoundingClientRect();
+            if (!firstRect) return;
+
+            const dx = firstRect.left - lastRect.left;
+            const dy = firstRect.top - lastRect.top;
+            const sw = firstRect.width / lastRect.width;
+            const sh = firstRect.height / lastRect.height;
+
+            if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || Math.abs(sw - 1) > 0.01) {
+              card.style.willChange = 'transform';
+              const anim = card.animate(
+                [
+                  {
+                    transformOrigin: 'top left',
+                    transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sw}, ${sh})`
+                  },
+                  {
+                    transformOrigin: 'top left',
+                    transform: 'translate3d(0, 0, 0) scale(1, 1)'
+                  }
+                ],
+                {
+                  duration: 740,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                }
+              );
+              anim.onfinish = () => {
+                card.style.willChange = 'auto';
+              };
+              animations.push(anim);
+            }
+          });
+
+          enteringCards.forEach((card, index) => {
+            card.style.willChange = 'transform, opacity';
+            const anim = card.animate(
+              [
+                {
+                  opacity: 0,
+                  transform: 'translate3d(0, 26px, 0) scale(0.92)'
+                },
+                {
+                  opacity: 1,
+                  transform: 'translate3d(0, 0, 0) scale(1)'
+                }
+              ],
+              {
+                duration: 680,
+                delay: index * 65,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'both'
+              }
+            );
+            anim.onfinish = () => {
+              card.style.willChange = 'auto';
+            };
+            animations.push(anim);
+          });
+
+          if (animations.length === 0) {
+            isFiltering = false;
+            return;
+          }
+
+          Promise.all(animations.map((a) => a.finished)).finally(() => {
+            isFiltering = false;
+          });
+        };
+
+        if (leavingCards.length > 0) {
+          const leaveAnims = leavingCards.map((card, index) => {
+            card.style.pointerEvents = 'none';
+            card.style.willChange = 'transform, opacity';
+            const anim = card.animate(
+              [
+                {
+                  opacity: 1,
+                  transform: 'translate3d(0, 0, 0) scale(1)'
+                },
+                {
+                  opacity: 0,
+                  transform: 'translate3d(0, 14px, 0) scale(0.9)'
+                }
+              ],
+              {
+                duration: 420,
+                delay: index * 35,
+                easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+                fill: 'forwards'
+              }
+            );
+            anim.onfinish = () => {
+              card.style.willChange = 'auto';
+            };
+            return anim.finished;
+          });
+
+          Promise.all(leaveAnims).then(() => {
+            leavingCards.forEach((card) => {
+              card.getAnimations().forEach((a) => a.cancel());
+            });
+            runLayoutShift();
+          });
+        } else {
+          runLayoutShift();
+        }
+      });
+    });
+
+    function updateWhatsAppLink() {
+      if (!waBtn || !currentProduct) return;
+      const sizeText = selectedSize ? ` (Talla ${selectedSize})` : '';
+      const msg = encodeURIComponent(`¡Hola MYFANBOX! Quiero pedir: ${currentProduct.title}${sizeText} - ${currentProduct.price}`);
+      waBtn.href = `https://wa.me/573000000000?text=${msg}`;
+    }
+
+    function renderGalleryImage(img: ProductImage) {
+      if (!mainStage) return;
+      mainStage.style.background = img.bg;
+      if (img.src) {
+        mainStage.innerHTML = `<img src="${img.src}" alt="${img.label}" class="modal-main-img is-loading" onload="this.classList.remove('is-loading')" />`;
+      } else {
+        mainStage.innerHTML = `<div class="modal-main-placeholder"><span>${img.label}</span></div>`;
+      }
+    }
+
+    function getOriginVector(targetRect: DOMRect) {
+      let originX = lastClickPoint.x;
+      let originY = lastClickPoint.y;
+
+      if (activeSourceCard && !activeSourceCard.classList.contains('is-hidden')) {
+        const cardRect = activeSourceCard.getBoundingClientRect();
+        originX = cardRect.left + cardRect.width * 0.5;
+        originY = cardRect.top + cardRect.height * 0.5;
+      }
+
+      const targetCenterX = targetRect.left + targetRect.width * 0.5;
+      const targetCenterY = targetRect.top + targetRect.height * 0.5;
+
+      return {
+        dx: originX - targetCenterX,
+        dy: originY - targetCenterY
+      };
+    }
+
+    function openProductFromCard(card: HTMLElement, product: ProductData) {
+      if (!backdrop || !modal || !mainStage || !thumbsRow) return;
+      isAnimating = true;
+      activeSourceCard = card;
+      currentProduct = product;
+      selectedSize = product.sizes?.[1] || product.sizes?.[0] || '';
+
+      modal.getAnimations().forEach((a) => a.cancel());
+      backdrop.getAnimations().forEach((a) => a.cancel());
+
+      modal.style.setProperty('--modal-accent', product.accent);
+      if (modalBadge) modalBadge.textContent = product.tag;
+      if (modalTitle) modalTitle.textContent = product.title;
+      if (modalPrice) modalPrice.textContent = product.price;
+      if (modalDesc) modalDesc.textContent = product.desc;
+
+      renderGalleryImage(product.images[0]);
+
+      thumbsRow.innerHTML = '';
+      if (product.images.length > 1) {
+        thumbsRow.style.display = 'flex';
+        product.images.forEach((img, idx) => {
+          const thumbBtn = document.createElement('button');
+          thumbBtn.type = 'button';
+          thumbBtn.className = `modal-thumb-btn skel-surface interactive ${idx === 0 ? 'is-selected' : ''}`;
+          thumbBtn.style.background = img.bg;
+          thumbBtn.setAttribute('aria-label', img.label);
+
+          if (img.src) {
+            thumbBtn.innerHTML = `<img src="${img.src}" alt="${img.label}" class="is-loading" onload="this.classList.remove('is-loading')" />`;
+          } else {
+            thumbBtn.innerHTML = `<span>${img.label}</span>`;
+          }
+
+          thumbBtn.addEventListener('click', () => {
+            thumbsRow.querySelectorAll('.modal-thumb-btn').forEach((t) => t.classList.remove('is-selected'));
+            thumbBtn.classList.add('is-selected');
+            renderGalleryImage(img);
+          });
+
+          thumbsRow.appendChild(thumbBtn);
+        });
+      } else {
+        thumbsRow.style.display = 'none';
+      }
+
+      if (sizesWrap && sizesList) {
+        if (product.sizes && product.sizes.length > 0) {
+          sizesWrap.style.display = 'block';
+          sizesList.innerHTML = '';
+          product.sizes.forEach((sz) => {
+            const sBtn = document.createElement('button');
+            sBtn.type = 'button';
+            sBtn.className = `size-chip interactive ${sz === selectedSize ? 'is-selected' : ''}`;
+            sBtn.textContent = sz;
+            sBtn.addEventListener('click', () => {
+              selectedSize = sz;
+              sizesList.querySelectorAll('.size-chip').forEach((c) => c.classList.remove('is-selected'));
+              sBtn.classList.add('is-selected');
+              updateWhatsAppLink();
+            });
+            sizesList.appendChild(sBtn);
+          });
+        } else {
+          sizesWrap.style.display = 'none';
+        }
+      }
+
+      updateWhatsAppLink();
+
+      document.documentElement.style.overflow = 'hidden';
+      modal.style.willChange = 'transform, opacity';
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+
+      const targetRect = modal.getBoundingClientRect();
+      const { dx, dy } = getOriginVector(targetRect);
+
+      backdrop.animate(
+        [
+          { opacity: 0 },
+          { opacity: 1 }
+        ],
+        {
+          duration: 420,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        }
+      );
+
+      const modalAnim = modal.animate(
+        [
+          {
+            transformOrigin: 'center center',
+            transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.16)`,
+            opacity: 0
+          },
+          {
+            transformOrigin: 'center center',
+            transform: 'translate3d(0px, 0px, 0) scale(1)',
+            opacity: 1
+          }
+        ],
+        {
+          duration: 560,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        }
+      );
+
+      modalAnim.onfinish = () => {
+        modal.style.willChange = 'auto';
+        isAnimating = false;
+      };
+    }
+
+    function closeProductModal() {
+      if (!backdrop || !modal || !backdrop.classList.contains('is-open') || isAnimating) return;
+      isAnimating = true;
+      modal.style.willChange = 'transform, opacity';
+
+      const currentRect = modal.getBoundingClientRect();
+      const { dx, dy } = getOriginVector(currentRect);
+
+      backdrop.animate(
+        [
+          { opacity: 1 },
+          { opacity: 0 }
+        ],
+        {
+          duration: 380,
+          easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+          fill: 'forwards'
+        }
+      );
+
+      const closeAnim = modal.animate(
+        [
+          {
+            transformOrigin: 'center center',
+            transform: 'translate3d(0px, 0px, 0) scale(1)',
+            opacity: 1
+          },
+          {
+            transformOrigin: 'center center',
+            transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.16)`,
+            opacity: 0
+          }
+        ],
+        {
+          duration: 400,
+          easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+          fill: 'forwards'
+        }
+      );
+
+      closeAnim.onfinish = () => {
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        modal.getAnimations().forEach((a) => a.cancel());
+        backdrop.getAnimations().forEach((a) => a.cancel());
+        modal.style.willChange = 'auto';
+        document.documentElement.style.overflow = '';
+        activeSourceCard = null;
+        isAnimating = false;
+      };
+    }
+
+    closeBtn?.addEventListener('click', closeProductModal);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeProductModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProductModal();
+    });
+  }
+
+  document.addEventListener('astro:page-load', initCatalogInteractions);
+</script>
+
+<style>
+  .catalog-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+    color: #FAF8F2;
+    padding: clamp(64px, 9vh, 110px) 6vw;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .catalog-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .catalog-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 44px;
+  }
+
+  .catalog-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(250, 248, 242, 0.24);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent-yellow);
+    margin-bottom: 18px;
+  }
+
+  .catalog-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+
+  .catalog-desc {
+    color: #A1A1AA;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter-pill {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 2px solid #3F3F46;
+    background: var(--bg-card-dark);
+    color: #D4D4D8;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 4px 0 #09090B;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--accent-yellow);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #09090B;
+  }
+
+  .filter-pill.is-active {
+    background: var(--accent-yellow);
+    border-color: #18181B;
+    color: #18181B;
+    box-shadow: 0 4px 0 #09090B;
+  }
+
+  .catalog-grid-stage {
+    position: relative;
+    padding-bottom: 16px;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .bento-grid.is-loading-hidden {
+    display: none;
+  }
+
+  .skeleton-grid {
+    display: none;
+  }
+
+  .skeleton-grid.is-visible {
+    display: grid;
+  }
+
+  .span-2 {
+    grid-column: span 2;
+  }
+
+  .span-1 {
+    grid-column: span 1;
+  }
+
+  .bento-card {
+    position: relative;
+    background: var(--bg-card-dark);
+    border: 2.5px solid #383842;
+    border-radius: 26px;
+    padding: 28px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 325px;
+    contain: layout paint;
+    box-shadow:
+      0 8px 0 #0A0A0D,
+      0 14px 28px rgba(0, 0, 0, 0.4);
+    transition:
+      border-color 0.28s ease,
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bento-card.is-hidden {
+    display: none;
+  }
+
+  .bento-card:hover {
+    border-color: var(--card-accent);
+    box-shadow:
+      0 12px 0 var(--card-accent),
+      0 20px 36px rgba(0, 0, 0, 0.52);
+  }
+
+  .bento-card:active {
+    transform: translateY(4px) scale(0.99) !important;
+    box-shadow:
+      0 3px 0 var(--card-accent),
+      0 8px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .skeleton-card {
+    pointer-events: none;
+  }
+
+  .skel-block {
+    border-radius: 999px;
+    background: linear-gradient(90deg, #27272F 25%, #343440 50%, #27272F 75%);
+    background-size: 200% 100%;
+    animation: skelShimmer 1.6s ease-in-out infinite;
+  }
+
+  .skel-pill {
+    width: 112px;
+    height: 26px;
+  }
+
+  .skel-price {
+    width: 84px;
+    height: 22px;
+  }
+
+  .skel-media {
+    width: 126px;
+    height: 100px;
+    border-radius: 16px;
+  }
+
+  .skel-title {
+    width: 62%;
+    height: 24px;
+    margin-bottom: 12px;
+  }
+
+  .skel-line {
+    width: 100%;
+    height: 14px;
+    margin-bottom: 8px;
+  }
+
+  .skel-line.short {
+    width: 74%;
+    margin-bottom: 0;
+  }
+
+  .skel-surface {
+    position: relative;
+  }
+
+  :global(img.is-loading) {
+    opacity: 0;
+  }
+
+  :global(img) {
+    transition: opacity 0.35s ease;
+  }
+
+  @keyframes skelShimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .holo-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+  }
+
+  .card-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--card-accent);
+  }
+
+  .card-price {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #FFFFFF;
+  }
+
+  .cd-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 0;
+    z-index: 2;
+  }
+
+  .cd-jewel-case {
+    width: 112px;
+    height: 102px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.32);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.55);
+  }
+
+  .cd-disc {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: conic-gradient(from 45deg, #f472b6, #fbbf24, #34d399, #38bdf8, #a78bfa, #f472b6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bento-card:hover .cd-disc {
+    transform: rotate(220deg) scale(1.06);
+  }
+
+  .cd-ring {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg-card-dark);
+    border: 3px solid rgba(255, 255, 255, 0.75);
+  }
+
+  .merch-preview-box {
+    width: 132px;
+    height: 102px;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.55);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bento-card:hover .merch-preview-box {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  .merch-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .merch-preview-label {
+    font-size: 0.74rem;
+    font-weight: 900;
+    color: #18181B;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #18181B;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .card-bottom {
+    z-index: 2;
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .card-bottom h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .card-open-hint {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--card-accent);
+    white-space: nowrap;
+  }
+
+  .card-bottom p {
+    font-size: 0.9rem;
+    color: #A1A1AA;
+    line-height: 1.5;
+  }
+
+  .product-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(16, 16, 22, 0.88) 0%, rgba(8, 8, 11, 0.95) 100%);
+    z-index: 8800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vw, 32px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .product-drawer-backdrop.is-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .product-modal-morph {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    background: #1C1C22;
+    border: 3px solid var(--modal-accent, #FBBF24);
+    border-radius: 28px;
+    padding: clamp(22px, 3.5vw, 38px);
+    box-shadow:
+      0 12px 0 var(--modal-accent, #FBBF24),
+      0 28px 60px rgba(0, 0, 0, 0.72);
+  }
+
+  .product-modal-morph::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(24, 24, 27, 0.95);
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 800;
+    z-index: 10;
+    box-shadow: 0 3px 0 #09090B;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  }
+
+  .modal-close-btn:hover {
+    background: var(--modal-accent, #FBBF24);
+    border-color: #18181B;
+    color: #18181B;
+    transform: rotate(90deg);
+  }
+
+  .modal-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(24px, 4vw, 42px);
+    align-items: center;
+  }
+
+  .modal-gallery-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-main-stage {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  :global(.modal-main-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  :global(.modal-main-placeholder) {
+    padding: 16px 24px;
+    border-radius: 999px;
+    background: rgba(24, 24, 27, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    font-weight: 900;
+    font-size: 1rem;
+    color: #FFFFFF;
+  }
+
+  .modal-thumbs-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .modal-thumbs-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  :global(.modal-thumb-btn) {
+    flex: 1 1 0;
+    min-width: 68px;
+    height: 62px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    opacity: 0.68;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+    transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  :global(.modal-thumb-btn:hover) {
+    opacity: 0.95;
+    transform: translateY(-2px);
+  }
+
+  :global(.modal-thumb-btn.is-selected) {
+    opacity: 1;
+    border-color: #FFFFFF;
+    box-shadow: 0 4px 0 #FFFFFF;
+  }
+
+  :global(.modal-thumb-btn img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  :global(.modal-thumb-btn span) {
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: #18181B;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 3px 7px;
+    border-radius: 999px;
+    line-height: 1.1;
+  }
+
+  .modal-info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--modal-accent, #FBBF24);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .modal-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--modal-accent, #FBBF24);
+    margin-bottom: 16px;
+  }
+
+  .modal-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #D4D4D8;
+    margin-bottom: 22px;
+  }
+
+  .modal-sizes-wrap {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .modal-sizes-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #A1A1AA;
+    margin-bottom: 10px;
+  }
+
+  .modal-sizes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  :global(.size-chip) {
+    min-width: 44px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 2px solid #3F3F46;
+    background: #27272A;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    box-shadow: 0 3px 0 #09090B;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  :global(.size-chip:hover) {
+    transform: translateY(-2px);
+  }
+
+  :global(.size-chip.is-selected) {
+    background: var(--modal-accent, #FBBF24);
+    border-color: #18181B;
+    color: #18181B;
+    box-shadow: 0 3px 0 #09090B;
+  }
+
+  .modal-cta-group {
+    width: 100%;
+  }
+
+  .modal-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 999px;
+    border: 2.5px solid #18181B;
+    background: var(--modal-accent, #FBBF24);
+    color: #18181B;
+    font-weight: 900;
+    font-size: 0.96rem;
+    text-decoration: none;
+    box-shadow: 0 6px 0 #09090B;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .modal-wa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #09090B;
+    filter: brightness(1.06);
+  }
+
+  .modal-wa-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #09090B;
+  }
+
+  @media (max-width: 960px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .span-2,
+    .span-1 {
+      grid-column: span 1;
+    }
+
+    .modal-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

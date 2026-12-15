@@ -1,0 +1,42 @@
+<div class="torn-paper-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <defs>
+      <filter id="paper-shadow" x="-5%" y="-20%" width="110%" height="140%">
+        <feDropShadow dx="0" dy="-4" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.24" />
+      </filter>
+    </defs>
+
+    <path
+      d="M0,42 L28,36 L55,45 L89,33 L124,41 L162,28 L198,38 L235,25 L278,37 L315,29 L358,40 L398,24 L442,35 L485,22 L530,36 L574,27 L618,39 L664,23 L710,34 L755,21 L802,36 L846,26 L892,38 L938,24 L984,35 L1030,22 L1076,37 L1122,27 L1168,39 L1214,23 L1260,34 L1306,25 L1352,38 L1398,28 L1440,36 L1440,90 L0,90 Z"
+      fill="#EDE8DC"
+      filter="url(#paper-shadow)"
+    />
+
+    <path
+      d="M0,50 L24,45 L58,53 L92,41 L130,49 L166,37 L204,47 L242,34 L282,45 L322,38 L364,48 L404,33 L448,44 L490,31 L536,45 L580,36 L624,47 L670,32 L716,43 L762,30 L808,45 L852,35 L898,46 L944,33 L990,44 L1036,31 L1082,46 L1128,36 L1174,47 L1220,32 L1266,43 L1312,34 L1358,46 L1402,37 L1440,44 L1440,90 L0,90 Z"
+      fill="#141417"
+    />
+  </svg>
+</div>
+
+<style>
+  .torn-paper-divider {
+    position: relative;
+    width: 100%;
+    height: clamp(44px, 5.5vw, 76px);
+    margin-top: calc(-1 * clamp(30px, 3.8vw, 52px));
+    z-index: 35;
+    pointer-events: none;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .torn-paper-divider svg {
+    position: absolute;
+    bottom: 0;
+    left: -2%;
+    width: 104%;
+    height: 100%;
+    display: block;
+  }
+</style>

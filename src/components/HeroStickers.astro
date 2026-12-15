@@ -1,0 +1,1110 @@
+<section class="hero-section" id="hero">
+  <nav class="hero-nav">
+    <a href="#hero" class="brand-logo interactive" id="brand-logo">MYFANBOX</a>
+    <ul class="nav-links">
+      <li><a href="#catalogo" class="interactive">Mini CDs</a></li>
+      <li><a href="#catalogo" class="interactive">Merch</a></li>
+      <li><a href="#catalogo" class="interactive">Stickers</a></li>
+      <li><a href="#tracking" class="interactive">Rastrear Pedido</a></li>
+    </ul>
+    <a href="#catalogo" class="nav-cta interactive">VER DROPS</a>
+  </nav>
+
+  <div class="sticker-layer layer-back" id="layer-back"></div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <span class="fan-badge">HECHA POR UNA FAN PARA LOS FANS</span>
+      <h1 class="hero-title">UNBOX<br />THE TOUR</h1>
+      <p class="hero-subtitle">
+        Llaveros Mini CD con NFC y QR, merch de giras y stickers die-cut hechos a mano para llevar tu música a todos lados.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary interactive">Explorar Tienda →</a>
+        <button type="button" class="btn-secondary interactive" id="shuffle-btn">Cambiar Pack ⚡</button>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="hero-visual">
+      <div class="static-box-wrapper" id="box-parallax"></div>
+    </div>
+  </div>
+
+  <div class="sticker-layer layer-mid" id="layer-mid"></div>
+  <div class="sticker-layer layer-front" id="layer-front"></div>
+
+  <a href="#catalogo" class="scroll-cue interactive">
+    <span class="scroll-dot"></span>
+    <span>Scroll para explorar</span>
+  </a>
+</section>
+
+<div class="secret-modal-backdrop" id="secret-modal" aria-hidden="true">
+  <div class="secret-modal-card">
+    <div id="secret-form-view">
+      <span class="secret-pill">Secreto desbloqueado</span>
+      <h2 class="secret-modal-title">¡Armaste tu propio pack!</h2>
+      <p class="secret-modal-desc">
+        Como jugaste con la caja, te ganaste un sticker sorpresa exclusivo en tu próximo pedido. Déjanos tu nombre:
+      </p>
+      <form class="secret-form" id="secret-form">
+        <input
+          type="text"
+          class="secret-input interactive"
+          id="secret-name-input"
+          placeholder="Tu nombre o @usuario..."
+          maxlength="40"
+          required
+          autocomplete="given-name"
+        />
+        <button type="submit" class="secret-submit interactive">Reclamar mi sticker sorpresa →</button>
+      </form>
+    </div>
+
+    <div class="secret-success-box" id="secret-success-view">
+      <span class="secret-pill">¡Guardado!</span>
+      <h2 class="secret-modal-title">¡Gracias, <span class="secret-name-highlight" id="secret-saved-name"></span>!</h2>
+      <p class="secret-modal-desc" style="margin-bottom: 6px;">
+        Tu sticker sorpresa quedó registrado a tu nombre. ¡Disfruta explorando MYFANBOX!
+      </p>
+      <button type="button" class="secret-close-btn interactive" id="secret-close-btn">Seguir explorando</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const HERO_MEDIA = [
+    {
+      src: '/images/caja-stickers.png',
+      alt: 'Caja MYFANBOX repleta de stickers',
+      label: 'CAJA MYFANBOX'
+    }
+  ];
+
+  const STICKER_POOL = [
+    { src: '', label: 'MINI CD', color: '#FDE047' },
+    { src: '', label: 'VIP PASS', color: '#FB923C' },
+    { src: '', label: 'NFC SCAN', color: '#A7F3D0' },
+    { src: '', label: 'FAN CLUB', color: '#FBCFE8' },
+    { src: '', label: 'TOUR 26', color: '#C7D2FE' },
+    { src: '', label: 'TRACK 01', color: '#FEF08A' },
+    { src: '', label: 'ENCORE!', color: '#FCA5A5' },
+    { src: '', label: 'VINYL', color: '#BFDBFE' },
+    { src: '', label: 'SETLIST', color: '#FED7AA' },
+    { src: '', label: 'BACKSTAGE', color: '#E0F2FE' },
+    { src: '', label: 'COLOMBIA', color: '#FDE047' },
+    { src: '', label: 'SOUVENIR', color: '#F9A8D4' }
+  ];
+
+  const SECRET_CONFIG = {
+    targetCount: 5,
+    storageKey: 'myfanbox_secret_claimed_v1'
+  };
+
+  const ANCHOR_SLOTS_DESKTOP = [
+    { nx: 0.52, ny: 0.22, layer: 'back', depth: 0.5, scale: 0.72, rot: -16 },
+    { nx: 0.87, ny: 0.19, layer: 'back', depth: 0.5, scale: 0.75, rot: 22 },
+    { nx: 0.91, ny: 0.56, layer: 'back', depth: 0.55, scale: 0.7, rot: -10 },
+    { nx: 0.54, ny: 0.78, layer: 'back', depth: 0.5, scale: 0.68, rot: 14 },
+
+    { nx: 0.56, ny: 0.34, layer: 'mid', depth: 1.0, scale: 1.0, rot: -12 },
+    { nx: 0.82, ny: 0.27, layer: 'mid', depth: 1.1, scale: 0.95, rot: 18 },
+    { nx: 0.88, ny: 0.44, layer: 'mid', depth: 1.05, scale: 1.02, rot: -20 },
+    { nx: 0.53, ny: 0.63, layer: 'mid', depth: 1.1, scale: 0.96, rot: 15 },
+    { nx: 0.66, ny: 0.8, layer: 'mid', depth: 1.0, scale: 1.05, rot: -8 },
+    { nx: 0.83, ny: 0.74, layer: 'mid', depth: 1.15, scale: 0.98, rot: 24 },
+
+    { nx: 0.47, ny: 0.82, layer: 'front', depth: 1.75, scale: 1.45, rot: -14 },
+    { nx: 0.75, ny: 0.84, layer: 'front', depth: 1.85, scale: 1.55, rot: 12 },
+    { nx: 0.92, ny: 0.79, layer: 'front', depth: 1.7, scale: 1.4, rot: -22 },
+    { nx: 0.63, ny: 0.16, layer: 'front', depth: 1.65, scale: 1.32, rot: 16 }
+  ];
+
+  const ANCHOR_SLOTS_MOBILE = [
+    { nx: 0.16, ny: 0.56, layer: 'back', depth: 0.5, scale: 0.72, rot: -15 },
+    { nx: 0.84, ny: 0.55, layer: 'back', depth: 0.5, scale: 0.75, rot: 20 },
+    { nx: 0.18, ny: 0.68, layer: 'mid', depth: 1.0, scale: 0.95, rot: -12 },
+    { nx: 0.82, ny: 0.67, layer: 'mid', depth: 1.05, scale: 0.95, rot: 16 },
+    { nx: 0.24, ny: 0.84, layer: 'mid', depth: 1.1, scale: 1.0, rot: 10 },
+    { nx: 0.76, ny: 0.83, layer: 'mid', depth: 1.05, scale: 0.96, rot: -18 },
+    { nx: 0.14, ny: 0.87, layer: 'front', depth: 1.65, scale: 1.32, rot: -14 },
+    { nx: 0.85, ny: 0.86, layer: 'front', depth: 1.7, scale: 1.38, rot: 15 }
+  ];
+
+  function initHero() {
+    const heroEl = document.getElementById('hero');
+    const boxWrapper = document.getElementById('box-parallax');
+    const crosshair = document.getElementById('crosshair');
+    const secretModal = document.getElementById('secret-modal');
+    const secretFormView = document.getElementById('secret-form-view');
+    const secretSuccessView = document.getElementById('secret-success-view');
+    const secretForm = document.getElementById('secret-form') as HTMLFormElement | null;
+    const secretNameInput = document.getElementById('secret-name-input') as HTMLInputElement | null;
+    const secretSavedName = document.getElementById('secret-saved-name');
+    const secretCloseBtn = document.getElementById('secret-close-btn');
+    const brandLogo = document.getElementById('brand-logo');
+    const shuffleBtn = document.getElementById('shuffle-btn');
+
+    if (!heroEl || !boxWrapper) return;
+
+    const layers: Record<string, HTMLElement | null> = {
+      back: document.getElementById('layer-back'),
+      mid: document.getElementById('layer-mid'),
+      front: document.getElementById('layer-front')
+    };
+
+    const secretState = {
+      packed: 0,
+      locked: false,
+      modalOpen: false
+    };
+
+    try {
+      if (localStorage.getItem(SECRET_CONFIG.storageKey)) {
+        secretState.locked = true;
+        secretState.packed = SECRET_CONFIG.targetCount;
+      }
+    } catch (_) {}
+
+    const pointer = {
+      x: -200,
+      y: -200,
+      normX: 0,
+      normY: 0,
+      smoothNormX: 0,
+      smoothNormY: 0,
+      insideHero: false
+    };
+
+    interface StickerEntity {
+      el: HTMLDivElement;
+      slot: (typeof ANCHOR_SLOTS_DESKTOP)[0];
+      size: number;
+      depth: number;
+      anchorX: number;
+      anchorY: number;
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      baseRot: number;
+      rot: number;
+      vRot: number;
+      scale: number;
+      floatPhase: number;
+      floatSpeed: number;
+      floatAmpX: number;
+      floatAmpY: number;
+      dragging: boolean;
+      absorbing: boolean;
+      absorbed: boolean;
+      targetX: number;
+      targetY: number;
+    }
+
+    const entities: StickerEntity[] = [];
+
+    function isStickerHeadingIntoBox(entity: StickerEntity) {
+      if (secretState.locked || !boxWrapper) return false;
+
+      const stickerRect = entity.el.getBoundingClientRect();
+      const boxRect = boxWrapper.getBoundingClientRect();
+
+      const sCx = stickerRect.left + stickerRect.width * 0.5;
+      const sCy = stickerRect.top + stickerRect.height * 0.5;
+
+      const bCx = boxRect.left + boxRect.width * 0.5;
+      const bCy = boxRect.top + boxRect.height * 0.48;
+      const rx = boxRect.width * 0.48;
+      const ry = boxRect.height * 0.46;
+
+      const normDistNow = Math.hypot((sCx - bCx) / rx, (sCy - bCy) / ry);
+      if (normDistNow <= 1.05) return true;
+
+      const speed = Math.hypot(entity.vx, entity.vy);
+      if (speed > 2.2) {
+        const predX = sCx + entity.vx * 8;
+        const predY = sCy + entity.vy * 8;
+        const normDistPred = Math.hypot((predX - bCx) / rx, (predY - bCy) / ry);
+        if (normDistPred <= 0.98 && normDistPred < normDistNow) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    function openSecretModal() {
+      secretState.modalOpen = true;
+      secretModal?.classList.add('is-open');
+      secretModal?.setAttribute('aria-hidden', 'false');
+      setTimeout(() => secretNameInput?.focus(), 180);
+    }
+
+    function closeSecretModal() {
+      secretState.modalOpen = false;
+      secretModal?.classList.remove('is-open');
+      secretModal?.setAttribute('aria-hidden', 'true');
+    }
+
+    function packStickerIntoBox(entity: StickerEntity) {
+      if (secretState.locked || entity.absorbed || entity.absorbing || !heroEl || !boxWrapper) return;
+
+      const heroRect = heroEl.getBoundingClientRect();
+      const boxRect = boxWrapper.getBoundingClientRect();
+      const parallaxX = pointer.smoothNormX * 36 * entity.depth;
+      const parallaxY = pointer.smoothNormY * 30 * entity.depth;
+
+      const boxCenterX = boxRect.left - heroRect.left + boxRect.width * 0.5;
+      const boxCenterY = boxRect.top - heroRect.top + boxRect.height * 0.48;
+
+      entity.absorbing = true;
+      entity.dragging = false;
+      entity.targetX = boxCenterX - entity.size * 0.5 - parallaxX;
+      entity.targetY = boxCenterY - entity.size * 0.5 - parallaxY;
+      entity.el.style.pointerEvents = 'none';
+
+      secretState.packed += 1;
+
+      boxWrapper.classList.add('is-absorbing');
+      setTimeout(() => boxWrapper.classList.remove('is-absorbing'), 240);
+
+      if (secretState.packed >= SECRET_CONFIG.targetCount) {
+        secretState.locked = true;
+        try {
+          localStorage.setItem(SECRET_CONFIG.storageKey, 'unlocked');
+        } catch (_) {}
+        pulseCluster();
+        setTimeout(openSecretModal, 320);
+      }
+    }
+
+    function renderFallbackPlaceholder(chosen: (typeof HERO_MEDIA)[0]) {
+      if (!boxWrapper) return;
+      boxWrapper.innerHTML = '';
+      const placeholder = document.createElement('div');
+      placeholder.className = 'static-box-placeholder';
+      placeholder.innerHTML = `
+        <strong>${chosen.label}</strong>
+        <span>Coloca <code>caja-stickers.png</code> en <code>public/images/</code></span>
+      `;
+      boxWrapper.appendChild(placeholder);
+    }
+
+    function renderRandomHeroMedia() {
+      if (!boxWrapper) return;
+      const available = HERO_MEDIA.filter((item) => item.src);
+      const pool = available.length > 0 ? available : HERO_MEDIA;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      boxWrapper.innerHTML = '';
+
+      if (chosen.src) {
+        const img = document.createElement('img');
+        img.src = chosen.src;
+        img.alt = chosen.alt;
+        img.className = 'static-box-img';
+        img.onerror = () => renderFallbackPlaceholder(chosen);
+        boxWrapper.appendChild(img);
+      } else {
+        renderFallbackPlaceholder(chosen);
+      }
+    }
+
+    function getBaseStickerSize() {
+      const minDim = Math.min(window.innerWidth, window.innerHeight);
+      return Math.max(54, Math.min(92, minDim * 0.095));
+    }
+
+    function createStickerElement(data: (typeof STICKER_POOL)[0], size: number, layerName: string) {
+      const el = document.createElement('div');
+      el.className = 'sticker-item interactive';
+      el.style.width = `${size}px`;
+      el.style.height = `${size}px`;
+
+      if (data.src) {
+        const img = document.createElement('img');
+        img.src = data.src;
+        img.alt = data.label || 'Sticker';
+        img.className = 'sticker-graphic';
+        el.appendChild(img);
+      } else {
+        const div = document.createElement('div');
+        div.className = 'sticker-placeholder';
+        div.style.backgroundColor = data.color || '#FFFFFF';
+        div.textContent = data.label || 'STICKER';
+        el.appendChild(div);
+      }
+
+      layers[layerName]?.appendChild(el);
+      return el;
+    }
+
+    function buildCluster() {
+      if (!heroEl) return;
+      Object.values(layers).forEach((l) => {
+        if (l) l.innerHTML = '';
+      });
+      entities.length = 0;
+
+      const width = heroEl.clientWidth;
+      const height = heroEl.clientHeight;
+      const isMobile = width <= 960;
+      const slots = isMobile ? ANCHOR_SLOTS_MOBILE : ANCHOR_SLOTS_DESKTOP;
+      const baseSize = getBaseStickerSize();
+      const shuffledPool = [...STICKER_POOL].sort(() => Math.random() - 0.5);
+
+      slots.forEach((slot, index) => {
+        const size = baseSize * slot.scale;
+        const data = shuffledPool[index % shuffledPool.length];
+        const el = createStickerElement(data, size, slot.layer);
+
+        const anchorX = width * slot.nx - size * 0.5;
+        const anchorY = height * slot.ny - size * 0.5;
+
+        const entity: StickerEntity = {
+          el,
+          slot,
+          size,
+          depth: slot.depth,
+          anchorX,
+          anchorY,
+          x: anchorX + (Math.random() - 0.5) * 40,
+          y: anchorY + (Math.random() - 0.5) * 40,
+          vx: 0,
+          vy: 0,
+          baseRot: slot.rot,
+          rot: slot.rot,
+          vRot: 0,
+          scale: 1,
+          floatPhase: Math.random() * Math.PI * 2,
+          floatSpeed: 0.016 + Math.random() * 0.012,
+          floatAmpX: 6 + Math.random() * 6,
+          floatAmpY: 8 + Math.random() * 7,
+          dragging: false,
+          absorbing: false,
+          absorbed: false,
+          targetX: 0,
+          targetY: 0
+        };
+
+        el.addEventListener('pointerdown', (e) => {
+          if (entity.absorbing || entity.absorbed || secretState.modalOpen) return;
+          e.stopPropagation();
+          entity.dragging = true;
+          entity.vx = 0;
+          entity.vy = 0;
+          crosshair?.classList.add('is-grabbing');
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener('pointermove', (e) => {
+          if (!entity.dragging) return;
+          entity.x += e.movementX;
+          entity.y += e.movementY;
+          entity.vx = e.movementX * 0.45;
+          entity.vy = e.movementY * 0.45;
+          entity.vRot = e.movementX * 0.25;
+        });
+
+        el.addEventListener('pointerup', (e) => {
+          if (!entity.dragging) return;
+          entity.dragging = false;
+          crosshair?.classList.remove('is-grabbing');
+          el.releasePointerCapture(e.pointerId);
+
+          if (!secretState.locked && isStickerHeadingIntoBox(entity)) {
+            packStickerIntoBox(entity);
+          }
+        });
+
+        entities.push(entity);
+      });
+    }
+
+    function pulseCluster() {
+      if (!heroEl) return;
+      const centerX = heroEl.clientWidth * 0.7;
+      const centerY = heroEl.clientHeight * 0.5;
+
+      entities.forEach((item) => {
+        if (item.absorbed || item.absorbing) return;
+        const dx = item.anchorX - centerX;
+        const dy = item.anchorY - centerY;
+        const dist = Math.hypot(dx, dy) || 1;
+        const impulse = (10 + Math.random() * 8) * item.depth;
+        item.vx += (dx / dist) * impulse;
+        item.vy += (dy / dist) * impulse;
+        item.vRot += (Math.random() - 0.5) * 18;
+      });
+    }
+
+    let animFrame = 0;
+
+    function animate() {
+      if (!document.body.contains(heroEl)) return;
+
+      if (secretState.modalOpen) {
+        animFrame = requestAnimationFrame(animate);
+        return;
+      }
+
+      pointer.smoothNormX += (pointer.normX - pointer.smoothNormX) * 0.065;
+      pointer.smoothNormY += (pointer.normY - pointer.smoothNormY) * 0.065;
+
+      if (boxWrapper) {
+        boxWrapper.style.transform = `translate3d(${(pointer.smoothNormX * -16).toFixed(2)}px, ${(pointer.smoothNormY * -12).toFixed(2)}px, 0)`;
+      }
+
+      const repelRadius = Math.min(heroEl.clientWidth, heroEl.clientHeight) * 0.22;
+
+      for (let i = 0; i < entities.length; i++) {
+        const item = entities[i];
+
+        if (item.absorbed) continue;
+
+        if (item.absorbing) {
+          item.x += (item.targetX - item.x) * 0.22;
+          item.y += (item.targetY - item.y) * 0.22;
+          item.scale += (0.05 - item.scale) * 0.22;
+          item.rot += 14;
+
+          item.el.style.transform = `translate3d(${item.x.toFixed(2)}px, ${item.y.toFixed(2)}px, 0) rotate(${item.rot.toFixed(2)}deg) scale(${item.scale.toFixed(3)})`;
+          item.el.style.opacity = Math.max(0, item.scale).toFixed(2);
+
+          if (item.scale <= 0.12) {
+            item.absorbed = true;
+            item.el.style.display = 'none';
+          }
+          continue;
+        }
+
+        if (!item.dragging) {
+          item.floatPhase += item.floatSpeed;
+
+          const targetX = item.anchorX + Math.cos(item.floatPhase) * item.floatAmpX;
+          const targetY = item.anchorY + Math.sin(item.floatPhase * 1.15) * item.floatAmpY;
+
+          const springK = 0.032;
+          item.vx += (targetX - item.x) * springK;
+          item.vy += (targetY - item.y) * springK;
+
+          if (pointer.insideHero) {
+            const cx = item.x + item.size * 0.5;
+            const cy = item.y + item.size * 0.5;
+            const dx = cx - pointer.x;
+            const dy = cy - pointer.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < repelRadius && dist > 1) {
+              const force = (1 - dist / repelRadius) * 2.1 * item.depth;
+              item.vx += (dx / dist) * force;
+              item.vy += (dy / dist) * force;
+              item.vRot += (dx / dist) * force * 0.9;
+            }
+          }
+
+          item.vx *= 0.86;
+          item.vy *= 0.86;
+          item.x += item.vx;
+          item.y += item.vy;
+
+          const targetRot = item.baseRot + Math.sin(item.floatPhase) * 4;
+          item.vRot += (targetRot - item.rot) * 0.04;
+          item.vRot *= 0.85;
+          item.rot += item.vRot;
+        }
+
+        const parallaxX = pointer.smoothNormX * 36 * item.depth;
+        const parallaxY = pointer.smoothNormY * 30 * item.depth;
+
+        item.el.style.transform = `translate3d(${(item.x + parallaxX).toFixed(2)}px, ${(item.y + parallaxY).toFixed(2)}px, 0) rotate(${item.rot.toFixed(2)}deg) scale(${item.scale.toFixed(2)})`;
+      }
+
+      animFrame = requestAnimationFrame(animate);
+    }
+
+    secretForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userName = secretNameInput?.value.trim();
+      if (!userName) return;
+
+      try {
+        localStorage.setItem(
+          SECRET_CONFIG.storageKey,
+          JSON.stringify({ name: userName, claimedAt: Date.now() })
+        );
+      } catch (_) {}
+
+      if (secretSavedName) secretSavedName.textContent = userName;
+      if (secretFormView) secretFormView.style.display = 'none';
+      secretSuccessView?.classList.add('is-visible');
+    });
+
+    secretCloseBtn?.addEventListener('click', closeSecretModal);
+
+    brandLogo?.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      try {
+        localStorage.removeItem(SECRET_CONFIG.storageKey);
+      } catch (_) {}
+      secretState.locked = false;
+      secretState.packed = 0;
+      if (secretFormView) secretFormView.style.display = 'block';
+      secretSuccessView?.classList.remove('is-visible');
+      if (secretNameInput) secretNameInput.value = '';
+      buildCluster();
+      pulseCluster();
+    });
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+
+        if (!secretState.modalOpen && heroEl) {
+          const rect = heroEl.getBoundingClientRect();
+          if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+            pointer.insideHero = true;
+            pointer.normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            pointer.normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          } else {
+            pointer.insideHero = false;
+            pointer.normX = 0;
+            pointer.normY = 0;
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    shuffleBtn?.addEventListener('click', () => {
+      renderRandomHeroMedia();
+      if (!secretState.locked) {
+        buildCluster();
+      }
+      pulseCluster();
+    });
+
+    renderRandomHeroMedia();
+    buildCluster();
+    cancelAnimationFrame(animFrame);
+    animFrame = requestAnimationFrame(animate);
+  }
+
+  document.addEventListener('astro:page-load', initHero);
+</script>
+
+<style>
+  .hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 640px;
+    background-color: var(--bg-paper);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: clamp(34px, 3.2vw, 52px) clamp(34px, 3.2vw, 52px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .hero-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: clamp(18px, 2.4vh, 30px) 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+  }
+
+  .brand-logo {
+    font-weight: 900;
+    font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: clamp(20px, 2.5vw, 36px);
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .nav-cta {
+    padding: 10px 22px;
+    border: 1.5px solid var(--text-primary);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--text-primary);
+    background: rgba(250, 248, 242, 0.92);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-cta:hover {
+    background: var(--text-primary);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .hero-container {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: clamp(80px, 10vh, 110px) 6vw clamp(64px, 8vh, 92px);
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    z-index: 15;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 22;
+    max-width: 560px;
+  }
+
+  .fan-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-bottom: 16px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--text-primary);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    box-shadow: 0 3px 0 var(--text-primary);
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 5.8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    color: var(--text-primary);
+    margin-bottom: clamp(16px, 2.2vh, 26px);
+    text-transform: uppercase;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.96rem, 1.2vw, 1.15rem);
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 440px;
+    margin-bottom: clamp(24px, 3.5vh, 38px);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(13px, 1.6vh, 16px) clamp(24px, 2.2vw, 32px);
+    background-color: var(--accent-yellow);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.94rem;
+    border-radius: 999px;
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 10px 25px -6px rgba(251, 191, 36, 0.55);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-yellow-hover);
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: clamp(13px, 1.6vh, 16px) clamp(22px, 2vw, 28px);
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.94rem;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 1.5px solid var(--border-subtle);
+    transition: transform 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--text-primary);
+    background-color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    max-height: 74vh;
+    z-index: 12;
+  }
+
+  .static-box-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: clamp(290px, 40vw, 540px);
+    will-change: transform;
+    animation: floatBox 6s ease-in-out infinite;
+  }
+
+  .static-box-wrapper.is-absorbing :global(.static-box-img),
+  .static-box-wrapper.is-absorbing :global(.static-box-placeholder) {
+    transform: scale(1.055);
+  }
+
+  :global(.static-box-img) {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 28px 36px rgba(24, 24, 27, 0.16));
+    mix-blend-mode: multiply;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  :global(.static-box-placeholder) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 2.5px dashed #A1A1AA;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    color: #52525B;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes floatBox {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(0.8deg);
+    }
+  }
+
+  .sticker-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .layer-back {
+    z-index: 6;
+  }
+
+  .layer-mid {
+    z-index: 18;
+  }
+
+  .layer-front {
+    z-index: 25;
+  }
+
+  :global(.sticker-item) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+    pointer-events: auto;
+    touch-action: none;
+    transition: filter 0.25s ease;
+  }
+
+  :global(.sticker-graphic) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.14));
+    pointer-events: none;
+  }
+
+  :global(.sticker-placeholder) {
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    border: 3px solid #18181B;
+    border-radius: 22px;
+    box-shadow:
+      0 0 0 4px #FFFFFF,
+      0 10px 20px rgba(0, 0, 0, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: clamp(0.65rem, 0.85vw, 0.82rem);
+    color: #18181B;
+    text-align: center;
+    padding: 6px;
+    pointer-events: none;
+  }
+
+  .layer-back :global(.sticker-item) {
+    opacity: 0.78;
+    filter: blur(2.2px);
+  }
+
+  .layer-front :global(.sticker-item) {
+    filter: blur(3.8px);
+  }
+
+  .layer-front :global(.sticker-item:hover) {
+    filter: blur(0px);
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: clamp(46px, 6.2vh, 66px);
+    left: 6vw;
+    z-index: 28;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .scroll-cue:hover {
+    color: var(--text-primary);
+    transform: translateY(2px);
+  }
+
+  .scroll-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-yellow);
+    border: 1.5px solid var(--text-primary);
+  }
+
+  .secret-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.72);
+    z-index: 8500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .secret-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .secret-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--bg-paper);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border: 2.5px solid var(--text-primary);
+    border-radius: 26px;
+    padding: 34px 30px;
+    box-shadow: 0 12px 0 var(--text-primary), 0 28px 50px rgba(0, 0, 0, 0.35);
+    will-change: transform;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-align: center;
+  }
+
+  .secret-modal-backdrop.is-open .secret-modal-card {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .secret-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--accent-yellow);
+    border: 1.5px solid var(--text-primary);
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .secret-modal-title {
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+  }
+
+  .secret-modal-desc {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+
+  .secret-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .secret-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: #FFFFFF;
+    border: 2px solid var(--text-primary);
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
+  }
+
+  .secret-submit {
+    width: 100%;
+    padding: 15px 24px;
+    background: var(--text-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 800;
+  }
+
+  .secret-success-box {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .secret-success-box.is-visible {
+    display: flex;
+  }
+
+  .secret-name-highlight {
+    background: var(--accent-yellow);
+    padding: 2px 8px;
+    border-radius: 8px;
+    border: 1.5px solid var(--text-primary);
+  }
+
+  .secret-close-btn {
+    margin-top: 6px;
+    padding: 12px 26px;
+    background: var(--accent-yellow);
+    color: var(--text-primary);
+    border: 2px solid var(--text-primary);
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 0 var(--text-primary);
+  }
+
+  @media (max-width: 960px) {
+    .nav-links {
+      display: none;
+    }
+
+    .hero-section {
+      height: auto;
+      min-height: 100svh;
+    }
+
+    .hero-container {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding-top: 96px;
+      padding-bottom: 84px;
+      gap: 24px;
+    }
+
+    .hero-content {
+      margin: 0 auto;
+    }
+
+    .hero-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    .hero-visual {
+      min-height: 300px;
+    }
+
+    .static-box-wrapper {
+      max-width: clamp(250px, 66vw, 390px);
+    }
+
+    .scroll-cue {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 48px;
+    }
+  }
+</style>
