@@ -1,0 +1,184 @@
+---
+interface Props {
+  whatsappPhone?: string;
+}
+
+const { whatsappPhone = '573000000000' } = Astro.props;
+const cleanPhone = whatsappPhone.replace(/\D/g, '');
+const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent('¡Hola MYFANBOX! Quiero consultar por un pedido o producto de la tienda.')}`;
+---
+
+<footer class="site-footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <a href="/" class="footer-logo">MYFANBOX</a>
+      <p class="footer-copy">
+        Merch de fans, hoodies, stickers y Llaveros Mini CD hechos en Colombia. Envíos a todo el país con seguimiento por guía.
+      </p>
+      <div class="footer-socials">
+        <a
+          href="https://instagram.com/myfanbox.co"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-pill interactive"
+        >
+          Instagram @myfanbox.co
+        </a>
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-pill is-accent interactive"
+        >
+          WhatsApp Directo
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-links-col">
+      <h3 class="footer-heading">TIENDA</h3>
+      <ul class="footer-list">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/#catalogo">Catálogo y Drops</a></li>
+        <li><a href="/#tracker">Rastrear Pedido</a></li>
+        <li><a href="/historia">Historia</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links-col">
+      <h3 class="footer-heading">INFO Y SOPORTE</h3>
+      <ul class="footer-list">
+        <li><a href="/terminos">Términos y Condiciones</a></li>
+        <li><a href="/privacidad">Política de Privacidad</a></li>
+        <li><a href="/cookies">Aviso de Cookies</a></li>
+        <li><a href={waUrl} target="_blank" rel="noopener noreferrer">Atención por WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 MYFANBOX • Hecho en Colombia</span>
+    <span>store.myfanbox.co</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #18181B;
+    color: #FAF8F2;
+    border-top: 2.5px solid #18181B;
+    padding: clamp(52px, 6vw, 80px) 6vw 28px;
+  }
+
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr;
+    gap: clamp(28px, 4vw, 56px);
+    padding-bottom: 40px;
+    border-bottom: 1.5px solid rgba(250, 248, 242, 0.14);
+  }
+
+  .footer-logo {
+    display: inline-block;
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: -0.04em;
+    color: #FAF8F2;
+    text-decoration: none;
+    margin-bottom: 10px;
+  }
+
+  .footer-copy {
+    margin: 0 0 18px;
+    max-width: 400px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #A1A1AA;
+  }
+
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid #FAF8F2;
+    color: #FAF8F2;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 800;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .footer-pill:hover {
+    background: #FAF8F2;
+    color: #18181B;
+    transform: translateY(-2px);
+  }
+
+  .footer-pill.is-accent {
+    background: #FDE047;
+    color: #18181B;
+    border-color: #FDE047;
+  }
+
+  .footer-pill.is-accent:hover {
+    background: #FEF08A;
+    border-color: #FEF08A;
+  }
+
+  .footer-heading {
+    margin: 0 0 14px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #FDE047;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-list a {
+    color: #E4E4E7;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  .footer-list a:hover {
+    color: #FDE047;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    max-width: 1180px;
+    margin: 22px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.78rem;
+    color: #71717A;
+  }
+
+  @media (max-width: 820px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
