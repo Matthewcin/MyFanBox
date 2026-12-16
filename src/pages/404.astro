@@ -113,7 +113,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="holo-glare" id="cd-error-glare"></div>
           <div class="case-fracture-reflection" id="case-fracture-reflection" aria-hidden="true"></div>
           <div class="case-spine"></div>
-          <div class="cd-error-disc" id="cd-error-disc">
+          <div class="cd-error-disc interactive" id="cd-error-disc">
             <div class="cd-ring-outer">
               <div class="cd-ring-inner"></div>
             </div>
@@ -401,24 +401,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       });
 
       function syncDiscTargetRate() {
-        if (isHoldingCd) {
-          targetDiscRate = 0.25;
-        } else if (slowTapTimer) {
-          targetDiscRate = 0.35;
-        } else if (isHoveringCd) {
+        if (isHoveringCd) {
           targetDiscRate = 1.65;
         } else {
           targetDiscRate = 1;
         }
       }
 
-      if (cdCase) {
-        let tiltRaf = 0;
-
-        cdCase.addEventListener('pointerenter', () => {
+      if (cdDisc) {
+        cdDisc.addEventListener('pointerenter', () => {
           isHoveringCd = true;
           syncDiscTargetRate();
         });
+
+        cdDisc.addEventListener('pointerleave', () => {
+          isHoveringCd = false;
+          syncDiscTargetRate();
+        });
+      }
+
+      if (cdCase) {
+        let tiltRaf = 0;
 
         cdCase.addEventListener(
           'pointermove',
@@ -478,7 +481,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             cancelAnimationFrame(tiltRaf);
             tiltRaf = 0;
           }
-          isHoveringCd = false;
           if (isHoldingCd) {
             releaseCdBrake();
           } else {
@@ -493,6 +495,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       interface FloatingBadge {
         el: HTMLDivElement;
+        color: string;
         anchorX: number;
         anchorY: number;
         x: number;
@@ -526,6 +529,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         const item: FloatingBadge = {
           el,
+          color: data.color,
           anchorX,
           anchorY,
           x: anchorX,
@@ -570,8 +574,48 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         items.push(item);
       });
 
-      function corruptAndVanishElement(el: HTMLElement | null) {
+      function spawnPowderDissolve(x: number, y: number, width: number, height: number, baseColor: string) {
+        const dustShades = [baseColor, '#D4D4D8', '#A1A1AA', '#71717A', '#E4E4E7'];
+        const count = 64;
+
+        for (let i = 0; i < count; i++) {
+          const grain = document.createElement('span');
+          grain.className = 'powder-grain';
+
+          const ratio = Math.random();
+          const px = x + width * (0.15 + ratio * 0.85) + (Math.random() - 0.5) * 14;
+          const py = y + Math.random() * height;
+          const dx = 18 + ratio * 75 + Math.random() * 42;
+          const dy = -10 - ratio * 42 + (Math.random() - 0.5) * 28;
+          const rot = (Math.random() * 90 - 45).toFixed(1);
+          const delay = Math.round(ratio * 380 + Math.random() * 180);
+          const dur = Math.round(780 + Math.random() * 520);
+          const sz = (1.5 + Math.random() * 2.4).toFixed(1);
+          const col = dustShades[i % dustShades.length];
+
+          grain.style.left = `${px.toFixed(1)}px`;
+          grain.style.top = `${py.toFixed(1)}px`;
+          grain.style.width = `${sz}px`;
+          grain.style.height = `${sz}px`;
+          grain.style.backgroundColor = col;
+          grain.style.setProperty('--pdx', `${dx.toFixed(1)}px`);
+          grain.style.setProperty('--pdy', `${dy.toFixed(1)}px`);
+          grain.style.setProperty('--prot', `${rot}deg`);
+          grain.style.animationDelay = `${delay}ms`;
+          grain.style.animationDuration = `${dur}ms`;
+
+          layer.appendChild(grain);
+          window.setTimeout(() => grain.remove(), delay + dur + 60);
+        }
+      }
+
+      function corruptAndVanishElement(el: HTMLElement | null, item?: FloatingBadge) {
         if (!el || el.classList.contains('is-corrupted-out')) return;
+        if (item) {
+          spawnPowderDissolve(item.x, item.y, el.offsetWidth || size, el.offsetHeight || size, item.color);
+          el.classList.add('is-powder-out');
+          return;
+        }
         el.classList.add('is-corrupted-out');
       }
 
@@ -735,7 +779,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           if (decayProgress >= threshold && items[stickerIdx] && !items[stickerIdx].corrupted) {
             items[stickerIdx].corrupted = true;
             items[stickerIdx].dragging = false;
-            corruptAndVanishElement(items[stickerIdx].el);
+            corruptAndVanishElement(items[stickerIdx].el, items[stickerIdx]);
           }
         });
 
@@ -758,8 +802,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           nextGlitchAt = now + minInterval + Math.random() * (maxInterval - minInterval);
         }
 
-        const frenzyJitter = decayProgress > 0.55 ? Math.sin(now * 0.045) * (decayProgress * 0.28) : 0;
-        const effectiveTargetRate = Math.max(0.18, targetDiscRate + glitchAudioJolt + frenzyJitter);
+        const effectiveTargetRate = isHoveringCd ? 1.65 : 1;
 
         if (Math.abs(effectiveTargetRate - currentDiscRate) > 0.004) {
           currentDiscRate += (effectiveTargetRate - currentDiscRate) * 0.09;
@@ -1003,6 +1046,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         opacity: 0;
         visibility: hidden;
         clip-path: inset(50% 0 50% 0);
+      }
+    }
+
+    :global(.is-powder-out) {
+      animation: stickerPowderFade 0.85s ease-out forwards !important;
+      pointer-events: none !important;
+    }
+
+    @keyframes stickerPowderFade {
+      0% {
+        opacity: 1;
+        box-shadow:
+          0 0 0 4px #FFFFFF,
+          0 10px 20px rgba(0, 0, 0, 0.14);
+      }
+      45% {
+        opacity: 0.55;
+        box-shadow: none;
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+        box-shadow: none;
+      }
+    }
+
+    :global(.powder-grain) {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      will-change: transform, opacity;
+      animation-name: powderDriftFade;
+      animation-timing-function: ease-out;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes powderDriftFade {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      22% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--pdx, 48px), var(--pdy, -26px), 0) rotate(var(--prot, 25deg));
       }
     }
 
