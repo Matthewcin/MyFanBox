@@ -9,8 +9,9 @@ import OrderTrackerSection from '../components/OrderTrackerSection.astro';
 <BaseLayout>
   <main>
     <HeroStickers />
-    <TornDivider />
+    <TornDivider topColor="var(--bg-paper)" bottomColor="var(--bg-dark)" />
     <MiniCdCatalog />
+    <TornDivider topColor="var(--bg-dark)" bottomColor="var(--bg-paper)" />
     <OrderTrackerSection apiBaseUrl="https://orders-myfanbox.onrender.com" />
   </main>
 </BaseLayout>

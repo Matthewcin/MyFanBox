@@ -42,7 +42,7 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     </button>
   </header>
 
-  <div class="cart-body" id="cart-items-container"></div>
+  <div class="cart-body" id="cart-items-container" data-lenis-prevent></div>
 
   <footer class="cart-footer" id="cart-footer">
     <div class="cart-customer-fields">
@@ -103,7 +103,26 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     type CartItem
   } from "../scripts/cartStore";
 
+  const CUSTOMER_META_KEY = "myfanbox_customer_meta_v1";
+  let cartAbortController: AbortController | null = null;
+  let lastRenderedSignature = "";
+
+  function escapeHtml(text: string): string {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function initCartDrawer() {
+    if (cartAbortController) {
+      cartAbortController.abort();
+    }
+    cartAbortController = new AbortController();
+    const { signal } = cartAbortController;
+    lastRenderedSignature = "";
+
     const drawer = document.getElementById("cart-drawer");
     const backdrop = document.getElementById("cart-backdrop");
     const fabBtn = document.getElementById("cart-fab-btn");
@@ -119,24 +138,56 @@ const { whatsappPhone = "573000000000" } = Astro.props;
 
     if (!drawer || !backdrop || !itemsContainer || !footer) return;
 
+    try {
+      const savedMeta = sessionStorage.getItem(CUSTOMER_META_KEY);
+      if (savedMeta) {
+        const parsed = JSON.parse(savedMeta) as { name?: string; city?: string };
+        if (nameInput && parsed.name) nameInput.value = parsed.name;
+        if (cityInput && parsed.city) cityInput.value = parsed.city;
+      }
+    } catch {}
+
+    const persistCustomerMeta = () => {
+      try {
+        sessionStorage.setItem(
+          CUSTOMER_META_KEY,
+          JSON.stringify({
+            name: nameInput?.value || "",
+            city: cityInput?.value || ""
+          })
+        );
+      } catch {}
+    };
+
+    nameInput?.addEventListener("input", persistCustomerMeta, { signal, passive: true });
+    cityInput?.addEventListener("input", persistCustomerMeta, { signal, passive: true });
+
     function openCart() {
-      drawer?.classList.add("is-open");
-      backdrop?.classList.add("is-open");
-      document.body.style.overflow = "hidden";
+      if (drawer?.classList.contains("is-open")) return;
+      requestAnimationFrame(() => {
+        drawer?.classList.add("is-open");
+        backdrop?.classList.add("is-open");
+        document.documentElement.classList.add("cart-scroll-locked");
+      });
     }
 
     function closeCart() {
+      if (!drawer?.classList.contains("is-open")) return;
       drawer?.classList.remove("is-open");
       backdrop?.classList.remove("is-open");
-      document.body.style.overflow = "";
+      document.documentElement.classList.remove("cart-scroll-locked");
     }
 
-    function renderCart(items: CartItem[]) {
+    function pulseFab() {
+      if (!fabBtn) return;
+      fabBtn.classList.remove("is-pulsing");
+      void fabBtn.offsetWidth;
+      fabBtn.classList.add("is-pulsing");
+    }
+
+    function syncTotals(items: CartItem[]) {
       const totalUnits = items.reduce((acc, item) => acc + item.quantity, 0);
-      const totalAmount = items.reduce(
-        (acc, item) => acc + item.price * item.quantity,
-        0
-      );
+      const totalAmount = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
       if (fabCount) {
         fabCount.textContent = String(totalUnits);
@@ -149,35 +200,53 @@ const { whatsappPhone = "573000000000" } = Astro.props;
       if (subtotalEl) {
         subtotalEl.textContent = formatCOP(totalAmount);
       }
+    }
+
+    function renderCart(items: CartItem[]) {
+      syncTotals(items);
 
       if (items.length === 0) {
+        lastRenderedSignature = "EMPTY";
         footer.style.display = "none";
         itemsContainer.innerHTML = `
           <div class="cart-empty">
             <span class="cart-empty-disc">💿</span>
             <h3>TU BOLSA ESTÁ VACÍA</h3>
             <p>Agregá Mini CDs, hoodies o stickers del catálogo para armar tu pedido.</p>
-            <button type="button" class="cart-empty-cta interactive" id="cart-explore-btn">
+            <button type="button" class="cart-empty-cta interactive" data-close-cart>
               Ver catálogo
             </button>
           </div>
         `;
-        document
-          .getElementById("cart-explore-btn")
-          ?.addEventListener("click", closeCart);
         return;
       }
 
       footer.style.display = "flex";
+
+      const signature = items.map((item) => `${item.id}::${item.size}`).join("|");
+      if (signature === lastRenderedSignature) {
+        items.forEach((item) => {
+          const selector = `.cart-item[data-id="${CSS.escape(item.id)}"][data-size="${CSS.escape(item.size)}"]`;
+          const row = itemsContainer.querySelector<HTMLElement>(selector);
+          if (!row) return;
+          const qtyEl = row.querySelector<HTMLElement>(".cart-qty-val");
+          const totalEl = row.querySelector<HTMLElement>(".cart-item-total");
+          if (qtyEl) qtyEl.textContent = String(item.quantity);
+          if (totalEl) totalEl.textContent = formatCOP(item.price * item.quantity);
+        });
+        return;
+      }
+
+      lastRenderedSignature = signature;
       itemsContainer.innerHTML = items
         .map(
           (item) => `
-          <article class="cart-item" data-id="${item.id}" data-size="${item.size}">
+          <article class="cart-item" data-id="${escapeHtml(item.id)}" data-size="${escapeHtml(item.size)}">
             <div class="cart-item-main">
               <div class="cart-item-info">
-                <h3 class="cart-item-name">${item.name}</h3>
+                <h3 class="cart-item-name">${escapeHtml(item.name)}</h3>
                 <div class="cart-item-meta">
-                  <span class="cart-item-size">Talla / Opción: <strong>${item.size}</strong></span>
+                  <span class="cart-item-size">Talla / Opción: <strong>${escapeHtml(item.size)}</strong></span>
                   <span class="cart-item-unit">${formatCOP(item.price)} c/u</span>
                 </div>
               </div>
@@ -185,7 +254,7 @@ const { whatsappPhone = "573000000000" } = Astro.props;
                 type="button"
                 class="cart-item-remove interactive"
                 data-action="remove"
-                aria-label="Eliminar ${item.name}"
+                aria-label="Eliminar ${escapeHtml(item.name)}"
               >
                 ✕
               </button>
@@ -219,109 +288,141 @@ const { whatsappPhone = "573000000000" } = Astro.props;
         .join("");
     }
 
-    itemsContainer.addEventListener("click", (e) => {
-      const target = e.target as HTMLElement;
-      const actionBtn = target.closest<HTMLElement>("[data-action]");
-      if (!actionBtn) return;
+    itemsContainer.addEventListener(
+      "click",
+      (e) => {
+        const target = e.target as HTMLElement;
 
-      const card = actionBtn.closest<HTMLElement>(".cart-item");
-      if (!card) return;
+        if (target.closest("[data-close-cart]")) {
+          closeCart();
+          return;
+        }
 
-      const id = card.dataset.id || "";
-      const size = card.dataset.size || "Única";
-      const action = actionBtn.dataset.action;
+        const actionBtn = target.closest<HTMLElement>("[data-action]");
+        if (!actionBtn) return;
 
-      if (action === "inc") updateItemQuantity(id, size, 1);
-      if (action === "dec") updateItemQuantity(id, size, -1);
-      if (action === "remove") removeFromCart(id, size);
-    });
+        const card = actionBtn.closest<HTMLElement>(".cart-item");
+        if (!card) return;
 
-    document.addEventListener("click", (e) => {
-      const target = e.target as HTMLElement;
+        const id = card.dataset.id || "";
+        const size = card.dataset.size || "Única";
+        const action = actionBtn.dataset.action;
 
-      const openTrigger = target.closest("[data-open-cart]");
-      if (openTrigger) {
-        e.preventDefault();
-        openCart();
-        return;
-      }
+        if (action === "inc") updateItemQuantity(id, size, 1);
+        if (action === "dec") updateItemQuantity(id, size, -1);
+        if (action === "remove") removeFromCart(id, size);
+      },
+      { signal }
+    );
 
-      const addTrigger = target.closest<HTMLElement>("[data-add-to-cart]");
-      if (addTrigger) {
-        e.preventDefault();
-        const card = addTrigger.closest<HTMLElement>("[data-product-card]");
-        const selectedSizeEl = card?.querySelector<HTMLInputElement | HTMLSelectElement>(
-          "[data-product-size]"
-        );
-        const activeChip = card?.querySelector<HTMLElement>("[data-size-chip].is-selected");
-        const qtyInput = card?.querySelector<HTMLInputElement>("[data-product-qty]");
+    document.addEventListener(
+      "click",
+      (e) => {
+        const target = e.target as HTMLElement;
 
-        const id = addTrigger.dataset.id || card?.dataset.id || "item";
-        const name = addTrigger.dataset.name || card?.dataset.name || "Producto MYFANBOX";
-        const price = Number(addTrigger.dataset.price || card?.dataset.price || 0);
-        const size =
-          activeChip?.dataset.size ||
-          selectedSizeEl?.value ||
-          addTrigger.dataset.size ||
-          "Única";
-        const quantity = Math.max(1, Number(qtyInput?.value || addTrigger.dataset.qty || 1));
+        const openTrigger = target.closest("[data-open-cart]");
+        if (openTrigger) {
+          e.preventDefault();
+          openCart();
+          return;
+        }
 
-        addToCart({ id, name, price, size }, quantity);
-      }
-    });
+        const addTrigger = target.closest<HTMLElement>("[data-add-to-cart]");
+        if (addTrigger) {
+          e.preventDefault();
+          const card = addTrigger.closest<HTMLElement>("[data-product-card]");
+          const selectedSizeEl = card?.querySelector<HTMLInputElement | HTMLSelectElement>(
+            "[data-product-size]"
+          );
+          const activeChip = card?.querySelector<HTMLElement>("[data-size-chip].is-selected");
+          const qtyInput = card?.querySelector<HTMLInputElement>("[data-product-qty]");
 
-    checkoutBtn?.addEventListener("click", () => {
-      const items = getCart();
-      if (items.length === 0) return;
+          const id = addTrigger.dataset.id || card?.dataset.id || "item";
+          const name = addTrigger.dataset.name || card?.dataset.name || "Producto MYFANBOX";
+          const price = Number(addTrigger.dataset.price || card?.dataset.price || 0);
+          const size =
+            activeChip?.dataset.size ||
+            selectedSizeEl?.value ||
+            addTrigger.dataset.size ||
+            "Única";
+          const quantity = Math.max(1, Number(qtyInput?.value || addTrigger.dataset.qty || 1));
 
-      const phone = (drawer.dataset.whatsapp || "573000000000").replace(/\D/g, "");
-      const customerName = nameInput?.value.trim();
-      const customerCity = cityInput?.value.trim();
-      const total = items.reduce((acc, it) => acc + it.price * it.quantity, 0);
+          addTrigger.classList.remove("is-added-flash");
+          void addTrigger.offsetWidth;
+          addTrigger.classList.add("is-added-flash");
 
-      const lines: string[] = [
-        "¡Hola MYFANBOX! Quiero hacer este pedido desde la tienda:",
-        ""
-      ];
+          addToCart({ id, name, price, size }, quantity);
+        }
+      },
+      { signal }
+    );
 
-      items.forEach((item, idx) => {
-        lines.push(
-          `${idx + 1}. *${item.name}* — Talla/Opción: *${item.size}* x${item.quantity} (${formatCOP(item.price * item.quantity)})`
-        );
-      });
+    checkoutBtn?.addEventListener(
+      "click",
+      () => {
+        const items = getCart();
+        if (items.length === 0) return;
 
-      lines.push("");
-      lines.push(`*Subtotal:* ${formatCOP(total)}`);
+        const phone = (drawer.dataset.whatsapp || "573000000000").replace(/\D/g, "");
+        const customerName = nameInput?.value.trim();
+        const customerCity = cityInput?.value.trim();
+        const total = items.reduce((acc, it) => acc + it.price * it.quantity, 0);
 
-      if (customerName) lines.push(`*Nombre:* ${customerName}`);
-      if (customerCity) lines.push(`*Ciudad de envío:* ${customerCity}`);
+        const lines: string[] = [
+          "¡Hola MYFANBOX! Quiero hacer este pedido desde la tienda:",
+          ""
+        ];
 
-      lines.push("");
-      lines.push("¿Me confirman disponibilidad y costo de envío? 🙌");
+        items.forEach((item, idx) => {
+          lines.push(
+            `${idx + 1}. *${item.name}* — Talla/Opción: *${item.size}* x${item.quantity} (${formatCOP(item.price * item.quantity)})`
+          );
+        });
 
-      const encodedText = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/${phone}?text=${encodedText}`, "_blank", "noopener,noreferrer");
-    });
+        lines.push("");
+        lines.push(`*Subtotal:* ${formatCOP(total)}`);
 
-    fabBtn?.addEventListener("click", openCart);
-    closeBtn?.addEventListener("click", closeCart);
-    backdrop?.addEventListener("click", closeCart);
-    clearBtn?.addEventListener("click", () => clearCart());
+        if (customerName) lines.push(`*Nombre:* ${customerName}`);
+        if (customerCity) lines.push(`*Ciudad de envío:* ${customerCity}`);
 
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        closeCart();
-      }
-    });
+        lines.push("");
+        lines.push("¿Me confirman disponibilidad y costo de envío? 🙌");
 
-    window.addEventListener("myfanbox:cart-updated", (e: Event) => {
-      const customEvent = e as CustomEvent<{ items: CartItem[]; openDrawer: boolean }>;
-      renderCart(customEvent.detail.items);
-      if (customEvent.detail.openDrawer) {
-        openCart();
-      }
-    });
+        const encodedText = encodeURIComponent(lines.join("\n"));
+        window.open(`https://wa.me/${phone}?text=${encodedText}`, "_blank", "noopener,noreferrer");
+      },
+      { signal }
+    );
 
+    fabBtn?.addEventListener("click", openCart, { signal });
+    closeBtn?.addEventListener("click", closeCart, { signal });
+    backdrop?.addEventListener("click", closeCart, { signal });
+    clearBtn?.addEventListener("click", () => clearCart(), { signal });
+
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          closeCart();
+        }
+      },
+      { signal }
+    );
+
+    window.addEventListener(
+      "myfanbox:cart-updated",
+      (e: Event) => {
+        const customEvent = e as CustomEvent<{ items: CartItem[]; openDrawer: boolean }>;
+        renderCart(customEvent.detail.items);
+        pulseFab();
+        if (customEvent.detail.openDrawer) {
+          openCart();
+        }
+      },
+      { signal }
+    );
+
+    document.documentElement.classList.remove("cart-scroll-locked");
     renderCart(getCart());
   }
 
@@ -329,6 +430,11 @@ const { whatsappPhone = "573000000000" } = Astro.props;
 </script>
 
 <style>
+  :global(html.cart-scroll-locked),
+  :global(html.cart-scroll-locked body) {
+    overflow: hidden !important;
+  }
+
   .cart-fab {
     position: fixed;
     right: clamp(16px, 2.5vw, 28px);
@@ -346,13 +452,31 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     font-weight: 900;
     font-size: 0.82rem;
     letter-spacing: 0.03em;
-    box-shadow: 0 4px 0 #18181B, 0 12px 24px rgba(0, 0, 0, 0.16);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 4px 0 #18181B;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
   }
 
   .cart-fab:hover {
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
     background: #FEF08A;
+  }
+
+  .cart-fab.is-pulsing {
+    animation: cartFabPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cartFabPop {
+    0% {
+      transform: scale3d(1, 1, 1);
+    }
+    45% {
+      transform: scale3d(1.08, 1.08, 1);
+    }
+    100% {
+      transform: scale3d(1, 1, 1);
+    }
   }
 
   .cart-fab-badge {
@@ -372,17 +496,17 @@ const { whatsappPhone = "573000000000" } = Astro.props;
   .cart-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(9, 9, 11, 0.58);
-    backdrop-filter: blur(3px);
+    background: rgba(9, 9, 11, 0.62);
     z-index: 110;
     opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
+    pointer-events: none;
+    will-change: opacity;
+    transition: opacity 0.22s ease-out;
   }
 
   .cart-backdrop.is-open {
     opacity: 1;
-    visibility: visible;
+    pointer-events: auto;
   }
 
   .cart-drawer {
@@ -398,8 +522,11 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     z-index: 120;
     display: flex;
     flex-direction: column;
-    transform: translate3d(100%, 0, 0);
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    contain: layout paint;
+    backface-visibility: hidden;
+    transform: translate3d(102%, 0, 0);
+    will-change: transform;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .cart-drawer.is-open {
@@ -443,7 +570,7 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.16s ease, color 0.16s ease;
   }
 
   .cart-close-btn:hover {
@@ -454,6 +581,7 @@ const { whatsappPhone = "573000000000" } = Astro.props;
   .cart-body {
     flex: 1;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 18px 20px;
     display: flex;
     flex-direction: column;
@@ -466,7 +594,7 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     padding: 28px 16px;
     border: 2px dashed #A1A1AA;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.7);
+    background: #FFFFFF;
   }
 
   :global(.cart-empty-disc) {
@@ -506,6 +634,7 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    contain: layout paint;
   }
 
   :global(.cart-item-main) {
@@ -665,12 +794,12 @@ const { whatsappPhone = "573000000000" } = Astro.props;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.16s ease, background-color 0.16s ease;
   }
 
   .cart-whatsapp-btn:hover {
     background: #22C55E;
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
   }
 
   .cart-clear-btn {

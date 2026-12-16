@@ -75,7 +75,7 @@
 <script>
   const HERO_MEDIA = [
     {
-      src: '/images/caja-stickers.png',
+      src: '/images/caja-stickers.webp',
       alt: 'Caja MYFANBOX repleta de stickers',
       label: 'CAJA MYFANBOX'
     }
@@ -286,7 +286,7 @@
       placeholder.className = 'static-box-placeholder';
       placeholder.innerHTML = `
         <strong>${chosen.label}</strong>
-        <span>Coloca <code>caja-stickers.png</code> en <code>public/images/</code></span>
+        <span>Coloca <code>caja-stickers.webp</code> en <code>public/images/</code></span>
       `;
       boxWrapper.appendChild(placeholder);
     }
@@ -798,6 +798,12 @@
     width: 100%;
     height: auto;
     display: block;
+    -webkit-user-drag: none;
+    user-drag: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  user-select: none;
     object-fit: contain;
     filter: drop-shadow(0 28px 36px rgba(24, 24, 27, 0.16));
     mix-blend-mode: multiply;

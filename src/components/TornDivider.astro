@@ -1,42 +1,66 @@
-<div class="torn-paper-divider" aria-hidden="true">
-  <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-    <defs>
-      <filter id="paper-shadow" x="-5%" y="-20%" width="110%" height="140%">
-        <feDropShadow dx="0" dy="-4" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.24" />
-      </filter>
-    </defs>
+---
+interface Props {
+  topColor?: string;
+  bottomColor?: string;
+  edgeColor?: string;
+  flip?: boolean;
+  height?: string;
+}
 
+const {
+  topColor = 'var(--bg-paper, #FAF8F2)',
+  bottomColor = 'var(--bg-dark, #141417)',
+  edgeColor = 'rgba(255, 255, 255, 0.72)',
+  flip = false,
+  height = 'clamp(36px, 4.8vw, 68px)'
+} = Astro.props;
+---
+
+<div
+  class:list={['torn-divider', { 'is-flipped': flip }]}
+  style={`--torn-top: ${topColor}; --torn-bottom: ${bottomColor}; --torn-edge: ${edgeColor}; --torn-height: ${height};`}
+  aria-hidden="true"
+>
+  <svg
+    viewBox="0 0 1440 90"
+    preserveAspectRatio="none"
+    class="torn-divider-svg"
+  >
     <path
-      d="M0,42 L28,36 L55,45 L89,33 L124,41 L162,28 L198,38 L235,25 L278,37 L315,29 L358,40 L398,24 L442,35 L485,22 L530,36 L574,27 L618,39 L664,23 L710,34 L755,21 L802,36 L846,26 L892,38 L938,24 L984,35 L1030,22 L1076,37 L1122,27 L1168,39 L1214,23 L1260,34 L1306,25 L1352,38 L1398,28 L1440,36 L1440,90 L0,90 Z"
-      fill="#EDE8DC"
-      filter="url(#paper-shadow)"
+      d="M-6,36 L14,32 L28,39 L44,29 L61,35 L76,25 L94,33 L112,21 L128,30 L147,26 L166,38 L183,31 L201,42 L222,28 L239,34 L258,20 L276,29 L295,18 L314,27 L331,22 L352,36 L371,29 L389,41 L408,33 L426,44 L447,30 L465,37 L484,23 L503,31 L521,19 L541,28 L559,24 L578,38 L597,31 L615,43 L634,34 L652,45 L673,29 L691,36 L710,21 L729,30 L748,17 L767,26 L785,22 L804,37 L823,30 L842,42 L861,33 L879,44 L900,28 L918,35 L937,20 L956,29 L975,18 L994,27 L1012,23 L1031,38 L1050,31 L1069,43 L1088,34 L1106,45 L1127,29 L1145,36 L1164,22 L1183,31 L1202,19 L1221,28 L1239,24 L1258,39 L1277,32 L1296,43 L1315,35 L1333,44 L1354,30 L1372,37 L1391,23 L1410,32 L1428,25 L1446,35 L1446,96 L-6,96 Z"
+      fill="var(--torn-edge)"
     />
-
     <path
-      d="M0,50 L24,45 L58,53 L92,41 L130,49 L166,37 L204,47 L242,34 L282,45 L322,38 L364,48 L404,33 L448,44 L490,31 L536,45 L580,36 L624,47 L670,32 L716,43 L762,30 L808,45 L852,35 L898,46 L944,33 L990,44 L1036,31 L1082,46 L1128,36 L1174,47 L1220,32 L1266,43 L1312,34 L1358,46 L1402,37 L1440,44 L1440,90 L0,90 Z"
-      fill="#141417"
+      d="M-6,41 L12,37 L26,44 L42,35 L59,40 L74,31 L92,39 L110,27 L126,36 L145,31 L164,43 L181,37 L199,47 L220,34 L237,40 L256,26 L274,35 L293,24 L312,33 L329,28 L350,41 L369,35 L387,46 L406,38 L424,49 L445,35 L463,42 L482,29 L501,37 L519,25 L539,34 L557,30 L576,43 L595,37 L613,48 L632,39 L650,50 L671,35 L689,42 L708,27 L727,36 L746,23 L765,32 L783,28 L802,42 L821,36 L840,47 L859,38 L877,49 L898,34 L916,41 L935,26 L954,35 L973,24 L992,33 L1010,29 L1029,43 L1048,37 L1067,48 L1086,39 L1104,50 L1125,35 L1143,42 L1162,28 L1181,37 L1200,25 L1219,34 L1237,30 L1256,44 L1275,38 L1294,48 L1313,40 L1331,49 L1352,36 L1370,43 L1389,29 L1408,38 L1426,31 L1446,40 L1446,96 L-6,96 Z"
+      fill="var(--torn-bottom)"
     />
   </svg>
 </div>
 
 <style>
-  .torn-paper-divider {
+  .torn-divider {
     position: relative;
     width: 100%;
-    height: clamp(44px, 5.5vw, 76px);
-    margin-top: calc(-1 * clamp(30px, 3.8vw, 52px));
-    z-index: 35;
-    pointer-events: none;
-    overflow: hidden;
+    height: var(--torn-height);
+    background-color: var(--torn-top);
     line-height: 0;
+    overflow: hidden;
+    margin-top: -2px;
+    margin-bottom: -2px;
+    transform: translateZ(0);
+    z-index: 2;
+    pointer-events: none;
   }
 
-  .torn-paper-divider svg {
-    position: absolute;
-    bottom: 0;
-    left: -2%;
-    width: 104%;
-    height: 100%;
+  .torn-divider-svg {
     display: block;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    margin-left: -1px;
+    overflow: visible;
+  }
+
+  .torn-divider.is-flipped .torn-divider-svg {
+    transform: scaleX(-1);
   }
 </style>
