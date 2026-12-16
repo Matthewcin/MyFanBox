@@ -1,15 +1,19 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import Crosshair from '../components/Crosshair.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  whatsappPhone?: string;
 }
 
 const {
   title = 'MYFANBOX — Merch de Conciertos, Mini CDs & Stickers',
-  description = 'Tienda hecha por una fan para los fans. Llaveros Mini CD NFC/QR, hoodies de gira y stickers die-cut en Colombia.'
+  description = 'Tienda hecha por una fan para los fans. Llaveros Mini CD NFC/QR, hoodies de gira y stickers die-cut en Colombia.',
+  whatsappPhone = '573000000000'
 } = Astro.props;
 ---
 
@@ -36,6 +40,9 @@ const {
     <Crosshair transition:persist />
 
     <slot />
+
+    <SiteFooter whatsappPhone={whatsappPhone} />
+    <CartDrawer whatsappPhone={whatsappPhone} />
 
     <script>
       import Lenis from 'lenis';
@@ -103,7 +110,9 @@ const {
         --border-subtle: #E4E4E7;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
