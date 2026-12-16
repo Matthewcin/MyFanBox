@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroStickers from '../components/HeroStickers.astro';
 import TornDivider from '../components/TornDivider.astro';
 import MiniCdCatalog from '../components/MiniCdCatalog.astro';
+import OrderTrackerSection from '../components/OrderTrackerSection.astro';
 ---
 
 <BaseLayout>
@@ -10,5 +11,6 @@ import MiniCdCatalog from '../components/MiniCdCatalog.astro';
     <HeroStickers />
     <TornDivider />
     <MiniCdCatalog />
+    <OrderTrackerSection apiBaseUrl="https://orders-myfanbox.onrender.com" />
   </main>
 </BaseLayout>
