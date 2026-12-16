@@ -1,0 +1,343 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COLLECTIONS, PRODUCTS, getProductsByArtist } from '../../data/catalog';
+import { formatCOP } from '../../scripts/cartStore';
+
+export function getStaticPaths() {
+  const uniqueArtists = Array.from(
+    new Map(PRODUCTS.map((p) => [p.artistSlug, { slug: p.artistSlug, name: p.artist }])).values()
+  );
+
+  return uniqueArtists.map((artist) => ({
+    params: { slug: artist.slug },
+    props: { artist }
+  }));
+}
+
+const { artist } = Astro.props;
+const artistProducts = getProductsByArtist(artist.slug);
+const artistCollections = COLLECTIONS.filter((c) => c.artistSlug === artist.slug);
+---
+
+<BaseLayout
+  title={`${artist.name} — Todas las Colecciones | MYFANBOX`}
+  description={`Todos los hoodies, crop tops y Mini CDs de ${artist.name} en MYFANBOX.`}
+>
+  <main class="artist-page">
+    <nav class="artist-topbar">
+      <a href="/#colecciones-anteriores" class="back-pill interactive">← Volver al Archivo</a>
+      <a href="/#catalogo" class="back-pill interactive">Ir a la Tienda</a>
+    </nav>
+
+    <header class="artist-hero">
+      <span class="artist-badge">ARTISTA • ARCHIVO COMPLETO</span>
+      <h1 class="artist-title">{artist.name}</h1>
+      <p class="artist-subtitle">
+        Explorá los {artistProducts.length} productos disponibles de {artist.name} a través de sus distintas colecciones y eras.
+      </p>
+
+      <div class="artist-filter-bar" id="artist-filter-bar">
+        <button type="button" class="filter-pill is-active interactive" data-filter-col="all">
+          Todas las eras ({artistProducts.length})
+        </button>
+        {artistCollections.map((col) => (
+          <button type="button" class="filter-pill interactive" data-filter-col={col.slug}>
+            {col.title} ({col.year})
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <section class="artist-grid" id="artist-products-grid">
+      {artistProducts.map((product) => (
+        <article
+          class="drop-card"
+          data-product-card
+          data-col-group={product.collectionSlug}
+          data-id={product.id}
+          data-name={product.name}
+          data-price={product.price}
+          data-collection={product.collection}
+          data-artist={product.artist}
+        >
+          <div class="drop-card-top">
+            <span class="drop-category">{product.category}</span>
+            <a
+              href={`/colecciones/${product.collectionSlug}`}
+              class="drop-era-link interactive"
+              style={`background: ${product.accentColor};`}
+            >
+              {product.collection}
+            </a>
+          </div>
+
+          <h2 class="drop-name">{product.name}</h2>
+
+          <div class="drop-sizes-wrap">
+            <span class="drop-size-label">Talla / Opción:</span>
+            <div class="drop-size-chips">
+              {product.sizes.map((size, idx) => (
+                <button
+                  type="button"
+                  class:list={['size-chip interactive', { 'is-selected': idx === 0 }]}
+                  data-size-chip
+                  data-size={size}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="drop-card-bottom">
+            <strong class="drop-price">{formatCOP(product.price)}</strong>
+            <button type="button" class="add-bag-btn interactive" data-add-to-cart>
+              Agregar +
+            </button>
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+
+  <script>
+    function initArtistCatalog() {
+      const filterBar = document.getElementById('artist-filter-bar');
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('#artist-products-grid [data-product-card]'));
+
+      cards.forEach((card) => {
+        const chips = Array.from(card.querySelectorAll<HTMLElement>('[data-size-chip]'));
+        chips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            chips.forEach((c) => c.classList.remove('is-selected'));
+            chip.classList.add('is-selected');
+          });
+        });
+      });
+
+      if (!filterBar) return;
+      const pills = Array.from(filterBar.querySelectorAll<HTMLElement>('[data-filter-col]'));
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const targetCol = pill.dataset.filterCol || 'all';
+          pills.forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+
+          cards.forEach((card) => {
+            const match = targetCol === 'all' || card.dataset.colGroup === targetCol;
+            card.style.display = match ? 'flex' : 'none';
+          });
+        });
+      });
+    }
+
+    document.addEventListener('astro:page-load', initArtistCatalog);
+  </script>
+
+  <style>
+    .artist-page {
+      min-height: 100vh;
+      padding: clamp(28px, 4vw, 48px) 6vw 88px;
+      background-color: var(--bg-paper, #FAF8F2);
+      background-image:
+        linear-gradient(to right, var(--grid-line, rgba(24, 24, 27, 0.055)) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line, rgba(24, 24, 27, 0.055)) 1px, transparent 1px);
+      background-size: clamp(34px, 3.2vw, 52px) clamp(34px, 3.2vw, 52px);
+    }
+
+    .artist-topbar,
+    .artist-hero,
+    .artist-grid {
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .artist-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid #18181B;
+      background: #FFFFFF;
+      color: #18181B;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #18181B;
+    }
+
+    .artist-hero {
+      background: #18181B;
+      color: #FAF8F2;
+      border: 2.5px solid #18181B;
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 40px);
+      box-shadow: 0 8px 0 #FDE047;
+      margin-bottom: 34px;
+    }
+
+    .artist-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FDE047;
+      color: #18181B;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .artist-title {
+      font-size: clamp(2.3rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .artist-subtitle {
+      font-size: 1rem;
+      color: #A1A1AA;
+      margin: 0 0 22px;
+    }
+
+    .artist-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #FAF8F2;
+      background: transparent;
+      color: #FAF8F2;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .filter-pill.is-active {
+      background: #FDE047;
+      border-color: #FDE047;
+      color: #18181B;
+    }
+
+    .artist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .drop-card {
+      background: #FFFFFF;
+      border: 2px solid #18181B;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 6px 0 #18181B;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drop-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drop-category {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #52525B;
+    }
+
+    .drop-era-link {
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #18181B;
+      color: #18181B;
+      text-decoration: none;
+    }
+
+    .drop-name {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .drop-size-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .drop-size-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .size-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #18181B;
+      background: #FAF8F2;
+      color: #18181B;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .size-chip.is-selected {
+      background: #18181B;
+      color: #FDE047;
+    }
+
+    .drop-card-bottom {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1.5px solid #E4E4E7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drop-price {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .add-bag-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid #18181B;
+      background: #FDE047;
+      color: #18181B;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 900;
+      box-shadow: 0 3px 0 #18181B;
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,1805 @@
+---
+interface Props {
+  whatsappPhone?: string;
+}
+
+const { whatsappPhone = '573000000000' } = Astro.props;
+const waUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent('Hola MYFANBOX! Quiero saber cuándo abre la tienda')}`;
+---
+
+<main class="gate-screen">
+  <div class="gate-marquee" aria-hidden="true">
+    <div class="gate-marquee-track">
+      <span>MYFANBOX.CO • BACKSTAGE EN CONSTRUCCIÓN • NUEVO DROP EN CAMINO • HECHO EN COLOMBIA • </span>
+      <span>MYFANBOX.CO • BACKSTAGE EN CONSTRUCCIÓN • NUEVO DROP EN CAMINO • HECHO EN COLOMBIA • </span>
+      <span>MYFANBOX.CO • BACKSTAGE EN CONSTRUCCIÓN • NUEVO DROP EN CAMINO • HECHO EN COLOMBIA • </span>
+      <span>MYFANBOX.CO • BACKSTAGE EN CONSTRUCCIÓN • NUEVO DROP EN CAMINO • HECHO EN COLOMBIA • </span>
+    </div>
+  </div>
+
+  <div class="gate-holo-layer" id="gate-holo-layer" aria-hidden="true">
+    <div class="holo-sticker-float" data-sticker-slot="0">
+      <div class="holo-sticker-diecut">
+        <div class="holo-sticker-shape">
+          <svg class="holo-sticker-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="holoGrad-0" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F4F4F5" />
+                <stop offset="22%" stop-color="#F5D0FE" />
+                <stop offset="46%" stop-color="#BAE6FD" />
+                <stop offset="68%" stop-color="#FEF08A" />
+                <stop offset="88%" stop-color="#DDD6FE" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </linearGradient>
+              <radialGradient id="holoSpec-0" cx="var(--gx, 35%)" cy="var(--gy, 30%)" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                <stop offset="42%" stop-color="#F0ABFC" stop-opacity="0.32" />
+                <stop offset="75%" stop-color="#7DD3FC" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#18181B" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M70 10L86.8 46.5L126.8 51.2L97.1 78.2L104.8 117.8L70 98.1L35.2 117.8L42.9 78.2L13.2 51.2L53.2 46.5L70 10Z"
+              fill="url(#holoGrad-0)"
+              stroke="#18181B"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M70 10L86.8 46.5L126.8 51.2L97.1 78.2L104.8 117.8L70 98.1L35.2 117.8L42.9 78.2L13.2 51.2L53.2 46.5L70 10Z"
+              fill="url(#holoSpec-0)"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="holo-sticker-float" data-sticker-slot="1">
+      <div class="holo-sticker-diecut">
+        <div class="holo-sticker-shape">
+          <svg class="holo-sticker-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="holoGrad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F4F4F5" />
+                <stop offset="22%" stop-color="#F5D0FE" />
+                <stop offset="46%" stop-color="#BAE6FD" />
+                <stop offset="68%" stop-color="#FEF08A" />
+                <stop offset="88%" stop-color="#DDD6FE" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </linearGradient>
+              <radialGradient id="holoSpec-1" cx="var(--gx, 35%)" cy="var(--gy, 30%)" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                <stop offset="42%" stop-color="#F0ABFC" stop-opacity="0.32" />
+                <stop offset="75%" stop-color="#7DD3FC" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#18181B" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M70 10L78 27L97 16L96 35L118 33L108 51L129 58L112 71L128 86L107 90L115 110L95 105L93 126L76 113L70 132L64 113L47 126L45 105L25 110L33 90L12 86L28 71L11 58L32 51L22 33L44 35L43 16L62 27L70 10Z"
+              fill="url(#holoGrad-1)"
+              stroke="#18181B"
+              stroke-width="4.2"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="70"
+              cy="70"
+              r="30"
+              fill="url(#holoGrad-1)"
+              stroke="#18181B"
+              stroke-width="4"
+            />
+            <circle cx="70" cy="70" r="30" fill="url(#holoSpec-1)" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="holo-sticker-float" data-sticker-slot="2">
+      <div class="holo-sticker-diecut">
+        <div class="holo-sticker-shape">
+          <svg class="holo-sticker-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="holoGrad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F4F4F5" />
+                <stop offset="22%" stop-color="#F5D0FE" />
+                <stop offset="46%" stop-color="#BAE6FD" />
+                <stop offset="68%" stop-color="#FEF08A" />
+                <stop offset="88%" stop-color="#DDD6FE" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </linearGradient>
+              <radialGradient id="holoSpec-2" cx="var(--gx, 35%)" cy="var(--gy, 30%)" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                <stop offset="42%" stop-color="#F0ABFC" stop-opacity="0.32" />
+                <stop offset="75%" stop-color="#7DD3FC" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#18181B" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M96 16C64 18 38 44 38 76C38 108 64 128 96 124C74 113 62 92 64 66C66 43 78 26 96 16Z"
+              fill="url(#holoGrad-2)"
+              stroke="#18181B"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M96 16C64 18 38 44 38 76C38 108 64 128 96 124C74 113 62 92 64 66C66 43 78 26 96 16Z"
+              fill="url(#holoSpec-2)"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="holo-sticker-float" data-sticker-slot="3">
+      <div class="holo-sticker-diecut">
+        <div class="holo-sticker-shape">
+          <svg class="holo-sticker-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="holoGrad-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F4F4F5" />
+                <stop offset="22%" stop-color="#F5D0FE" />
+                <stop offset="46%" stop-color="#BAE6FD" />
+                <stop offset="68%" stop-color="#FEF08A" />
+                <stop offset="88%" stop-color="#DDD6FE" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </linearGradient>
+              <radialGradient id="holoSpec-3" cx="var(--gx, 35%)" cy="var(--gy, 30%)" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                <stop offset="42%" stop-color="#F0ABFC" stop-opacity="0.32" />
+                <stop offset="75%" stop-color="#7DD3FC" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#18181B" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M70 120C70 120 18 86 18 47C18 29 32 17 49 17C59 17 66 22 70 29C74 22 81 17 91 17C108 17 122 29 122 47C122 86 70 120 70 120Z"
+              fill="url(#holoGrad-3)"
+              stroke="#18181B"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M70 120C70 120 18 86 18 47C18 29 32 17 49 17C59 17 66 22 70 29C74 22 81 17 91 17C108 17 122 29 122 47C122 86 70 120 70 120Z"
+              fill="url(#holoSpec-3)"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gate-wrapper">
+    <header class="gate-topbar">
+      <span class="gate-brand">MYFANBOX</span>
+      <span class="gate-status-pill">
+        <span class="gate-pulse-dot" aria-hidden="true"></span>
+        <span>COMING SOON • 2026</span>
+      </span>
+    </header>
+
+    <section class="gate-bento">
+      <div class="gate-card gate-card-main">
+        <span class="gate-eyebrow">STAGE SETUP • PREPARANDO EL CATÁLOGO</span>
+        <h1 class="gate-title">ESTAMOS<br />CONSTRUYENDO<br />EL SITIO!</h1>
+        <p class="gate-copy">
+          Estamos afinando cada detalle de la tienda oficial: nuevos hoodies, crop tops y Llaveros Mini CD con NFC y QR listos para tu próximo concierto.
+        </p>
+
+        <div class="gate-progress-box">
+          <div class="gate-progress-head">
+            <span>PROGRESO DEL LANZAMIENTO</span>
+            <strong>88%</strong>
+          </div>
+          <div class="gate-progress-bar">
+            <div class="gate-progress-fill"></div>
+          </div>
+          <div class="gate-checklist">
+            <span class="is-done">✓ Diseño & Backstage Vault</span>
+            <span class="is-done">✓ Llaveros Mini CD NFC/QR</span>
+            <span class="is-wip">↻ Carga final de inventario</span>
+          </div>
+        </div>
+
+        <div class="gate-actions">
+          <a
+            href="https://instagram.com/myfanbox.co"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gate-btn-primary interactive"
+          >
+            <span>SEGUINOS EN @MYFANBOX.CO</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gate-btn-secondary interactive"
+          >
+            <span>Avisarme por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="gate-card gate-card-disc">
+        <div class="gate-disc-header">
+          <span class="gate-disc-tag">PREVIEW DROP</span>
+          <span class="gate-disc-serial">#MFB-001</span>
+        </div>
+
+        <div class="gate-cd-stage">
+          <div class="gate-cd-disc">
+            <div class="gate-cd-ring"></div>
+            <div class="gate-cd-hole"></div>
+          </div>
+        </div>
+
+        <div class="gate-disc-footer">
+          <strong>FAN MERCH & MINI CDS</strong>
+          <span>Ediciones limitadas hechas en Colombia</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="gate-piano-section" id="gate-piano-section" aria-label="Instrumento interactivo">
+      <div class="gate-piano-header">
+        <div class="gate-piano-heading">
+          <span class="gate-piano-eyebrow">SOUNDCHECK LOUNGE</span>
+          <h2 class="gate-piano-title">RELAJATE MIENTRAS ESPERAS</h2>
+          <p class="gate-piano-subtitle gate-desktop-only">
+            Tocá acordes manteniendo apretadas varias teclas. Usá el selector de tono si querés notas graves.
+          </p>
+          <p class="gate-piano-subtitle gate-mobile-only">
+            Tocá los pads con varios dedos para armar tu propio ritmo mientras abrimos la tienda.
+          </p>
+        </div>
+
+        <div class="gate-piano-toolbar gate-desktop-only">
+          <div class="gate-tone-group" role="group" aria-label="Tipo de sonido">
+            <button type="button" class="gate-tone-btn is-active interactive" data-piano-tone="warm">
+              Soft Piano
+            </button>
+            <button type="button" class="gate-tone-btn interactive" data-piano-tone="bell">
+              Music Box
+            </button>
+            <button type="button" class="gate-tone-btn interactive" data-piano-tone="synth">
+              Dream Synth
+            </button>
+          </div>
+
+          <button type="button" class="gate-pedal-btn interactive" id="gate-pedal-btn" aria-pressed="false">
+            Pedal Sustain: OFF
+          </button>
+
+          <div class="gate-pitch-box" role="group" aria-label="Selector de tono">
+            <button type="button" class="gate-pitch-step interactive" id="gate-pitch-down" title="Bajar tono">
+              −
+            </button>
+            <select id="gate-transpose-select" class="gate-song-select gate-transpose-select interactive" aria-label="Transponer tono">
+              <option value="-12">Tono: −1 Octava (Graves)</option>
+              <option value="-7">Tono: −7 Semitonos</option>
+              <option value="-5">Tono: −5 Semitonos</option>
+              <option value="-2">Tono: −1 Tono (Grave)</option>
+              <option value="-1">Tono: −1 Semitono</option>
+              <option value="0" selected>Tono: Normal (0)</option>
+              <option value="2">Tono: +1 Tono (Agudo)</option>
+              <option value="12">Tono: +1 Octava</option>
+            </select>
+            <button type="button" class="gate-pitch-step interactive" id="gate-pitch-up" title="Subir tono">
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate-piano-status-bar">
+        <span class="gate-now-playing" id="gate-now-playing">Listo para tocar • Mantené apretadas las teclas para sostener</span>
+        <span class="gate-kbd-hint gate-desktop-only">Espacio: Pedal Sustain</span>
+      </div>
+
+      <div class="gate-piano-board gate-desktop-only" id="gate-piano-board">
+        <div class="gate-white-keys">
+          <button type="button" class="piano-key white interactive" data-midi="48" data-kbd="q" data-code="KeyQ">
+            <span class="key-kbd">q</span>
+            <span class="key-label">C3</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="50" data-kbd="w" data-code="KeyW">
+            <span class="key-kbd">w</span>
+            <span class="key-label">D3</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="52" data-kbd="e" data-code="KeyE">
+            <span class="key-kbd">e</span>
+            <span class="key-label">E3</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="53" data-kbd="r" data-code="KeyR">
+            <span class="key-kbd">r</span>
+            <span class="key-label">F3</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="55" data-kbd="t" data-code="KeyT">
+            <span class="key-kbd">t</span>
+            <span class="key-label">G3</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="57" data-kbd="y" data-code="KeyY">
+            <span class="key-kbd">y</span>
+            <span class="key-label">A3</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="59" data-kbd="u" data-code="KeyU">
+            <span class="key-kbd">u</span>
+            <span class="key-label">B3</span>
+          </button>
+
+          <button type="button" class="piano-key white interactive" data-midi="60" data-kbd="i" data-code="KeyI">
+            <span class="key-kbd">i</span>
+            <span class="key-label">C4</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="62" data-kbd="o" data-code="KeyO">
+            <span class="key-kbd">o</span>
+            <span class="key-label">D4</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="64" data-kbd="p" data-code="KeyP">
+            <span class="key-kbd">p</span>
+            <span class="key-label">E4</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="65" data-kbd="z" data-code="KeyZ">
+            <span class="key-kbd">z</span>
+            <span class="key-label">F4</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="67" data-kbd="x" data-code="KeyX">
+            <span class="key-kbd">x</span>
+            <span class="key-label">G4</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="69" data-kbd="c" data-code="KeyC">
+            <span class="key-kbd">c</span>
+            <span class="key-label">A4</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="71" data-kbd="v" data-code="KeyV">
+            <span class="key-kbd">v</span>
+            <span class="key-label">B4</span>
+          </button>
+
+          <button type="button" class="piano-key white interactive" data-midi="72" data-kbd="b" data-code="KeyB">
+            <span class="key-kbd">b</span>
+            <span class="key-label">C5</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="74" data-kbd="n" data-code="KeyN">
+            <span class="key-kbd">n</span>
+            <span class="key-label">D5</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="76" data-kbd="m" data-code="KeyM">
+            <span class="key-kbd">m</span>
+            <span class="key-label">E5</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="77" data-kbd="," data-code="Comma">
+            <span class="key-kbd">,</span>
+            <span class="key-label">F5</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="79" data-kbd="." data-code="Period">
+            <span class="key-kbd">.</span>
+            <span class="key-label">G5</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="81" data-kbd="-" data-code="Slash">
+            <span class="key-kbd">-</span>
+            <span class="key-label">A5</span>
+          </button>
+          <button type="button" class="piano-key white interactive" data-midi="83">
+            <span class="key-label">B5</span>
+          </button>
+        </div>
+
+        <div class="gate-black-keys">
+          <button type="button" class="piano-key black interactive" style="--slot: 1;" data-midi="49" data-kbd="2" data-code="Digit2">
+            <span class="key-kbd">2</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 2;" data-midi="51" data-kbd="3" data-code="Digit3">
+            <span class="key-kbd">3</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 4;" data-midi="54" data-kbd="5" data-code="Digit5">
+            <span class="key-kbd">5</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 5;" data-midi="56" data-kbd="6" data-code="Digit6">
+            <span class="key-kbd">6</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 6;" data-midi="58" data-kbd="7" data-code="Digit7">
+            <span class="key-kbd">7</span>
+          </button>
+
+          <button type="button" class="piano-key black interactive" style="--slot: 8;" data-midi="61" data-kbd="9" data-code="Digit9">
+            <span class="key-kbd">9</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 9;" data-midi="63" data-kbd="0" data-code="Digit0">
+            <span class="key-kbd">0</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 11;" data-midi="66" data-kbd="s" data-code="KeyS">
+            <span class="key-kbd">s</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 12;" data-midi="68" data-kbd="d" data-code="KeyD">
+            <span class="key-kbd">d</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 13;" data-midi="70" data-kbd="f" data-code="KeyF">
+            <span class="key-kbd">f</span>
+          </button>
+
+          <button type="button" class="piano-key black interactive" style="--slot: 15;" data-midi="73" data-kbd="h" data-code="KeyH">
+            <span class="key-kbd">h</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 16;" data-midi="75" data-kbd="j" data-code="KeyJ">
+            <span class="key-kbd">j</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 18;" data-midi="78" data-kbd="l" data-code="KeyL">
+            <span class="key-kbd">l</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 19;" data-midi="80" data-kbd="ñ" data-code="Semicolon">
+            <span class="key-kbd">ñ</span>
+          </button>
+          <button type="button" class="piano-key black interactive" style="--slot: 20;" data-midi="82" data-kbd="{" data-code="Quote">
+            <span class="key-kbd">&#123;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gate-drumpad-grid gate-mobile-only" id="gate-drumpad-grid">
+        <button type="button" class="drum-pad pad-yellow" data-drum="kick">
+          <span class="drum-pad-num">01</span>
+          <strong>808 KICK</strong>
+          <span>Bombo grave</span>
+        </button>
+        <button type="button" class="drum-pad pad-pink" data-drum="snare">
+          <span class="drum-pad-num">02</span>
+          <strong>SNARE</strong>
+          <span>Caja pop</span>
+        </button>
+        <button type="button" class="drum-pad pad-blue" data-drum="hihat">
+          <span class="drum-pad-num">03</span>
+          <strong>HI-HAT</strong>
+          <span>Cerrado</span>
+        </button>
+        <button type="button" class="drum-pad pad-green" data-drum="openhat">
+          <span class="drum-pad-num">04</span>
+          <strong>OPEN HAT</strong>
+          <span>Platillo abierto</span>
+        </button>
+        <button type="button" class="drum-pad pad-pink" data-drum="clap">
+          <span class="drum-pad-num">05</span>
+          <strong>CLAP</strong>
+          <span>Estadio</span>
+        </button>
+        <button type="button" class="drum-pad pad-blue" data-drum="tom">
+          <span class="drum-pad-num">06</span>
+          <strong>LOW TOM</strong>
+          <span>Tom profundo</span>
+        </button>
+        <button type="button" class="drum-pad pad-green" data-drum="rim">
+          <span class="drum-pad-num">07</span>
+          <strong>RIMSHOT</strong>
+          <span>Aro seco</span>
+        </button>
+        <button type="button" class="drum-pad pad-yellow" data-drum="crash">
+          <span class="drum-pad-num">08</span>
+          <strong>CRASH</strong>
+          <span>Explosión</span>
+        </button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  function randomizeHoloStickers() {
+    const layer = document.getElementById('gate-holo-layer');
+    if (!layer) return;
+    const items = Array.from(layer.querySelectorAll<HTMLElement>('.holo-sticker-float'));
+    if (!items.length) return;
+
+    const leftBands = [
+      { topMin: 5, topMax: 22 },
+      { topMin: 27, topMax: 47 },
+      { topMin: 52, topMax: 72 },
+      { topMin: 76, topMax: 89 }
+    ];
+
+    const rightBands = [
+      { topMin: 6, topMax: 24 },
+      { topMin: 29, topMax: 49 },
+      { topMin: 54, topMax: 74 },
+      { topMin: 77, topMax: 89 }
+    ];
+
+    const shuffledLeft = [...leftBands].sort(() => Math.random() - 0.5);
+    const shuffledRight = [...rightBands].sort(() => Math.random() - 0.5);
+    const sideOrder = ['left', 'right', 'left', 'right'].sort(() => Math.random() - 0.5);
+
+    let lIdx = 0;
+    let rIdx = 0;
+
+    items.forEach((el) => {
+      const side = sideOrder.pop() || 'left';
+      const rot = (Math.random() * 34 - 17).toFixed(1);
+      const size = Math.round(86 + Math.random() * 24);
+      const delay = (-Math.random() * 6).toFixed(2);
+      const driftY = (5 + Math.random() * 5).toFixed(1);
+      const edgeOffset = (0.8 + Math.random() * 2.2).toFixed(1);
+
+      if (side === 'left') {
+        const band = shuffledLeft[lIdx % shuffledLeft.length];
+        lIdx++;
+        const topPct = (band.topMin + Math.random() * (band.topMax - band.topMin)).toFixed(1);
+        el.style.top = `${topPct}%`;
+        el.style.left = `${edgeOffset}%`;
+        el.style.right = 'auto';
+      } else {
+        const band = shuffledRight[rIdx % shuffledRight.length];
+        rIdx++;
+        const topPct = (band.topMin + Math.random() * (band.topMax - band.topMin)).toFixed(1);
+        el.style.top = `${topPct}%`;
+        el.style.left = 'auto';
+        el.style.right = `${edgeOffset}%`;
+      }
+
+      el.style.setProperty('--st-rot', `${rot}deg`);
+      el.style.setProperty('--st-size', `${size}px`);
+      el.style.setProperty('--st-delay', `${delay}s`);
+      el.style.setProperty('--st-drift', `-${driftY}px`);
+    });
+  }
+
+  function initHoloStickers() {
+    randomizeHoloStickers();
+
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.holo-sticker-shape'));
+    cards.forEach((card) => {
+      if (card.dataset.holoReady === 'true') return;
+      card.dataset.holoReady = 'true';
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        const rotY = ((x - 50) / 50) * 18;
+        const rotX = ((50 - y) / 50) * 18;
+
+        card.style.setProperty('--gx', `${x.toFixed(1)}%`);
+        card.style.setProperty('--gy', `${y.toFixed(1)}%`);
+        card.style.transform = `perspective(420px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(1.06)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--gx', '35%');
+        card.style.setProperty('--gy', '30%');
+        card.style.transform = '';
+      });
+    });
+  }
+
+  function initGateInstrument() {
+    const section = document.getElementById('gate-piano-section');
+    if (!section || section.dataset.ready === 'true') return;
+    section.dataset.ready = 'true';
+
+    const board = document.getElementById('gate-piano-board');
+    const nowPlayingEl = document.getElementById('gate-now-playing');
+    const transposeSelect = document.getElementById('gate-transpose-select') as HTMLSelectElement | null;
+    const pitchDownBtn = document.getElementById('gate-pitch-down') as HTMLButtonElement | null;
+    const pitchUpBtn = document.getElementById('gate-pitch-up') as HTMLButtonElement | null;
+    const pedalBtn = document.getElementById('gate-pedal-btn') as HTMLButtonElement | null;
+    const toneBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-piano-tone]'));
+    const activeKeys = board ? Array.from(board.querySelectorAll<HTMLButtonElement>('.piano-key')) : [];
+    const drumPads = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-drum]'));
+
+    const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+    function midiToNoteLabel(midi: number): string {
+      const clamped = Math.max(0, Math.min(127, midi));
+      const note = NOTE_NAMES[clamped % 12];
+      const octave = Math.floor(clamped / 12) - 1;
+      return `${note}${octave}`;
+    }
+
+    function midiToFreq(midi: number): number {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    const kbdMap = new Map<string, HTMLButtonElement>();
+    const codeMap = new Map<string, HTMLButtonElement>();
+
+    activeKeys.forEach((btn) => {
+      const kbd = (btn.dataset.kbd || '').toLowerCase();
+      const code = btn.dataset.code || '';
+      if (kbd) {
+        kbdMap.set(kbd, btn);
+        if (kbd === '{') {
+          kbdMap.set('[', btn);
+          kbdMap.set('´', btn);
+          kbdMap.set('dead', btn);
+        }
+      }
+      if (code) {
+        codeMap.set(code, btn);
+        if (code === 'Quote') {
+          codeMap.set('BracketLeft', btn);
+        }
+        if (code === 'Slash') {
+          codeMap.set('Minus', btn);
+        }
+      }
+    });
+
+    interface SustainedVoice {
+      stop: () => void;
+    }
+
+    let currentTone: 'warm' | 'bell' | 'synth' = 'warm';
+    let transposeSemitones = 0;
+    let sustainPedal = false;
+    let audioCtx: AudioContext | null = null;
+
+    const heldVoices = new Map<HTMLButtonElement, SustainedVoice>();
+    const pedalVoices: SustainedVoice[] = [];
+    const activePointerKeys = new Map<number, HTMLButtonElement>();
+
+    function getAudioContext(): AudioContext | null {
+      const Ctx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function updateKeyLabelsForTranspose() {
+      activeKeys.forEach((btn) => {
+        const baseMidi = Number(btn.dataset.midi || 60);
+        const labelEl = btn.querySelector('.key-label');
+        if (labelEl) {
+          labelEl.textContent = midiToNoteLabel(baseMidi + transposeSemitones);
+        }
+      });
+    }
+
+    function setTranspose(semis: number) {
+      transposeSemitones = Math.max(-24, Math.min(24, semis));
+      if (transposeSelect) {
+        const matchOption = Array.from(transposeSelect.options).find(
+          (opt) => Number(opt.value) === transposeSemitones
+        );
+        if (matchOption) {
+          transposeSelect.value = String(transposeSemitones);
+        } else {
+          const customOpt = document.createElement('option');
+          customOpt.value = String(transposeSemitones);
+          customOpt.textContent = `Tono: ${transposeSemitones > 0 ? `+${transposeSemitones}` : transposeSemitones} Semitonos`;
+          transposeSelect.appendChild(customOpt);
+          transposeSelect.value = String(transposeSemitones);
+        }
+      }
+      updateKeyLabelsForTranspose();
+      if (nowPlayingEl) {
+        const dirText =
+          transposeSemitones === 0
+            ? 'Afinación estándar (0)'
+            : transposeSemitones < 0
+              ? `Tono grave (${transposeSemitones} semitonos)`
+              : `Tono agudo (+${transposeSemitones} semitonos)`;
+        nowPlayingEl.textContent = `${dirText} • Listo para tocar`;
+      }
+    }
+
+    function startVoice(midi: number): SustainedVoice | null {
+      const ctx = getAudioContext();
+      if (!ctx) return null;
+
+      const freq = midiToFreq(midi);
+      const now = ctx.currentTime;
+      const envGain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(
+        currentTone === 'bell' ? 3400 : currentTone === 'synth' ? 2100 : 1450,
+        now
+      );
+      filter.Q.setValueAtTime(1.15, now);
+
+      const oscMain = ctx.createOscillator();
+      const oscOver = ctx.createOscillator();
+      const overGain = ctx.createGain();
+
+      if (currentTone === 'bell') {
+        oscMain.type = 'sine';
+        oscOver.type = 'triangle';
+        oscOver.frequency.setValueAtTime(freq * 2, now);
+        overGain.gain.setValueAtTime(0.16, now);
+      } else if (currentTone === 'synth') {
+        oscMain.type = 'sawtooth';
+        oscOver.type = 'sine';
+        oscOver.frequency.setValueAtTime(freq * 0.5, now);
+        overGain.gain.setValueAtTime(0.24, now);
+      } else {
+        oscMain.type = 'triangle';
+        oscOver.type = 'sine';
+        oscOver.frequency.setValueAtTime(freq * 2, now);
+        overGain.gain.setValueAtTime(0.11, now);
+      }
+
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      envGain.gain.setValueAtTime(0.0001, now);
+      envGain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+      envGain.gain.exponentialRampToValueAtTime(0.13, now + 0.5);
+      envGain.gain.exponentialRampToValueAtTime(0.04, now + 5.5);
+
+      oscMain.connect(filter);
+      oscOver.connect(overGain);
+      overGain.connect(filter);
+      filter.connect(envGain);
+      envGain.connect(ctx.destination);
+
+      oscMain.start(now);
+      oscOver.start(now);
+
+      let stopped = false;
+
+      return {
+        stop: () => {
+          if (stopped) return;
+          stopped = true;
+          const releaseStart = ctx.currentTime;
+          const releaseTime = currentTone === 'bell' ? 0.9 : 0.48;
+          envGain.gain.cancelScheduledValues(releaseStart);
+          envGain.gain.setValueAtTime(Math.max(0.0001, envGain.gain.value), releaseStart);
+          envGain.gain.exponentialRampToValueAtTime(0.0001, releaseStart + releaseTime);
+          oscMain.stop(releaseStart + releaseTime + 0.04);
+          oscOver.stop(releaseStart + releaseTime + 0.04);
+        }
+      };
+    }
+
+    function updateActiveChordLabel() {
+      if (!nowPlayingEl) return;
+      const pressed = Array.from(heldVoices.keys());
+      if (!pressed.length) {
+        nowPlayingEl.textContent = sustainPedal
+          ? 'Pedal Sustain activo • Listo para tocar'
+          : 'Listo para tocar • Mantené apretadas las teclas para sostener';
+        return;
+      }
+      const names = pressed.map((btn) => {
+        const baseMidi = Number(btn.dataset.midi || 60);
+        return midiToNoteLabel(baseMidi + transposeSemitones);
+      });
+      nowPlayingEl.textContent = `Sosteniendo (${names.length}): ${names.join(' + ')}`;
+    }
+
+    function pressKey(btn: HTMLButtonElement) {
+      if (heldVoices.has(btn)) return;
+
+      const baseMidi = Number(btn.dataset.midi || 60);
+      const soundedMidi = baseMidi + transposeSemitones;
+
+      const voice = startVoice(soundedMidi);
+      if (voice) {
+        heldVoices.set(btn, voice);
+      }
+
+      btn.classList.add('is-pressed');
+      updateActiveChordLabel();
+    }
+
+    function releaseKey(btn: HTMLButtonElement) {
+      btn.classList.remove('is-pressed');
+      const voice = heldVoices.get(btn);
+      if (!voice) return;
+      heldVoices.delete(btn);
+
+      if (sustainPedal) {
+        pedalVoices.push(voice);
+      } else {
+        voice.stop();
+      }
+      updateActiveChordLabel();
+    }
+
+    function releaseAllKeys() {
+      Array.from(heldVoices.keys()).forEach((btn) => releaseKey(btn));
+      activePointerKeys.clear();
+    }
+
+    function toggleSustainPedal(forceState?: boolean) {
+      sustainPedal = typeof forceState === 'boolean' ? forceState : !sustainPedal;
+      if (pedalBtn) {
+        pedalBtn.classList.toggle('is-active', sustainPedal);
+        pedalBtn.setAttribute('aria-pressed', sustainPedal ? 'true' : 'false');
+        pedalBtn.textContent = sustainPedal ? 'Pedal Sustain: ON' : 'Pedal Sustain: OFF';
+      }
+      if (!sustainPedal) {
+        while (pedalVoices.length) {
+          pedalVoices.pop()?.stop();
+        }
+      }
+      updateActiveChordLabel();
+    }
+
+    activeKeys.forEach((btn) => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btn.setPointerCapture(e.pointerId);
+        activePointerKeys.set(e.pointerId, btn);
+        pressKey(btn);
+      });
+
+      btn.addEventListener('pointerup', (e) => {
+        activePointerKeys.delete(e.pointerId);
+        releaseKey(btn);
+      });
+
+      btn.addEventListener('pointercancel', (e) => {
+        activePointerKeys.delete(e.pointerId);
+        releaseKey(btn);
+      });
+    });
+
+    toneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tone = btn.dataset.pianoTone as 'warm' | 'bell' | 'synth';
+        if (!tone) return;
+        currentTone = tone;
+        toneBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
+    });
+
+    pedalBtn?.addEventListener('click', () => {
+      toggleSustainPedal();
+    });
+
+    transposeSelect?.addEventListener('change', () => {
+      setTranspose(Number(transposeSelect.value || 0));
+    });
+
+    pitchDownBtn?.addEventListener('click', () => {
+      setTranspose(transposeSemitones - 2);
+    });
+
+    pitchUpBtn?.addEventListener('click', () => {
+      setTranspose(transposeSemitones + 2);
+    });
+
+    function resolveKeyFromEvent(e: KeyboardEvent): HTMLButtonElement | undefined {
+      return codeMap.get(e.code) || kbdMap.get(e.key.toLowerCase());
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleSustainPedal();
+        return;
+      }
+
+      const btn = resolveKeyFromEvent(e);
+      if (btn) {
+        e.preventDefault();
+        pressKey(btn);
+      }
+    };
+
+    const handleKeyUp = (e: KeyboardEvent) => {
+      const btn = resolveKeyFromEvent(e);
+      if (btn) {
+        releaseKey(btn);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', releaseAllKeys);
+
+    function createNoiseBuffer(ctx: AudioContext, duration: number): AudioBuffer {
+      const length = Math.floor(ctx.sampleRate * duration);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    function playDrumSound(type: string) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'kick') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.32);
+        gain.gain.setValueAtTime(0.85, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      } else if (type === 'snare' || type === 'clap') {
+        const noise = ctx.createBufferSource();
+        noise.buffer = createNoiseBuffer(ctx, 0.25);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(type === 'clap' ? 1100 : 750, now);
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.55, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+
+        if (type === 'snare') {
+          const body = ctx.createOscillator();
+          const bodyGain = ctx.createGain();
+          body.type = 'triangle';
+          body.frequency.setValueAtTime(190, now);
+          body.frequency.exponentialRampToValueAtTime(85, now + 0.14);
+          bodyGain.gain.setValueAtTime(0.45, now);
+          bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          body.connect(bodyGain);
+          bodyGain.connect(ctx.destination);
+          body.start(now);
+          body.stop(now + 0.16);
+        }
+      } else if (type === 'hihat' || type === 'openhat' || type === 'crash') {
+        const dur = type === 'crash' ? 0.9 : type === 'openhat' ? 0.38 : 0.08;
+        const noise = ctx.createBufferSource();
+        noise.buffer = createNoiseBuffer(ctx, dur);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(type === 'crash' ? 3500 : 6500, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(type === 'crash' ? 0.42 : 0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      } else if (type === 'tom' || type === 'rim') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type === 'rim' ? 'square' : 'sine';
+        osc.frequency.setValueAtTime(type === 'rim' ? 520 : 120, now);
+        osc.frequency.exponentialRampToValueAtTime(type === 'rim' ? 240 : 52, now + (type === 'rim' ? 0.07 : 0.28));
+        gain.gain.setValueAtTime(type === 'rim' ? 0.3 : 0.65, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (type === 'rim' ? 0.08 : 0.3));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      }
+    }
+
+    drumPads.forEach((pad) => {
+      pad.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const type = pad.dataset.drum || 'kick';
+        playDrumSound(type);
+        pad.classList.add('is-hit');
+        if (nowPlayingEl) {
+          const title = pad.querySelector('strong')?.textContent || type.toUpperCase();
+          nowPlayingEl.textContent = `Pad activo: ${title}`;
+        }
+        window.setTimeout(() => pad.classList.remove('is-hit'), 140);
+      });
+    });
+  }
+
+  function bootBuildingGate() {
+    initHoloStickers();
+    initGateInstrument();
+  }
+
+  bootBuildingGate();
+  document.addEventListener('astro:page-load', bootBuildingGate);
+</script>
+
+<style>
+  .gate-screen {
+    position: relative;
+    min-height: 100vh;
+    background-color: #0B0B0E;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: #FAF8F2;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  .gate-marquee {
+    position: relative;
+    z-index: 5;
+    background: #FDE047;
+    color: #18181B;
+    border-bottom: 2.5px solid #18181B;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+  }
+
+  .gate-marquee-track {
+    display: inline-flex;
+    animation: gateMarquee 22s linear infinite;
+  }
+
+  @keyframes gateMarquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .gate-holo-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .holo-sticker-float {
+    --st-drift: -6px;
+    position: absolute;
+    top: 8%;
+    left: 2%;
+    width: var(--st-size, 98px);
+    height: var(--st-size, 98px);
+    pointer-events: auto;
+    transform: rotate(var(--st-rot, 0deg));
+    animation: stickerFloat 7.5s ease-in-out infinite;
+    animation-delay: var(--st-delay, 0s);
+  }
+
+  @keyframes stickerFloat {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(var(--st-rot, 0deg));
+    }
+    50% {
+      transform: translate3d(0, var(--st-drift, -6px), 0) rotate(calc(var(--st-rot, 0deg) + 2deg));
+    }
+  }
+
+  .holo-sticker-diecut {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter:
+      drop-shadow(1.5px 0 0 #F4F4F5)
+      drop-shadow(-1.5px 0 0 #F4F4F5)
+      drop-shadow(0 1.5px 0 #F4F4F5)
+      drop-shadow(0 -1.5px 0 #F4F4F5)
+      drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+  }
+
+  .holo-sticker-shape {
+    --gx: 35%;
+    --gy: 30%;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease;
+    user-select: none;
+  }
+
+  .holo-sticker-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .gate-wrapper {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px) 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+  }
+
+  .gate-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .gate-brand {
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: #FAF8F2;
+  }
+
+  .gate-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 2px solid #FDE047;
+    background: #141418;
+    color: #FDE047;
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }
+
+  .gate-pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4ADE80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: gatePulse 1.8s infinite;
+  }
+
+  @keyframes gatePulse {
+    70% {
+      box-shadow: 0 0 0 9px rgba(74, 222, 128, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+    }
+  }
+
+  .gate-bento {
+    display: grid;
+    grid-template-columns: 1.45fr 0.9fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .gate-card {
+    border-radius: 26px;
+    border: 2.5px solid #18181B;
+    padding: clamp(24px, 4vw, 40px);
+  }
+
+  .gate-card-main {
+    background: #FAF8F2;
+    color: #18181B;
+    box-shadow: 0 10px 0 #FDE047;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+
+  .gate-eyebrow {
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #18181B;
+    color: #FDE047;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }
+
+  .gate-title {
+    font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+    font-weight: 900;
+    line-height: 0.93;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+
+  .gate-copy {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #3F3F46;
+    max-width: 540px;
+    margin: 0;
+  }
+
+  .gate-progress-box {
+    background: #FFFFFF;
+    border: 2px solid #18181B;
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gate-progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .gate-progress-bar {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    border: 2px solid #18181B;
+    background: #E4E4E7;
+    overflow: hidden;
+  }
+
+  .gate-progress-fill {
+    width: 88%;
+    height: 100%;
+    background: linear-gradient(90deg, #F472B6, #FDE047, #38BDF8);
+    border-right: 2px solid #18181B;
+  }
+
+  .gate-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .gate-checklist span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #18181B;
+  }
+
+  .gate-checklist .is-done {
+    background: #DCFCE7;
+  }
+
+  .gate-checklist .is-wip {
+    background: #FEF9C3;
+  }
+
+  .gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gate-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 2px solid #18181B;
+    background: #FDE047;
+    color: #18181B;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #18181B;
+    transition: transform 0.2s ease;
+  }
+
+  .gate-btn-primary:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .gate-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 22px;
+    border-radius: 999px;
+    border: 2px solid #18181B;
+    background: #FFFFFF;
+    color: #18181B;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 800;
+    box-shadow: 0 4px 0 #18181B;
+    transition: transform 0.2s ease;
+  }
+
+  .gate-btn-secondary:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .gate-card-disc {
+    background: #141418;
+    border-color: #27272A;
+    color: #FAF8F2;
+    box-shadow: 0 10px 0 #F472B6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .gate-disc-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gate-disc-tag {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #F472B6;
+    color: #18181B;
+    font-size: 0.7rem;
+    font-weight: 900;
+  }
+
+  .gate-disc-serial {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #A1A1AA;
+  }
+
+  .gate-cd-stage {
+    width: min(230px, 65vw);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gate-cd-disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid #FAF8F2;
+    background: conic-gradient(from 30deg, #F472B6, #FDE047, #38BDF8, #C084FC, #F472B6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: gateDiscSpin 10s linear infinite;
+    box-shadow: 0 0 40px rgba(244, 114, 182, 0.25);
+  }
+
+  @keyframes gateDiscSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .gate-cd-ring {
+    position: absolute;
+    width: 44%;
+    height: 44%;
+    border-radius: 50%;
+    border: 2px solid rgba(24, 24, 27, 0.45);
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .gate-cd-hole {
+    position: relative;
+    width: 24%;
+    height: 24%;
+    border-radius: 50%;
+    background: #141418;
+    border: 3px solid #FAF8F2;
+    z-index: 2;
+  }
+
+  .gate-disc-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .gate-disc-footer strong {
+    font-size: 0.96rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+  }
+
+  .gate-disc-footer span {
+    font-size: 0.8rem;
+    color: #A1A1AA;
+  }
+
+  .gate-piano-section {
+    width: 100%;
+    background: #FAF8F2;
+    color: #18181B;
+    border: 2.5px solid #18181B;
+    border-radius: 26px;
+    padding: clamp(20px, 3vw, 32px);
+    box-shadow: 0 10px 0 #38BDF8;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .gate-piano-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .gate-piano-eyebrow {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #38BDF8;
+    border: 1.5px solid #18181B;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .gate-piano-title {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 6px;
+  }
+
+  .gate-piano-subtitle {
+    font-size: 0.88rem;
+    color: #52525B;
+    margin: 0;
+  }
+
+  .gate-piano-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gate-tone-group {
+    display: inline-flex;
+    background: #FFFFFF;
+    border: 2px solid #18181B;
+    border-radius: 999px;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .gate-tone-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #18181B;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .gate-tone-btn.is-active {
+    background: #18181B;
+    color: #FDE047;
+  }
+
+  .gate-pedal-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid #18181B;
+    background: #FFFFFF;
+    color: #18181B;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .gate-pedal-btn.is-active {
+    background: #4ADE80;
+    color: #18181B;
+  }
+
+  .gate-pitch-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #FFFFFF;
+    border: 2px solid #18181B;
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+
+  .gate-pitch-step {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #18181B;
+    background: #FAF8F2;
+    color: #18181B;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gate-pitch-step:hover {
+    background: #FDE047;
+  }
+
+  .gate-song-select {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid #18181B;
+    background: #FFFFFF;
+    color: #18181B;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .gate-transpose-select {
+    border: none !important;
+    padding: 5px 8px !important;
+    background: transparent !important;
+  }
+
+  .gate-piano-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: #141418;
+    color: #FAF8F2;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .gate-now-playing {
+    color: #FDE047;
+    font-weight: 800;
+  }
+
+  .gate-kbd-hint {
+    color: #A1A1AA;
+  }
+
+  .gate-piano-board {
+    position: relative;
+    width: 100%;
+    height: 245px;
+    background: #141418;
+    border: 2.5px solid #18181B;
+    border-radius: 18px;
+    padding: 12px 10px 10px;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  .gate-white-keys {
+    display: grid;
+    grid-template-columns: repeat(21, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .piano-key.white {
+    position: relative;
+    height: 100%;
+    min-width: 0;
+    border-radius: 0 0 10px 10px;
+    border: 1.5px solid #18181B;
+    background: #FFFFFF;
+    color: #18181B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 10px;
+    gap: 4px;
+    font-family: inherit;
+    box-shadow: 0 4px 0 #D4D4D8;
+    transition: transform 0.06s ease, background-color 0.1s ease, box-shadow 0.06s ease;
+  }
+
+  .piano-key.white:hover {
+    background: #FEFCE8;
+  }
+
+  .piano-key.white.is-pressed {
+    transform: translate3d(0, 4px, 0);
+    background: #FDE047;
+    box-shadow: 0 1px 0 #18181B;
+  }
+
+  .key-kbd {
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: #F4F4F5;
+    border: 1px solid #D4D4D8;
+  }
+
+  .key-label {
+    font-size: 0.58rem;
+    font-weight: 800;
+    color: #71717A;
+  }
+
+  .gate-black-keys {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    right: 10px;
+    height: 58%;
+    pointer-events: none;
+  }
+
+  .piano-key.black {
+    position: absolute;
+    top: 0;
+    left: calc((var(--slot) * (100% / 21)) - 1.55%);
+    width: 3.1%;
+    height: 100%;
+    pointer-events: auto;
+    border-radius: 0 0 8px 8px;
+    border: 1.5px solid #000000;
+    background: #18181B;
+    color: #FAF8F2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    font-family: inherit;
+    box-shadow: 0 4px 0 #000000;
+    transition: transform 0.06s ease, background-color 0.1s ease, box-shadow 0.06s ease;
+  }
+
+  .piano-key.black .key-kbd {
+    background: #27272A;
+    border-color: #3F3F46;
+    color: #FAF8F2;
+    font-size: 0.62rem;
+    padding: 1px 4px;
+  }
+
+  .piano-key.black:hover {
+    background: #27272A;
+  }
+
+  .piano-key.black.is-pressed {
+    transform: translate3d(0, 4px, 0);
+    background: #F472B6;
+    color: #18181B;
+    box-shadow: 0 1px 0 #000000;
+  }
+
+  .gate-drumpad-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .drum-pad {
+    border: 2.5px solid #18181B;
+    border-radius: 18px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    color: #18181B;
+    font-family: inherit;
+    text-align: left;
+    box-shadow: 0 5px 0 #18181B;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 0.06s ease, box-shadow 0.06s ease;
+  }
+
+  .drum-pad.pad-yellow {
+    background: #FDE047;
+  }
+
+  .drum-pad.pad-pink {
+    background: #F9A8D4;
+  }
+
+  .drum-pad.pad-blue {
+    background: #7DD3FC;
+  }
+
+  .drum-pad.pad-green {
+    background: #86EFAC;
+  }
+
+  .drum-pad.is-hit {
+    transform: translate3d(0, 4px, 0);
+    box-shadow: 0 1px 0 #18181B;
+    filter: brightness(1.06);
+  }
+
+  .drum-pad-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 900;
+    opacity: 0.75;
+  }
+
+  .drum-pad strong {
+    font-size: 0.96rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .drum-pad span:last-child {
+    font-size: 0.76rem;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  .gate-mobile-only {
+    display: none;
+  }
+
+  @media (max-width: 1240px) {
+    .holo-sticker-float {
+      opacity: 0.9;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .gate-bento {
+      grid-template-columns: 1fr;
+    }
+
+    .gate-holo-layer {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .gate-desktop-only {
+      display: none !important;
+    }
+
+    .gate-mobile-only {
+      display: grid;
+    }
+
+    .gate-piano-subtitle.gate-mobile-only {
+      display: block;
+    }
+  }
+</style>

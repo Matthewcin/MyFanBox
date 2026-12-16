@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroStickers from '../components/HeroStickers.astro';
 import TornDivider from '../components/TornDivider.astro';
 import MiniCdCatalog from '../components/MiniCdCatalog.astro';
+import PastCollectionsVault from '../components/PastCollectionsVault.astro';
 import OrderTrackerSection from '../components/OrderTrackerSection.astro';
 ---
 
@@ -13,5 +14,7 @@ import OrderTrackerSection from '../components/OrderTrackerSection.astro';
     <MiniCdCatalog />
     <TornDivider topColor="var(--bg-dark)" bottomColor="var(--bg-paper)" />
     <OrderTrackerSection apiBaseUrl="https://orders-myfanbox.onrender.com" />
+    <TornDivider topColor="var(--bg-paper)" bottomColor="#0b0b0e" />
+    <PastCollectionsVault />
   </main>
 </BaseLayout>

@@ -1,0 +1,784 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COLLECTIONS, getProductsByCollection } from '../../data/catalog';
+
+const enrichedCollections = COLLECTIONS.map((col) => {
+  const items = getProductsByCollection(col.slug);
+  return {
+    ...col,
+    piecesCount: items.length,
+    searchBlob: `${col.title} ${col.artist} ${col.year} ${col.eraTag} ${col.description}`.toLowerCase()
+  };
+});
+
+const artistsList = Array.from(
+  new Map(COLLECTIONS.map((c) => [c.artistSlug, { slug: c.artistSlug, name: c.artist }])).values()
+);
+---
+
+<BaseLayout
+  title="Archivo Completo de Colecciones | MYFANBOX"
+  description="Explorá todas las colecciones anteriores, giras y ediciones limitadas de MYFANBOX."
+>
+  <main class="archive-page">
+    <nav class="archive-topbar">
+      <a href="/#colecciones-anteriores" class="archive-back-btn interactive">← Volver al Inicio</a>
+      <span class="archive-counter-badge" id="archive-results-count">
+        Mostrando {enrichedCollections.length} colecciones
+      </span>
+    </nav>
+
+    <header class="archive-hero">
+      <span class="archive-eyebrow">BACKSTAGE VAULT • CATÁLOGO HISTÓRICO</span>
+      <h1 class="archive-title">TODAS LAS COLECCIONES</h1>
+      <p class="archive-subtitle">
+        Filtrá por artista, año o nombre de gira. Cada tarjeta abre el catálogo exclusivo de esa colección.
+      </p>
+
+      <div class="archive-controls">
+        <div class="archive-search-box">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="archive-search-input"
+            class="interactive"
+            placeholder="Buscar gira, álbum, artista o año..."
+            aria-label="Buscar en el archivo de colecciones"
+          />
+        </div>
+
+        <select id="archive-sort-select" class="archive-sort-select interactive" aria-label="Ordenar colecciones">
+          <option value="default">Orden: Destacadas</option>
+          <option value="newest">Año: Más recientes primero</option>
+          <option value="oldest">Año: Más antiguas primero</option>
+          <option value="az">Nombre: A → Z</option>
+        </select>
+      </div>
+
+      <div class="archive-artist-pills" id="archive-artist-pills">
+        <button type="button" class="artist-chip is-active interactive" data-artist-filter="all">
+          Todos los artistas ({artistsList.length})
+        </button>
+        {artistsList.map((artist) => (
+          <button type="button" class="artist-chip interactive" data-artist-filter={artist.slug}>
+            {artist.name}
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <section class="archive-grid" id="archive-grid">
+      {enrichedCollections.map((col, idx) => (
+        <article
+          class="vault-card"
+          data-vault-card
+          data-index={idx}
+          data-artist={col.artistSlug}
+          data-year={col.year}
+          data-title={col.title}
+          data-search={col.searchBlob}
+          style={`--card-accent: ${col.accentColor}; --card-disc: ${col.discGradient};`}
+        >
+          <a href={`/colecciones/${col.slug}`} class="vault-card-disc-box interactive">
+            <span class="vault-card-year">{col.year}</span>
+            <div class="vault-card-cd">
+              <div class="vault-card-hole"></div>
+            </div>
+            <span class="vault-card-era">{col.eraTag}</span>
+          </a>
+
+          <div class="vault-card-body">
+            <div class="vault-card-meta">
+              <a href={`/artista/${col.artistSlug}`} class="vault-card-artist interactive">
+                {col.artist}
+              </a>
+              <span class="vault-card-pieces">
+                {col.piecesCount} {col.piecesCount === 1 ? 'pieza' : 'piezas'}
+              </span>
+            </div>
+
+            <h2 class="vault-card-title">
+              <a href={`/colecciones/${col.slug}`} class="interactive">{col.title}</a>
+            </h2>
+
+            <p class="vault-card-desc">{col.description}</p>
+
+            <div class="vault-card-actions">
+              <a href={`/colecciones/${col.slug}`} class="vault-card-cta interactive">
+                <span>Entrar a colección</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href={`/artista/${col.artistSlug}`} class="vault-card-more interactive">
+                Más del artista
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <div class="archive-bottom-dock" id="archive-bottom-dock">
+      <div class="archive-empty-state" id="archive-empty-state" hidden>
+        <span class="archive-empty-disc" aria-hidden="true">💿</span>
+        <h2>No hay colecciones con ese filtro</h2>
+        <p>Probá con otro artista, año o limpiá la búsqueda.</p>
+        <button type="button" class="archive-load-more-btn interactive" id="archive-reset-btn">
+          Mostrar todas las colecciones
+        </button>
+      </div>
+
+      <div class="archive-load-more-wrap" id="archive-load-more-wrap">
+        <button type="button" class="archive-load-more-btn interactive" id="archive-load-more-btn">
+          Cargar más colecciones ↓
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initArchiveDirectory() {
+      const grid = document.getElementById('archive-grid');
+      const searchInput = document.getElementById('archive-search-input') as HTMLInputElement | null;
+      const sortSelect = document.getElementById('archive-sort-select') as HTMLSelectElement | null;
+      const pillsWrap = document.getElementById('archive-artist-pills');
+      const countBadge = document.getElementById('archive-results-count');
+      const loadMoreWrap = document.getElementById('archive-load-more-wrap');
+      const loadMoreBtn = document.getElementById('archive-load-more-btn');
+      const emptyState = document.getElementById('archive-empty-state');
+      const resetBtn = document.getElementById('archive-reset-btn');
+
+      if (!grid) return;
+
+      const PAGE_SIZE = 12;
+      const ANIM_DURATION = 650;
+      const SMOOTH_EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      let visibleLimit = PAGE_SIZE;
+      let activeArtist = 'all';
+      let searchDebounce = 0;
+
+      const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-vault-card]'));
+
+      function cancelAnimations(el: HTMLElement) {
+        el.getAnimations().forEach((anim) => anim.cancel());
+      }
+
+      function resetCardInlineLayout(card: HTMLElement) {
+        card.style.position = '';
+        card.style.top = '';
+        card.style.left = '';
+        card.style.width = '';
+        card.style.minHeight = '';
+        card.style.margin = '';
+        card.style.zIndex = '';
+        card.style.pointerEvents = '';
+      }
+
+      function applyArchiveView(animate = true) {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        const sortMode = sortSelect?.value || 'default';
+
+        cancelAnimations(grid!);
+        const startHeight = grid!.getBoundingClientRect().height;
+        grid!.style.height = '';
+
+        const firstRects = new Map<HTMLElement, DOMRect>();
+        const wasVisible = new Set<HTMLElement>();
+
+        if (animate) {
+          cards.forEach((card) => {
+            if (!card.hidden && card.style.display !== 'none' && card.style.position !== 'absolute') {
+              wasVisible.add(card);
+              firstRects.set(card, card.getBoundingClientRect());
+            }
+          });
+        }
+
+        const sorted = [...cards].sort((a, b) => {
+          if (sortMode === 'newest') {
+            return Number(b.dataset.year || 0) - Number(a.dataset.year || 0);
+          }
+          if (sortMode === 'oldest') {
+            return Number(a.dataset.year || 0) - Number(b.dataset.year || 0);
+          }
+          if (sortMode === 'az') {
+            return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+          }
+          return Number(a.dataset.index || 0) - Number(b.dataset.index || 0);
+        });
+
+        sorted.forEach((card) => grid!.appendChild(card));
+
+        const matched = sorted.filter((card) => {
+          const matchesArtist = activeArtist === 'all' || card.dataset.artist === activeArtist;
+          const matchesQuery = !query || (card.dataset.search || '').includes(query);
+          return matchesArtist && matchesQuery;
+        });
+
+        const nextVisible = new Set(matched.slice(0, visibleLimit));
+
+        sorted.forEach((card) => {
+          cancelAnimations(card);
+          resetCardInlineLayout(card);
+
+          if (nextVisible.has(card)) {
+            card.hidden = false;
+            card.style.display = 'flex';
+          } else {
+            card.hidden = true;
+            card.style.display = 'none';
+          }
+        });
+
+        const endHeight = grid!.getBoundingClientRect().height;
+
+        if (animate) {
+          if (Math.abs(startHeight - endHeight) > 1) {
+            const heightAnim = grid!.animate(
+              [
+                { height: `${startHeight}px` },
+                { height: `${endHeight}px` }
+              ],
+              {
+                duration: ANIM_DURATION,
+                easing: SMOOTH_EASE
+              }
+            );
+            heightAnim.onfinish = () => {
+              grid!.style.height = '';
+            };
+          }
+
+          const updatedGridRect = grid!.getBoundingClientRect();
+          let enterOrder = 0;
+
+          sorted.forEach((card) => {
+            const isNowShown = nextVisible.has(card);
+            const wasShownBefore = wasVisible.has(card);
+
+            if (isNowShown && wasShownBefore) {
+              const first = firstRects.get(card);
+              if (!first) return;
+              const last = card.getBoundingClientRect();
+              const dx = first.left - last.left;
+              const dy = first.top - last.top;
+
+              if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+                card.animate(
+                  [
+                    { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+                    { transform: 'translate3d(0, 0, 0)' }
+                  ],
+                  {
+                    duration: ANIM_DURATION,
+                    easing: SMOOTH_EASE
+                  }
+                );
+              }
+            } else if (isNowShown && !wasShownBefore) {
+              const delay = Math.min(enterOrder * 55, 380);
+              enterOrder++;
+              card.animate(
+                [
+                  {
+                    opacity: 0,
+                    transform: 'translate3d(0, 22px, 0) scale(0.94)'
+                  },
+                  {
+                    opacity: 1,
+                    transform: 'translate3d(0, 0, 0) scale(1)'
+                  }
+                ],
+                {
+                  duration: ANIM_DURATION,
+                  delay,
+                  easing: SMOOTH_EASE,
+                  fill: 'backwards'
+                }
+              );
+            } else if (!isNowShown && wasShownBefore) {
+              const first = firstRects.get(card);
+              if (!first) return;
+
+              card.hidden = false;
+              card.style.display = 'flex';
+              card.style.position = 'absolute';
+              card.style.top = `${first.top - updatedGridRect.top}px`;
+              card.style.left = `${first.left - updatedGridRect.left}px`;
+              card.style.width = `${first.width}px`;
+              card.style.minHeight = `${first.height}px`;
+              card.style.margin = '0';
+              card.style.zIndex = '0';
+              card.style.pointerEvents = 'none';
+
+              const exitAnim = card.animate(
+                [
+                  {
+                    opacity: 1,
+                    transform: 'translate3d(0, 0, 0) scale(1)'
+                  },
+                  {
+                    opacity: 0,
+                    transform: 'translate3d(0, 10px, 0) scale(0.92)'
+                  }
+                ],
+                {
+                  duration: Math.round(ANIM_DURATION * 0.78),
+                  easing: SMOOTH_EASE,
+                  fill: 'forwards'
+                }
+              );
+
+              exitAnim.onfinish = () => {
+                if (!nextVisible.has(card)) {
+                  card.hidden = true;
+                  card.style.display = 'none';
+                  resetCardInlineLayout(card);
+                }
+              };
+            }
+          });
+        }
+
+        if (countBadge) {
+          countBadge.textContent = `Mostrando ${Math.min(visibleLimit, matched.length)} de ${matched.length} colecciones`;
+        }
+
+        if (emptyState) {
+          emptyState.hidden = matched.length > 0;
+        }
+
+        if (loadMoreWrap) {
+          loadMoreWrap.style.display = matched.length > visibleLimit ? 'flex' : 'none';
+        }
+      }
+
+      searchInput?.addEventListener('input', () => {
+        if (searchDebounce) clearTimeout(searchDebounce);
+        searchDebounce = window.setTimeout(() => {
+          visibleLimit = PAGE_SIZE;
+          applyArchiveView(true);
+        }, 110);
+      });
+
+      sortSelect?.addEventListener('change', () => {
+        applyArchiveView(true);
+      });
+
+      pillsWrap?.querySelectorAll<HTMLElement>('[data-artist-filter]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const nextArtist = pill.dataset.artistFilter || 'all';
+          if (nextArtist === activeArtist) return;
+          activeArtist = nextArtist;
+          visibleLimit = PAGE_SIZE;
+          pillsWrap.querySelectorAll('[data-artist-filter]').forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          applyArchiveView(true);
+        });
+      });
+
+      loadMoreBtn?.addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        applyArchiveView(true);
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        activeArtist = 'all';
+        visibleLimit = PAGE_SIZE;
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.value = 'default';
+        pillsWrap?.querySelectorAll<HTMLElement>('[data-artist-filter]').forEach((p) => {
+          p.classList.toggle('is-active', p.dataset.artistFilter === 'all');
+        });
+        applyArchiveView(true);
+      });
+
+      applyArchiveView(false);
+    }
+
+    document.addEventListener('astro:page-load', initArchiveDirectory);
+  </script>
+
+  <style>
+    .archive-page {
+      min-height: 100vh;
+      padding: clamp(28px, 4vw, 48px) 6vw 88px;
+      background-color: var(--bg-paper, #FAF8F2);
+      background-image:
+        linear-gradient(to right, var(--grid-line, rgba(24, 24, 27, 0.055)) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line, rgba(24, 24, 27, 0.055)) 1px, transparent 1px);
+      background-size: clamp(34px, 3.2vw, 52px) clamp(34px, 3.2vw, 52px);
+    }
+
+    .archive-topbar,
+    .archive-hero,
+    .archive-grid,
+    .archive-bottom-dock {
+      max-width: 1160px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .archive-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .archive-back-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid #18181B;
+      background: #FFFFFF;
+      color: #18181B;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #18181B;
+    }
+
+    .archive-counter-badge {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #18181B;
+      color: #FDE047;
+    }
+
+    .archive-hero {
+      background: #FFFFFF;
+      border: 2.5px solid #18181B;
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 38px);
+      box-shadow: 0 8px 0 #18181B;
+      margin-bottom: 32px;
+    }
+
+    .archive-eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FDE047;
+      border: 1.5px solid #18181B;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .archive-title {
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 0 0 10px;
+    }
+
+    .archive-subtitle {
+      font-size: 0.96rem;
+      color: #52525B;
+      margin: 0 0 20px;
+    }
+
+    .archive-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .archive-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .archive-search-box span {
+      position: absolute;
+      left: 14px;
+      font-weight: 900;
+      color: #52525B;
+    }
+
+    .archive-search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 36px;
+      border: 2px solid #18181B;
+      border-radius: 14px;
+      background: #FAF8F2;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #18181B;
+    }
+
+    .archive-sort-select {
+      padding: 11px 16px;
+      border: 2px solid #18181B;
+      border-radius: 14px;
+      background: #FAF8F2;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #18181B;
+    }
+
+    .archive-artist-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .artist-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #18181B;
+      background: #FAF8F2;
+      color: #18181B;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    .artist-chip:hover {
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .artist-chip.is-active {
+      background: #18181B;
+      color: #FDE047;
+    }
+
+    .archive-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+      align-content: start;
+      overflow: visible;
+    }
+
+    .vault-card {
+      position: relative;
+      z-index: 1;
+      background: #FFFFFF;
+      border: 2px solid #18181B;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 0 #18181B;
+      display: flex;
+      flex-direction: column;
+      will-change: transform, opacity;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vault-card:hover {
+      transform: translate3d(0, -3px, 0);
+    }
+
+    .vault-card-disc-box {
+      position: relative;
+      background: #141417;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      border-bottom: 2px solid #18181B;
+    }
+
+    .vault-card-year {
+      align-self: flex-end;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card-accent);
+      color: #18181B;
+      border: 1.5px solid #18181B;
+    }
+
+    .vault-card-cd {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2px solid #18181B;
+      background: var(--card-disc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vault-card:hover .vault-card-cd {
+      transform: rotate(90deg) scale(1.05);
+    }
+
+    .vault-card-hole {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #141417;
+      border: 2px solid #FFFFFF;
+    }
+
+    .vault-card-era {
+      font-size: 0.64rem;
+      font-weight: 900;
+      background: #FAF8F2;
+      color: #18181B;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .vault-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .vault-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vault-card-artist {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #18181B;
+      text-decoration: underline;
+    }
+
+    .vault-card-pieces {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #71717A;
+    }
+
+    .vault-card-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .vault-card-title a {
+      color: #18181B;
+      text-decoration: none;
+    }
+
+    .vault-card-desc {
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: #52525B;
+      margin: 0;
+    }
+
+    .vault-card-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1.5px solid #E4E4E7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vault-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid #18181B;
+      background: var(--card-accent);
+      color: #18181B;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 900;
+      box-shadow: 0 2px 0 #18181B;
+      transition: transform 0.2s ease;
+    }
+
+    .vault-card-cta:hover {
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .vault-card-more {
+      white-space: nowrap;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #52525B;
+      text-decoration: underline;
+    }
+
+    .archive-bottom-dock {
+      position: relative;
+      z-index: 2;
+    }
+
+    .archive-empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: #FFFFFF;
+      border: 2px dashed #18181B;
+      border-radius: 22px;
+      margin-top: 8px;
+    }
+
+    .archive-empty-disc {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .archive-empty-state h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 0 0 6px;
+    }
+
+    .archive-empty-state p {
+      font-size: 0.88rem;
+      color: #52525B;
+      margin: 0 0 18px;
+    }
+
+    .archive-load-more-wrap {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .archive-load-more-btn {
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 2px solid #18181B;
+      background: #FDE047;
+      color: #18181B;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #18181B;
+    }
+
+    @media (max-width: 640px) {
+      .archive-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>

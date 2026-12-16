@@ -1,0 +1,343 @@
+---
+interface Props {
+  whatsappPhone?: string;
+}
+
+const { whatsappPhone = '573000000000' } = Astro.props;
+const waUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent('Hola MYFANBOX! Necesito ayuda con un pedido mientras la web está en mantenimiento')}`;
+---
+
+<main class="maint-screen">
+  <div class="maint-tape" aria-hidden="true">
+    <div class="maint-tape-track">
+      <span>SOUNDCHECK EN CURSO • ACTUALIZANDO CATÁLOGO MYFANBOX • VOLVEMOS EN BREVE • </span>
+      <span>SOUNDCHECK EN CURSO • ACTUALIZANDO CATÁLOGO MYFANBOX • VOLVEMOS EN BREVE • </span>
+      <span>SOUNDCHECK EN CURSO • ACTUALIZANDO CATÁLOGO MYFANBOX • VOLVEMOS EN BREVE • </span>
+      <span>SOUNDCHECK EN CURSO • ACTUALIZANDO CATÁLOGO MYFANBOX • VOLVEMOS EN BREVE • </span>
+    </div>
+  </div>
+
+  <div class="maint-container">
+    <div class="maint-card">
+      <div class="maint-top-row">
+        <span class="maint-code-badge">HTTP 503 • SOUNDCHECK</span>
+        <span class="maint-brand">MYFANBOX.CO</span>
+      </div>
+
+      <div class="maint-visual-strip">
+        <div class="maint-mini-cd" aria-hidden="true">
+          <div class="maint-mini-hole"></div>
+        </div>
+        <div class="maint-headline-block">
+          <h1 class="maint-title">ESTAMOS EN<br />MANTENIMIENTO</h1>
+          <p class="maint-subtitle">
+            Estamos cargando nuevas piezas al inventario y mejorando la velocidad de la tienda. En unos minutos volvemos al aire.
+          </p>
+        </div>
+      </div>
+
+      <div class="maint-info-grid">
+        <div class="maint-info-box">
+          <span class="maint-box-label">¿YA HICISTE UN PEDIDO?</span>
+          <p>Tu compra está 100% segura. Si tenés tu número de guía o querés consultar el estado de tu envío, escribinos directo.</p>
+        </div>
+
+        <div class="maint-info-box is-accent">
+          <span class="maint-box-label">¿QUÉ ESTAMOS ACTUALIZANDO?</span>
+          <p>Nuevas tallas, stock de Llaveros Mini CD NFC/QR y sincronización del Backstage Vault.</p>
+        </div>
+      </div>
+
+      <div class="maint-actions">
+        <button type="button" class="maint-reload-btn interactive" id="maint-reload-btn">
+          <span>Reintentar conexión</span>
+          <span aria-hidden="true">↻</span>
+        </button>
+
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="maint-wa-btn interactive"
+        >
+          <span>Soporte por WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="https://instagram.com/myfanbox.co"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="maint-ig-link interactive"
+        >
+          @myfanbox.co
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  function initMaintenancePage() {
+    const reloadBtn = document.getElementById('maint-reload-btn');
+    if (!reloadBtn) return;
+
+    reloadBtn.addEventListener('click', () => {
+      window.location.href = '/';
+    });
+  }
+
+  document.addEventListener('astro:page-load', initMaintenancePage);
+</script>
+
+<style>
+  *{
+    -webkit-user-drag: none;
+    user-drag: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .maint-screen {
+    min-height: 100vh;
+    background-color: #0B0B0E;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .maint-tape {
+    background: repeating-linear-gradient(
+      -45deg,
+      #FDE047,
+      #FDE047 16px,
+      #18181B 16px,
+      #18181B 32px
+    );
+    border-bottom: 2.5px solid #18181B;
+    padding: 8px 0;
+    overflow: hidden;
+  }
+
+  .maint-tape-track {
+    display: inline-flex;
+    white-space: nowrap;
+    background: #18181B;
+    color: #FDE047;
+    padding: 4px 0;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    animation: maintScroll 24s linear infinite;
+  }
+
+  @keyframes maintScroll {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .maint-container {
+    flex: 1;
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 56px) 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .maint-card {
+    width: 100%;
+    background: #FAF8F2;
+    color: #18181B;
+    border: 2.5px solid #18181B;
+    border-radius: 26px;
+    padding: clamp(24px, 4.5vw, 42px);
+    box-shadow: 0 10px 0 #38BDF8;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .maint-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .maint-code-badge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #18181B;
+    color: #38BDF8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.74rem;
+    font-weight: 900;
+  }
+
+  .maint-brand {
+    font-size: 0.92rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .maint-visual-strip {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .maint-mini-cd {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2.5px solid #18181B;
+    background: conic-gradient(from 20deg, #38BDF8, #FDE047, #F472B6, #38BDF8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: maintSpin 9s linear infinite;
+  }
+
+  @keyframes maintSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .maint-mini-hole {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #18181B;
+    border: 2px solid #FFFFFF;
+  }
+
+  .maint-title {
+    font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    margin: 0 0 10px;
+  }
+
+  .maint-subtitle {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #3F3F46;
+    margin: 0;
+  }
+
+  .maint-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .maint-info-box {
+    background: #FFFFFF;
+    border: 2px solid #18181B;
+    border-radius: 18px;
+    padding: 16px 18px;
+  }
+
+  .maint-info-box.is-accent {
+    background: #FEF9C3;
+  }
+
+  .maint-box-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .maint-info-box p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: #27272A;
+  }
+
+  .maint-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  .maint-reload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 2px solid #18181B;
+    background: #FDE047;
+    color: #18181B;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #18181B;
+    transition: transform 0.2s ease;
+  }
+
+  .maint-reload-btn:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .maint-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 2px solid #18181B;
+    background: #4ADE80;
+    color: #18181B;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #18181B;
+    transition: transform 0.2s ease;
+  }
+
+  .maint-wa-btn:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .maint-ig-link {
+    margin-left: auto;
+    font-size: 0.86rem;
+    font-weight: 900;
+    color: #18181B;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 680px) {
+    .maint-visual-strip {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .maint-info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .maint-ig-link {
+      margin-left: 0;
+    }
+  }
+</style>
