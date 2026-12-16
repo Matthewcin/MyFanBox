@@ -97,9 +97,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <nav class="error-nav" id="error-nav">
       <a href="/" class="brand-logo interactive">MYFANBOX</a>
       <div class="nav-right-group">
-        <button type="button" class="sound-toggle-btn interactive" id="sound-toggle-btn" aria-pressed="true">
+        <button type="button" class="sound-toggle-btn interactive" id="sound-toggle-btn" aria-pressed="false">
           <span class="sound-dot" id="sound-dot"></span>
-          <span id="sound-label">AUDIO ON</span>
+          <span id="sound-label">ACTIVAR AUDIO</span>
         </button>
         <a href="/#catalogo" class="nav-cta interactive">VER DROPS</a>
       </div>
@@ -217,7 +217,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       let gainNode: GainNode | null = null;
       let sourceNode: AudioBufferSourceNode | null = null;
       let decodedBuffer: AudioBuffer | null = null;
-      let isFetchingBuffer = false;
+      let rawAudioPromise: Promise<ArrayBuffer> | null = null;
+      let isDecoding = false;
       let isSourceStarted = false;
       let isMuted = false;
 
@@ -227,12 +228,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (errorTitleBottom) errorTitleBottom.innerHTML = html;
       }
 
+      function isAudioActivelyAudible() {
+        return Boolean(audioCtx && audioCtx.state === 'running' && isSourceStarted && !isMuted);
+      }
+
       function updateSoundButtonUI() {
         if (!soundBtn || !soundDot || !soundLabel) return;
-        const isPlaying = Boolean(audioCtx && audioCtx.state === 'running' && isSourceStarted && !isMuted);
-        soundBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
-        soundDot.classList.toggle('is-active', isPlaying);
-        soundLabel.textContent = isMuted ? 'AUDIO OFF' : isPlaying ? 'AUDIO ON' : 'ACTIVAR AUDIO';
+        const active = isAudioActivelyAudible();
+        soundBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        soundDot.classList.toggle('is-active', active);
+        if (isMuted) {
+          soundLabel.textContent = 'AUDIO OFF';
+        } else if (active) {
+          soundLabel.textContent = 'AUDIO ON';
+        } else {
+          soundLabel.textContent = 'ACTIVAR AUDIO';
+        }
+      }
+
+      function prefetchAudioBytes() {
+        if (!rawAudioPromise) {
+          rawAudioPromise = fetch(customAudioSrc).then((res) => {
+            if (!res.ok) throw new Error('Audio fetch failed');
+            return res.arrayBuffer();
+          });
+        }
+        return rawAudioPromise;
       }
 
       function ensureAudioContext() {
@@ -243,6 +264,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           if (!AudioContextCtor) return null;
 
           audioCtx = new AudioContextCtor();
+          audioCtx.addEventListener('statechange', updateSoundButtonUI);
           gainNode = audioCtx.createGain();
           gainNode.gain.value = isMuted ? 0 : 0.65;
           gainNode.connect(audioCtx.destination);
@@ -266,7 +288,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         updateSoundButtonUI();
       }
 
-      async function loadAndPlayAudio() {
+      async function unlockAndPlayAudio() {
         if (isMuted || !document.body.contains(stage)) return;
         const ctx = ensureAudioContext();
         if (!ctx) return;
@@ -274,9 +296,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (ctx.state === 'suspended') {
           try {
             await ctx.resume();
-          } catch {
-            updateSoundButtonUI();
-          }
+          } catch {}
         }
 
         if (decodedBuffer) {
@@ -285,55 +305,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           return;
         }
 
-        if (isFetchingBuffer) return;
-        isFetchingBuffer = true;
+        if (isDecoding) return;
+        isDecoding = true;
 
         try {
-          const response = await fetch(customAudioSrc);
-          const arrayBuffer = await response.arrayBuffer();
+          const rawBytes = await prefetchAudioBytes();
           if (!document.body.contains(stage) || !audioCtx) return;
-          decodedBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+          decodedBuffer = await audioCtx.decodeAudioData(rawBytes.slice(0));
           startGaplessLoop();
           updateSoundButtonUI();
         } catch {
           updateSoundButtonUI();
         } finally {
-          isFetchingBuffer = false;
+          isDecoding = false;
         }
       }
 
-      loadAndPlayAudio();
+      prefetchAudioBytes().catch(() => {});
+      unlockAndPlayAudio();
 
-      const unlockAudioOnFirstGesture = () => {
+      const unlockOnAnyInteraction = (e: Event) => {
+        if (soundBtn && e.target instanceof Node && soundBtn.contains(e.target)) return;
         if (!isMuted) {
-          loadAndPlayAudio();
+          unlockAndPlayAudio();
         }
-        if (audioCtx && audioCtx.state === 'running' && isSourceStarted) {
-          window.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
-          window.removeEventListener('keydown', unlockAudioOnFirstGesture);
+        if (isAudioActivelyAudible()) {
+          window.removeEventListener('pointerdown', unlockOnAnyInteraction, true);
+          window.removeEventListener('touchstart', unlockOnAnyInteraction, true);
+          window.removeEventListener('keydown', unlockOnAnyInteraction, true);
         }
       };
 
-      window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { passive: true });
-      window.addEventListener('keydown', unlockAudioOnFirstGesture, { passive: true });
+      window.addEventListener('pointerdown', unlockOnAnyInteraction, { capture: true, passive: true });
+      window.addEventListener('touchstart', unlockOnAnyInteraction, { capture: true, passive: true });
+      window.addEventListener('keydown', unlockOnAnyInteraction, { capture: true, passive: true });
 
-      soundBtn?.addEventListener('click', (e) => {
+      soundBtn?.addEventListener('click', async (e) => {
         e.stopPropagation();
-        isMuted = !isMuted;
 
-        if (isMuted) {
+        if (!isAudioActivelyAudible()) {
+          isMuted = false;
+          await unlockAndPlayAudio();
           if (gainNode && audioCtx) {
-            gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+            gainNode.gain.setTargetAtTime(0.65, audioCtx.currentTime, 0.04);
           }
           updateSoundButtonUI();
-        } else {
-          loadAndPlayAudio().then(() => {
-            if (gainNode && audioCtx) {
-              gainNode.gain.setTargetAtTime(0.65, audioCtx.currentTime, 0.06);
-            }
-            updateSoundButtonUI();
-          });
+          return;
         }
+
+        isMuted = true;
+        if (gainNode && audioCtx) {
+          gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+        }
+        updateSoundButtonUI();
       });
 
       function syncDiscTargetRate() {
@@ -385,7 +409,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         cdCase.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
-          if (!isMuted) loadAndPlayAudio();
+          if (!isMuted) unlockAndPlayAudio();
           isHoldingCd = true;
           cdCase.classList.add('is-braking');
           if (slowTapTimer) {
@@ -478,6 +502,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         el.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
+          if (!isMuted) unlockAndPlayAudio();
           if (item.corrupted) return;
           item.dragging = true;
           item.vx = 0;
@@ -545,6 +570,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       function tick(now: number) {
         if (!document.body.contains(stage)) {
+          window.removeEventListener('pointerdown', unlockOnAnyInteraction, true);
+          window.removeEventListener('touchstart', unlockOnAnyInteraction, true);
+          window.removeEventListener('keydown', unlockOnAnyInteraction, true);
           if (glitchTimeout) clearTimeout(glitchTimeout);
           if (sourceNode) {
             try {
