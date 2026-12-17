@@ -1,0 +1,777 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const holoTexture = '/images/HoloTexture.png';
+const marqueeItems = [
+  'MYFANBOX.CO',
+  'HECHO POR UNA FAN PARA LOS FANS',
+  'MINI CDs',
+  'HOODIES',
+  'STICKERS',
+  'NUEVA ERA FAN',
+];
+---
+
+<BaseLayout
+  title="Historia | MYFANBOX"
+  description="De las filas de conciertos a los llaveros Mini CD con NFC/QR. Conocé la historia de MYFANBOX, hecho por una fan para los fans."
+>
+  <main class="zine-page">
+    <!-- Navbar superior -->
+    <nav class="top-nav" aria-label="Navegación principal">
+      <div class="top-nav-inner">
+        <div class="brand-group">
+          <a href="/" class="brand-logo" aria-label="Inicio MYFANBOX">
+            <img src="/images/logo-mfb.png" alt="Logo MYFANBOX" />
+          </a>
+          <div class="brand-meta">
+            <span>STORE.MYFANBOX.CO</span>
+            <span>EDICIÓN HISTORIA</span>
+            <span>BOGOTÁ, COLOMBIA</span>
+          </div>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="/">INICIO</a></li>
+          <li><a href="/drops">DROPS</a></li>
+          <li><a href="/historia" aria-current="page">HISTORIA</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+
+        <a href="/drops" class="nav-cta">VER TIENDA ↗</a>
+      </div>
+    </nav>
+
+    <!-- Cinta diagonal tipo Backstage Pass -->
+    <div class="backstage-ribbon" aria-hidden="true">BACKSTAGE PASS</div>
+
+    <!-- Línea superior holográfica -->
+    <div class="holo-strip" aria-hidden="true"></div>
+
+    <!-- Cabecera estilo fanzine / periódico -->
+    <header class="zine-header">
+      <h1 class="zine-title" aria-label="Historia MY FAN BOX">
+        <span class="sparkle" aria-hidden="true">✦</span>
+        <span class="word">
+          <span class="cutout alt-1">H</span>
+          <span class="cutout">I</span>
+          <span class="cutout alt-2">S</span>
+          <span class="cutout">T</span>
+          <span class="cutout alt-1">O</span>
+          <span class="cutout">R</span>
+          <span class="cutout alt-2">I</span>
+          <span class="cutout">A</span>
+        </span>
+        <span class="word">
+          <span class="cutout alt-2">M</span>
+          <span class="cutout">Y</span>
+        </span>
+        <span class="word">
+          <span class="cutout">F</span>
+          <span class="cutout alt-1">A</span>
+          <span class="cutout">N</span>
+        </span>
+        <span class="word">
+          <span class="cutout alt-2">B</span>
+          <span class="cutout">O</span>
+          <span class="cutout alt-1">X</span>
+        </span>
+        <span class="sparkle" aria-hidden="true">✦</span>
+      </h1>
+
+      <p class="zine-subtitle">
+        DE LAS FILAS DE CONCIERTOS A LA REVOLUCIÓN MINI CD • POR YANI PLAZAS
+      </p>
+    </header>
+
+    <div class="holo-rule" aria-hidden="true"></div>
+
+    <!-- Grilla editorial de 3 columnas con mayor presencia y menos aire lateral -->
+    <section class="editorial-grid">
+      <!-- COLUMNA 1: 2013 + nota lateral + 2019 -->
+      <article class="col col-left">
+        <div class="top-row">
+          <figure class="polaroid tilt-left main-photo">
+            <span class="holo-tape" aria-hidden="true"></span>
+            <img
+              src="/images/historia-2013.png"
+              alt="Grupo de fans en 2013 sosteniendo CDs de Selena Gomez"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>2013 • DONDE TODO COMENZÓ</strong>
+              <span>Selena Gomez, Stars Dance: la música nos une.</span>
+            </figcaption>
+          </figure>
+
+          <p class="hand-note">
+            En 2013 entendí que la música conecta fans. Para 2019 pintaba mi propia ropa porque no
+            encontraba merch que me hablara.
+          </p>
+        </div>
+
+        <div class="bottom-row">
+          <figure class="polaroid tilt-right sub-photo">
+            <img
+              src="/images/historia-2019.png"
+              alt="Arte y ropa pintada a mano en 2019"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>2019 • ARTE A MANO</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- COLUMNA 2: 2022 + Manos Mini CD (SIN Polaroid) + 2024 -->
+      <article class="col col-center">
+        <div class="center-top">
+          <figure class="polaroid tilt-slight-left">
+            <span class="holo-tape" aria-hidden="true"></span>
+            <img
+              src="/images/historia-2022.png"
+              alt="Recuerdo del concierto de Dua Lipa en Bogotá 2022"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>2022 • DUA LIPA EN BOGOTÁ:</strong>
+              <span>Entendí lo poderoso de un fandom.</span>
+            </figcaption>
+          </figure>
+
+          <div class="center-side">
+            <p class="hand-note compact">
+              En 2022, un show accidentado me enseñó lo que es apoyarse como comunidad.
+            </p>
+            <!-- Imagen recortada de las manos con el Mini CD, SIN marco Polaroid -->
+            <img
+              class="minicd-cutout"
+              src="/images/historia-minicd.png"
+              alt="Manos sosteniendo llaveros Mini CD coleccionables con NFC y QR"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="callout-2024">
+          <span class="badge-lilac">2024 • ¡LA IDEA QUE CAMBIÓ TODO!</span>
+          <p>
+            Al querer coleccionar sin perder mis CDs, nacieron los <strong>Llaveros Mini CD</strong>
+            con tecnología <strong>NFC y código QR</strong>. Uniendo lo físico y lo digital para fans.
+          </p>
+        </div>
+      </article>
+
+      <!-- COLUMNA 3: Hoja de productos estilo fanzine -->
+      <aside class="col col-sidebar">
+        <div class="paper-sheet">
+          <span class="paperclip" aria-hidden="true"></span>
+
+          <div class="sheet-header">
+            <h2>LOS PRODUCTOS<br />DE MYFANBOX</h2>
+          </div>
+
+          <ul class="product-list">
+            <li>Mini CD Coleccionable (NFC o QR)</li>
+            <li>Llaveros Personalizados</li>
+            <li>Retablos Acrílicos</li>
+            <li>Camisetas y Hoodies de Gira</li>
+            <li>Stickers Holográficos Die-Cut</li>
+            <li>Photocards y Posters</li>
+          </ul>
+
+          <div class="sheet-footer">
+            <span class="ticket-badge">HECHO EN COLOMBIA<br />ENVÍOS NACIONALES</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Cinta inferior (marquee) continua sin pausarse en hover -->
+    <footer class="zine-marquee" aria-label="Etiquetas de MYFANBOX">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          {marqueeItems.map((item) => (
+            <span class="marquee-item">
+              {item}
+              <span class="marquee-dot" aria-hidden="true">•</span>
+            </span>
+          ))}
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          {marqueeItems.map((item) => (
+            <span class="marquee-item">
+              {item}
+              <span class="marquee-dot">•</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style define:vars={{ holoUrl: `url('${holoTexture}')` }}>
+  :root {
+    --mfb-dark: #1e1e1e;
+    --mfb-dark-soft: #262626;
+    --mfb-white: #ffffff;
+    --mfb-lilac: #b4a2cf;
+    --mfb-pink: #ecafd0;
+    --mfb-sky: #91d2e3;
+    --font-display: 'Fredoka', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  .zine-page {
+    position: relative;
+    background-color: var(--mfb-dark);
+    /* Textura de fanzine: grano, fibras y rayones sutiles sobre fondo carbón */
+    background-image:
+      linear-gradient(125deg, rgba(255, 255, 255, 0.025) 0%, transparent 45%, rgba(180, 162, 207, 0.03) 100%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.018) 0px,
+        rgba(255, 255, 255, 0.018) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 0),
+      radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 100% 100%, 100% 12px, 14px 14px, 27px 27px;
+    background-position: 0 0, 0 0, 0 0, 7px 11px;
+    color: var(--mfb-white);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  /* Navbar superior */
+  .top-nav {
+    position: relative;
+    z-index: 9;
+    background: rgba(24, 24, 27, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+  }
+
+  .top-nav-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0.75rem 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand-logo img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+
+  .brand-meta {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: #d4d4d8;
+    line-height: 1.35;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    color: var(--mfb-white);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    transition: color 0.15s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a[aria-current='page'] {
+    color: var(--mfb-lilac);
+  }
+
+  .nav-cta {
+    background: var(--mfb-pink);
+    color: var(--mfb-dark);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Cinta diagonal holográfica en esquina superior derecha */
+  .backstage-ribbon {
+    position: absolute;
+    top: 86px;
+    right: -46px;
+    transform: rotate(28deg);
+    padding: 0.45rem 3.5rem;
+    background-image: var(--holoUrl);
+    background-size: cover;
+    background-position: center;
+    color: var(--mfb-dark);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    z-index: 8;
+  }
+
+  .holo-strip {
+    height: 6px;
+    width: 100%;
+    background-image: var(--holoUrl);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .holo-rule {
+    height: 2px;
+    max-width: 1440px;
+    margin: 0 auto 2.25rem;
+    background: linear-gradient(90deg, transparent, var(--mfb-lilac), var(--mfb-sky), var(--mfb-pink), transparent);
+    opacity: 0.8;
+  }
+
+  /* Header y título SIN cortes por palabra */
+  .zine-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 2rem 2.25rem 1.5rem;
+    text-align: center;
+  }
+
+  .zine-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.2vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 1.2rem;
+    margin: 0 0 1.15rem;
+  }
+
+  .word {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.14em;
+    white-space: nowrap;
+  }
+
+  .cutout {
+    display: inline-block;
+    padding: 0.08em 0.24em;
+    background: var(--mfb-white);
+    color: var(--mfb-dark);
+    transform: rotate(-2deg);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .cutout.alt-1 {
+    background: var(--mfb-dark-soft);
+    color: var(--mfb-white);
+    border: 1.5px solid var(--mfb-white);
+    transform: rotate(2.5deg);
+  }
+
+  .cutout.alt-2 {
+    background: var(--mfb-lilac);
+    color: var(--mfb-dark);
+    transform: rotate(-2.8deg);
+  }
+
+  .sparkle {
+    color: var(--mfb-lilac);
+    font-size: 0.8em;
+  }
+
+  .zine-subtitle {
+    font-family: var(--font-mono);
+    font-size: clamp(0.8rem, 1.25vw, 0.98rem);
+    letter-spacing: 0.06em;
+    color: var(--mfb-sky);
+    margin: 0;
+  }
+
+  /* Grilla editorial principal con mayor amplitud */
+  .editorial-grid {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2.25rem 4rem;
+    display: grid;
+    grid-template-columns: 1.12fr 1.35fr 0.95fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .col-center {
+    border-inline: 1px solid rgba(255, 255, 255, 0.14);
+    padding-inline: 2rem;
+  }
+
+  /* Filas internas de columna 1 */
+  .top-row {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 1.15rem;
+    align-items: start;
+  }
+
+  .bottom-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .sub-photo {
+    width: 82%;
+  }
+
+  /* Filas internas de columna 2 */
+  .center-top {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1.25rem;
+    align-items: end;
+  }
+
+  .center-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    align-items: center;
+  }
+
+  /* Recorte grande y nítido de las manos del Mini CD (SIN Polaroid) */
+  .minicd-cutout {
+    width: 100%;
+    max-width: 290px;
+    height: auto;
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    filter: drop-shadow(0 0 1.5px var(--mfb-lilac)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+    transform: rotate(2deg);
+  }
+
+  /* Notas en texto con mejor legibilidad y tamaño */
+  .hand-note {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #ece9f2;
+    margin: 0.5rem 0 0;
+  }
+
+  .hand-note.compact {
+    text-align: center;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  /* Polaroids */
+  .polaroid {
+    position: relative;
+    background: var(--mfb-white);
+    color: var(--mfb-dark);
+    padding: 0.75rem 0.75rem 1.15rem;
+    margin: 0;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #dcdcdc;
+  }
+
+  .polaroid figcaption {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .polaroid figcaption strong {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    text-transform: uppercase;
+  }
+
+  .tilt-left { transform: rotate(-1.8deg); }
+  .tilt-right { transform: rotate(1.8deg); }
+  .tilt-slight-left { transform: rotate(-1.2deg); }
+
+  .holo-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 76px;
+    height: 20px;
+    background-image: var(--holoUrl);
+    background-size: cover;
+    opacity: 0.92;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  /* Callout 2024 */
+  .callout-2024 {
+    text-align: center;
+    padding-top: 0.5rem;
+  }
+
+  .badge-lilac {
+    display: inline-block;
+    background: var(--mfb-lilac);
+    color: var(--mfb-dark);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.4rem 1rem;
+    margin-bottom: 0.9rem;
+    transform: rotate(-1deg);
+  }
+
+  .callout-2024 p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #f4f2f8;
+  }
+
+  /* Hoja de productos */
+  .paper-sheet {
+    position: relative;
+    background: var(--mfb-white);
+    color: var(--mfb-dark);
+    box-shadow: 7px 9px 0 rgba(180, 162, 207, 0.48);
+    margin-top: 0.5rem;
+  }
+
+  .paperclip {
+    position: absolute;
+    top: -16px;
+    left: 24px;
+    width: 20px;
+    height: 38px;
+    border: 3px solid #d4d4d8;
+    border-radius: 12px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .sheet-header {
+    background: var(--mfb-lilac);
+    padding: 1.6rem 1.35rem 1.25rem;
+    text-align: center;
+    border-bottom: 2px solid var(--mfb-dark);
+  }
+
+  .sheet-header h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.22;
+    letter-spacing: 0.02em;
+  }
+
+  .product-list {
+    list-style: none;
+    margin: 0;
+    padding: 1.25rem 1.4rem;
+  }
+
+  .product-list li {
+    padding: 0.65rem 0;
+    border-bottom: 1px dashed rgba(30, 30, 30, 0.25);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .product-list li::before {
+    content: '♥ ';
+    color: #7e65a3;
+  }
+
+  .sheet-footer {
+    padding: 0 1.4rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ticket-badge {
+    display: inline-block;
+    text-align: center;
+    background: var(--mfb-pink);
+    color: var(--mfb-dark);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.45;
+    padding: 0.5rem 0.85rem;
+    border: 1.5px dashed var(--mfb-dark);
+    transform: rotate(-3deg);
+  }
+
+  /* Cinta inferior (marquee) continua sin pausa en hover */
+  .zine-marquee {
+    background: var(--mfb-sky);
+    color: var(--mfb-dark);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    user-select: none;
+    border-top: 2px solid var(--mfb-dark);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 24s linear infinite;
+  }
+
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding-inline: 0.9rem;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .marquee-dot {
+    font-size: 1rem;
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: center;
+    }
+    .marquee-group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+
+  /* Responsive: Tablet */
+  @media (max-width: 1120px) {
+    .top-nav-inner {
+      padding-inline: 1.25rem;
+    }
+    .editorial-grid {
+      grid-template-columns: 1fr 1fr;
+      padding-inline: 1.25rem;
+    }
+    .col-center {
+      border-right: none;
+      padding-right: 0;
+    }
+    .col-sidebar {
+      grid-column: span 2;
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+  }
+
+  /* Responsive: Mobile */
+  @media (max-width: 760px) {
+    .top-nav-inner {
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+    }
+    .brand-meta,
+    .backstage-ribbon {
+      display: none;
+    }
+    .nav-links {
+      gap: 1rem;
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .zine-header {
+      padding-inline: 1rem;
+    }
+    .editorial-grid {
+      grid-template-columns: 1fr;
+      padding-inline: 1rem;
+    }
+    .col-center {
+      border-inline: none;
+      border-block: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2rem 0;
+    }
+    .col-sidebar {
+      grid-column: span 1;
+    }
+    .top-row,
+    .center-top {
+      grid-template-columns: 1fr;
+    }
+    .sub-photo {
+      width: 100%;
+    }
+    .minicd-cutout {
+      max-width: 320px;
+    }
+  }
+</style>
